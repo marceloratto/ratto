@@ -1,27 +1,657 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caderneta de Vacinação</title>
-<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbf8ef;color:#14224d;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(420px,100% - 32px);padding:32px 0}
-.capa{background:#f2c230;border-radius:18px;padding:24px}
-h1{font-size:28px;line-height:1.1;margin:0 0 8px}
-p{margin:0}
-.nota{margin-top:16px;color:#55618a;font-size:15px}
-a{color:#1d3a8a}
+/* VOICE: calma, clínica, confiável — um documento pessoal de saúde.
+   IDEA: o cartão amarelo de vacinação, com cada vacina como um carimbo de posto.
+   PICTURE: a própria caderneta — capa amarela com o resumo, páginas com carimbos de dose.
+   COLOUR and TYPE: amarelo-cartão dominante, tinta azul, vermelho de carimbo para pendências; Archivo + Atkinson Hyperlegible.
+   LAYOUT: capa no topo, ações, revisão de importação, páginas por vacina, pendências, backup. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8ef,#0d1630);--paper:light-dark(#ffffff,#16224a);--ink:light-dark(#14224d,#eef1fb);--soft:light-dark(#55618a,#a9b3d6);
+--yel:#f2c230;--yelink:#1a2244;--blue:light-dark(#1d3a8a,#8fb0ff);--red:light-dark(#c4361f,#ff8a73);--ok:light-dark(#1f6b4a,#7fd8ae);--line:light-dark(#e3dcc6,#2a3766)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+.cover{background:var(--yel);color:var(--yelink);position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:18px solid rgba(26,34,68,.08);pointer-events:none;z-index:0}
+.cover .wrap{position:relative;z-index:1}
+.cover h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+.gente{display:flex;gap:8px;overflow-x:auto;margin:12px 0 2px;padding-bottom:4px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--yelink);background:transparent;color:var(--yelink);font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.chip.on{background:var(--yelink);color:var(--yel)}.chip.add{border-style:dashed}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.viva{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 14px;padding:6px 14px 6px 6px;border-radius:99px;border:2px solid var(--yelink);background:rgba(255,255,255,.55);color:var(--yelink);font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer;text-align:left}
+.viva::before{content:"";flex:none;width:44px;height:26px;border-radius:99px;background:#1f6b4a;box-shadow:inset 20px 0 0 2px #fff,inset 0 0 0 2px #1f6b4a}
+.viva[aria-pressed=true]{background:#c4361f;border-color:#c4361f;color:#fff}
+.viva[aria-pressed=true]::before{background:#fff;box-shadow:inset -20px 0 0 2px #7a1d0e,inset 0 0 0 2px #fff}
+.tgs{display:flex;flex-wrap:wrap;gap:0 10px}
+.viva.sau[aria-pressed=true]{background:var(--yelink);border-color:var(--yelink);color:var(--yel)}
+.viva.sau::before{background:rgba(26,34,68,.25);box-shadow:inset -20px 0 0 2px #fff,inset 0 0 0 2px rgba(26,34,68,.25)}
+.viva.sau[aria-pressed=true]::before{background:var(--yel);box-shadow:inset 20px 0 0 2px var(--yelink),inset 0 0 0 2px var(--yel)}
+.viva:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.who{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 18px;font-size:16px}
+.who button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0;min-height:32px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:rgba(255,255,255,.55);border-radius:12px;padding:12px}
+.stat b{display:block;font:800 clamp(28px,7vw,40px)/1 Archivo,sans-serif}
+.stat span{font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);font:700 16px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.btn.pri{background:var(--blue);color:var(--paper)}
+.btn{text-decoration:none}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px;border-width:1.5px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.panel h2{font-size:22px;margin-bottom:8px}
+.busy{display:flex;gap:10px;align-items:center;color:var(--blue);font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--yel);animation:p 1s infinite alternate}
+@keyframes p{to{transform:scale(.5);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.rv{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.rv input{width:22px;height:22px;margin-top:2px}
+.rv small{color:var(--soft)}
+.dup{color:var(--red);font-size:13px}
+.pages{display:grid;gap:14px;margin-top:6px}
+.page{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.ph h3{font-size:21px}
+.pill{font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--ok)}.pill.warn{color:#b07800}.pill.late{color:var(--red)}.pill.info{color:var(--soft)}
+.note{color:var(--soft);font-size:14px;margin:4px 0 8px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.stamp{border:2px dashed var(--blue);border-radius:10px;padding:10px 12px;color:var(--blue);transform:rotate(-.6deg)}
+.stamp:nth-child(2n){transform:rotate(.5deg)}
+.stamp .d{font:800 20px/1.1 Archivo,sans-serif;white-space:nowrap}
+.stamp .m{font-size:14px;color:var(--ink)}
+.stamp .row{display:flex;gap:6px;margin-top:8px}
+.empty{text-align:center;padding:30px 16px;color:var(--soft)}
+.miss{display:flex;flex-wrap:wrap;gap:8px}
+.miss span{border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:15px}
+h2.sec{font-size:24px;margin:26px 0 10px}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,16,40,.5)}
+dialog form{padding:18px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],textarea,select{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+textarea{min-height:140px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9;max-width:92vw}
+.toast button{background:none;border:0;color:var(--yel);font:700 16px sans-serif;cursor:pointer;min-height:36px}
+.err{color:var(--red);font-weight:700}
+.lnk{background:none;border:0;padding:0;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:32px}
+a{color:var(--blue)}
+.to{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.to small{color:var(--soft);font-size:14px}
+@media(max-width:600px){.stats{gap:6px}.stat{padding:10px}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<main>
-<div class="capa">
-<h1>Caderneta de Vacinação</h1>
-<p>Em breve neste endereço.</p>
-</div>
-<p class="nota"><a href="../">Voltar para ratto.app.br</a></p>
-</main>
+<header class="cover band"><div class="wrap">
+  <h1>Caderneta de Vacinação</h1>
+  <div class="gente" id="gente" hidden></div>
+  <div class="who"><span id="nome"></span><span id="nasc"></span><button id="editPerfil" type="button">Editar dados</button></div>
+  <div class="tgs"><button type="button" class="viva" id="vivaT" aria-pressed="false"></button>
+  <button type="button" class="viva sau" id="sauT" aria-pressed="false"></button></div>
+  <div class="stats">
+    <div class="stat"><b id="sOk">0</b><span>em dia</span></div>
+    <div class="stat"><b id="sWarn">0</b><span>reforço em breve</span></div>
+    <div class="stat"><b id="sLate">0</b><span>pendentes</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="actions">
+    <label class="btn pri" for="arq" style="display:inline-flex">Importar PDF do Meu SUS</label>
+    <input id="arq" type="file" multiple accept="application/pdf,.json,.txt,.csv,image/*" hidden>
+    <button class="btn" id="btnIA" type="button">Ler fotos com a sua IA</button>
+    <button class="btn" id="btnColar" type="button">Colar texto</button>
+    <button class="btn" id="btnNova" type="button">Adicionar vacina</button>
+  </div>
+  <p class="hint">O PDF da Carteira de Vacinação do Meu SUS Digital é lido direto aqui. Fotos da caderneta de papel e comprovantes: use “Ler fotos com a sua IA”. Você revisa tudo antes de salvar.</p>
+  <p class="hint" id="stor"></p>
+
+  <section class="panel" id="review" hidden>
+    <h2>Revisar importação</h2>
+    <div id="revBody"></div>
+    <div class="actions" style="margin-top:12px" id="revAct" hidden>
+      <button class="btn pri" id="revOk" type="button">Adicionar selecionadas</button>
+      <button class="btn" id="revCancel" type="button">Descartar</button>
+    </div>
+  </section>
+
+  <section class="panel" id="tomar">
+    <h2>O que tomar agora</h2>
+    <div id="tomarL"></div>
+    <div id="notasB" hidden><h3 style="font-size:18px;margin:14px 0 6px">Para levar ao médico</h3><ul id="notasL" style="margin:0;padding-left:20px"></ul><p class="note">Edite em “Editar dados”.</p></div>
+  </section>
+
+  <h2 class="sec">Minhas vacinas</h2>
+  <div class="pages" id="pages"></div>
+
+  <h2 class="sec">Sem registro na caderneta</h2>
+  <p class="note">Vacinas do calendário do adulto que ainda não aparecem aqui. Referência geral do PNI — confirme indicação e intervalos com seu médico.</p>
+  <div class="miss" id="miss"></div>
+  <div id="vivas" hidden>
+    <h2 class="sec">Não tomar — vírus vivo atenuado</h2>
+    <p class="note">Contraindicadas pela sua condição de saúde. Ao receber qualquer vacina, avise o vacinador.</p>
+    <div class="miss" id="vivasL"></div>
+  </div>
+
+  <h2 class="sec">Exportar e backup</h2>
+  <p class="note">Para mandar o HTML pelo WhatsApp: baixe o arquivo e, no WhatsApp, anexe como Documento (no iPhone ele fica em Arquivos › Downloads). Quem receber abre no navegador do celular.</p>
+  <div class="actions">
+    <button class="btn pri" id="btnPdf" type="button">Baixar PDF da caderneta</button>
+    <button class="btn" id="btnHtml" type="button">Baixar HTML para enviar</button>
+    <a class="btn" id="btnWpp" href="https://wa.me/" target="_blank" rel="noopener">Enviar resumo no WhatsApp</a>
+    <button class="btn" id="cpResumo" type="button">Copiar resumo</button>
+    <button class="btn" id="cpJson" type="button">Copiar backup</button>
+    <button class="btn" id="restaurar" type="button">Restaurar backup</button>
+  </div>
+  <p class="hint" style="margin-top:32px">Os dados de cada conta ficam protegidos e só o dono da conta vê. <a href="privacidade.html">Privacidade</a> · <a href="../">ratto.app.br</a></p>
+</div></main>
+
+<dialog id="dlg"><form id="frm" method="dialog">
+  <h2 id="dlgT" style="font-size:22px">Vacina</h2>
+  <label>Vacina<input type="text" id="fV" list="nomes" required></label>
+  <datalist id="nomes"></datalist>
+  <div class="two"><label>Data<input type="date" id="fD" required></label><label>Dose<input type="text" id="fDo" placeholder="1ª dose, reforço…"></label></div>
+  <div class="two"><label>Lote<input type="text" id="fL"></label><label>Fabricante<input type="text" id="fF"></label></div>
+  <label>Local / unidade<input type="text" id="fLo"></label>
+  <p class="err" id="fW" hidden>Atenção: esta é uma vacina de vírus vivo atenuado, contraindicada para você.</p>
+  <div class="actions"><button class="btn pri" type="submit" value="ok">Salvar</button><button class="btn" type="button" id="dlgX">Cancelar</button></div>
+</form></dialog>
+
+<dialog id="dlgTxt"><form id="frmTxt" method="dialog">
+  <h2 id="txtT" style="font-size:22px">Colar texto</h2>
+  <p class="note" id="txtN" style="margin:0">Cole o texto copiado do Meu SUS Digital, de um e-mail ou de qualquer lista de vacinas.</p>
+  <textarea id="txtA"></textarea>
+  <div class="actions"><button class="btn pri" type="submit" value="ok">Continuar</button><button class="btn" type="button" id="txtX">Cancelar</button></div>
+</form></dialog>
+
+<dialog id="dlgP"><form id="frmP" method="dialog">
+  <h2 style="font-size:22px" id="pT">Dados da pessoa</h2>
+  <label>Nome<input type="text" id="pN"></label>
+  <label>Ano de nascimento<input type="number" id="pA" min="1900" max="2026" inputmode="numeric"></label>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="pV" style="width:24px;height:24px"> Não posso tomar vacinas de vírus vivo</label>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="pS" style="width:24px;height:24px"> Profissional de saúde</label>
+  <label>Observações para o médico (uma por linha)<textarea id="pO" style="min-height:90px"></textarea></label>
+  <p class="note" style="margin:0">O ano ajusta as recomendações por idade (60+ e intervalos).</p>
+  <div class="actions"><button class="btn pri" type="submit" value="ok">Salvar</button><button class="btn" type="button" id="pX">Cancelar</button><button class="btn" type="button" id="pDel" style="border-color:var(--red);color:var(--red)" hidden>Excluir esta ficha</button></div>
+</form></dialog>
+
+<dialog id="dlgIA"><form method="dialog">
+  <h2 style="font-size:22px">Ler fotos com a sua IA</h2>
+  <ol class="note" style="margin:0;padding-left:20px"><li>Toque em <b>Copiar instruções</b>.</li><li>Abra o ChatGPT, Claude, Gemini ou outra IA, cole as instruções e anexe as fotos da caderneta.</li><li>Copie a resposta, volte aqui e toque em <b>Colar a resposta</b>.</li></ol>
+  <textarea id="iaT" readonly style="min-height:200px;font-size:14px"></textarea>
+  <div class="actions"><button class="btn pri" id="iaC" type="button">Copiar instruções</button><button class="btn" id="iaP" type="button">Colar a resposta</button><button class="btn" id="iaX" type="button">Fechar</button></div>
+</form></dialog>
+
+<dialog id="dlgE"><form method="dialog">
+  <h2 style="font-size:22px">De quem é esta caderneta?</h2>
+  <p class="note" style="margin:0">O backup tem mais de uma ficha. Escolha a sua: só ela entra nesta conta e substitui o que está aqui.</p>
+  <div class="actions" id="escL" style="flex-direction:column;align-items:stretch"></div>
+  <div class="actions"><button class="btn" id="escX" type="button">Cancelar</button></div>
+</form></dialog>
+
+<dialog id="dlgC"><form method="dialog">
+  <h2 style="font-size:22px" id="cT">Sua conta</h2>
+  <p class="note" id="cIntro" style="margin:0">Com uma conta, a caderneta fica guardada com segurança e abre em qualquer aparelho. Cada conta só vê os próprios dados.</p>
+  <label id="cEL">E-mail<input type="email" id="cE" autocomplete="email" inputmode="email"></label>
+  <label>Senha<input type="password" id="cS" autocomplete="current-password" minlength="6"></label>
+  <p class="err" id="cM" style="margin:0" aria-live="polite"></p>
+  <div class="actions"><button class="btn pri" id="cIn" type="button">Entrar</button><button class="btn" id="cNew" type="button">Criar conta</button><button class="btn pri" id="cSave" type="button" hidden>Salvar senha</button><button class="btn" id="cFg" type="button">Esqueci a senha</button><button class="btn" id="cX" type="button">Fechar</button></div>
+</form></dialog>
+
+<div class="toast" id="toast"><span id="toastT"></span><button id="toastU" type="button" hidden>Desfazer</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const fmt=d=>{if(!d)return'—';const[y,m,dd]=d.split('-');return dd&&m?`${dd}/${m}/${y}`:d};
+const addM=(iso,m)=>{const d=new Date(iso+'T12:00');d.setMonth(d.getMonth()+m);return d};
+const fmtD=d=>d.toLocaleDateString('pt-BR');
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+let lsKey='caderneta-vac';
+let ultimoTomar=[];
+const obsDe=()=>String(state.perfil.obs||'').split('\n').map(s=>s.trim()).filter(Boolean);
+let book=null,state=null;
+function carregar(v){
+  if(v&&Array.isArray(v.pessoas)&&v.pessoas.length)book=v;
+  else book={pessoas:[{id:uid(),dono:true,perfil:(v&&v.perfil)||{nome:'',ano:''},doses:(v&&v.doses)||[]}],atual:0,importados:(v&&v.importados)||[]};
+  book.importados=book.importados||[];if(!(book.atual<book.pessoas.length))book.atual=0;state=book.pessoas[book.atual]}
+const dono=()=>book.pessoas.find(p=>p.dono)||book.pessoas[0];
+carregar(null);
+let pend=[];
+
+const REGRAS=[
+ {k:'Influenza (gripe)',re:/influenza|gripe/i,tipo:'per',meses:()=>12,nota:'Dose anual, na campanha de outono.'},
+ {k:'COVID-19',re:/covid|sars-?cov|corona|comirnaty|spikevax|pfizer.*(covid|bnt)|bnt162|moderna|astrazeneca|janssen|oxford/i,tipo:'per',meses:i=>(i>=60||semVivas())?6:12,cond:i=>i>=60||semVivas()||saude(),get nota(){return (idade()>=60||semVivas())?'Uma dose a cada 6 meses (60+ ou imunocomprometido).':'Uma dose por ano (profissional de saúde).'},notaFora:'Não faz parte da rotina para adultos saudáveis com menos de 60 anos; é indicada uma vez por ano para alguns grupos (doenças crônicas, profissionais de saúde, entre outros).'},
+ {k:'Difteria e tétano (dT / dTpa)',re:/\bd\s?t(pa)?\b|t[ée]tano|difteria|dupla adulto|tr[íi]plice bacteriana/i,tipo:'per',meses:()=>120,get nota(){return 'Reforço a cada 10 anos (ou 5 em caso de ferimento grave).'+(saude()?' Profissional de saúde: o reforço deve ser com dTpa (inclui coqueluche).':'')}},
+ {k:'Hepatite B',re:/hepatite\s*b|\bhep\.?\s*b\b|\bhb\b/i,tipo:'serie',n:()=>3,get nota(){return 'Esquema de 3 doses.'+(saude()?' Profissional de saúde: fazer anti-HBs após o esquema para confirmar a proteção.':'')}},
+ {k:'Febre amarela',re:/febre\s*amarela|\bfa\b|yellow fever/i,tipo:'serie',viva:true,n:()=>1,nota:'Dose única para adultos vacinados após os 5 anos.'},
+ {k:'Tríplice viral (sarampo, caxumba, rubéola)',re:/tr[íi]plice viral|\bscr\b|sarampo|caxumba|rub[ée]ola|\bmmr\b/i,tipo:'serie',viva:true,n:i=>(saude()||(i&&i<30))?2:1,get nota(){return saude()?'Profissional de saúde: 2 doses em qualquer idade.':'2 doses até 29 anos; 1 dose de 30 a 59 anos.'}},
+ {k:'Pneumocócica 23',re:/pneumo\D*23|pneumovax|vpp\s?23/i,tipo:'pn23',idade:60,imuno:true,nota:'Reforço 5 anos após a 1ª dose (60+ e imunossuprimidos). Pelo CRIE, com receita e CID.'},
+ {k:'Pneumocócica conjugada',re:/pneumo\D*(13|15|20)|prevenar|vaxneuvance|vpc\s?(13|15|20)/i,tipo:'serie',n:()=>1,idade:60,imuno:true,nota:'Dose única (13, 15 ou 20-valente).'},
+ {k:'Pneumocócica',re:/pneumo/i,tipo:'info',opc:true,nota:''},
+ {k:'Herpes zóster',re:/z[óo]ster|shingrix/i,tipo:'serie',n:()=>2,idade:50,imuno:true,nota:'2 doses a partir de 50 anos (rede privada).'},
+ {k:'Varicela (catapora)',re:/varicela|catapora|tetra ?viral/i,get tipo(){return saude()?'serie':'info'},n:()=>2,viva:true,get opc(){return !saude()},get nota(){return saude()?'2 doses para profissional de saúde que não teve catapora.':'O esquema atual é de 2 doses. Quem tomou só 1 pode completar com a 2ª na rede privada; no SUS, adultos recebem só em situações específicas. Não é urgente — converse com o médico.'}},
+ {k:'Dengue (Qdenga)',re:/dengue|qdenga/i,tipo:'info',viva:true,opc:true,nota:''},
+ {k:'Chikungunya',re:/chikungunya|ixchiq/i,tipo:'info',viva:true,opc:true,nota:''},
+ {k:'Hepatite A',re:/hepatite\s*a\b|\bhep\.?\s*a\b/i,tipo:'serie',n:()=>2,opc:true,nota:'2 doses (rede privada para adultos).'}
+];
+const regraDe=nome=>REGRAS.find(r=>r.re.test(nome||''));
+const VIVAS=/febre\s*amarela|tr[íi]plice viral|\bscr\b|sarampo|varicela|catapora|tetra ?viral|dengue|qdenga|chikungunya|ixchiq|\bbcg\b|zostavax|p[óo]lio oral|\bvop\b|rotav[íi]rus|febre tif[óo]ide oral|influenza (nasal|intranasal)|fluenz/i;
+const semVivas=()=>!!state.perfil.semVivas;
+const saude=()=>!!state.perfil.saude;
+const ehViva=nome=>VIVAS.test(nome||'')&&!/shingrix|recombinante/i.test(nome||'');
+const NOTA_VIVA='Vírus vivo atenuado — contraindicada para você. Não repetir.';
+const idade=()=>state.perfil.ano?hoje.getFullYear()-(+state.perfil.ano):0;
+$('#nomes').innerHTML=REGRAS.map(r=>`<option value="${esc(r.k)}">`).join('');
+
+/* ---------- armazenamento: este aparelho + conta (Supabase) ---------- */
+const SB={url:'https://btclszxukkyzdkphqaia.supabase.co',key:'sb_publishable_t-NkDcwHNwhFcQSo7C9vWg_C3JnCDff',tb:'caderneta_dados'};
+let sess=null;try{sess=JSON.parse(localStorage.getItem('cad-sb')||'null')}catch(e){}
+const guardaSess=()=>{try{localStorage.setItem('cad-sb',sess?JSON.stringify(sess):'')}catch(e){}};
+async function sbAuth(path,body,tk,method){let r;try{r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:{apikey:SB.key,'content-type':'application/json',...(tk?{authorization:'Bearer '+tk}:{})},body:body?JSON.stringify(body):undefined})}catch(e){throw{msg:'Sem conexão com a internet.'}}
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{status:r.status,code:j.error_code||j.code||'',msg:j.msg||j.error_description||j.message||('Erro '+r.status)};return j}
+function setSess(j){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((+j.expires_in||3600)-90)*1000,id:(j.user||{}).id,email:(j.user||{}).email};guardaSess()}
+async function tokenOk(){if(!sess)throw{code:'nologin'};if(Date.now()<sess.exp)return sess.at;
+  try{setSess(await sbAuth('token?grant_type=refresh_token',{refresh_token:sess.rt}));return sess.at}catch(e){if(e.status>=400&&e.status<500){sess=null;guardaSess();mostraConta()}throw e}}
+async function sbRest(method,q,body,prefer){const tk=await tokenOk();let r;
+  try{r=await fetch(SB.url+'/rest/v1/'+SB.tb+(q||''),{method,headers:{apikey:SB.key,authorization:'Bearer '+tk,'content-type':'application/json',...(prefer?{prefer}:{})},body:body?JSON.stringify(body):undefined})}catch(e){throw{msg:'Sem conexão com a internet.'}}
+  if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw{status:r.status,msg:(j.code==='PGRST205'||j.code==='42P01')?'A tabela da caderneta ainda não existe no Supabase (falta rodar o supabase.sql).':(j.message||('Erro '+r.status))}}
+  return method==='GET'?r.json():null}
+const chaveLocal=()=>'caderneta-vac'+(sess?'-'+sess.id:'');
+let envio=0,sincErr='';
+function salvar(){book.rev=Date.now();try{localStorage.setItem(chaveLocal(),JSON.stringify(book))}catch(e){}
+  if(sess){clearTimeout(envio);envio=setTimeout(enviar,800)}}
+async function enviar(){if(!sess)return;try{await sbRest('POST','?on_conflict=user_id',[{user_id:sess.id,dados:JSON.parse(JSON.stringify(book))}],'resolution=merge-duplicates,return=minimal');sincErr=''}
+  catch(e){if(e.code!=='nologin')sincErr=e.msg||'Não consegui salvar na nuvem.'}mostraConta()}
+async function puxar(primeira){if(!sess)return;
+  try{const rows=await sbRest('GET','?select=dados&user_id=eq.'+sess.id);const v=rows[0]&&rows[0].dados;
+    if(v&&Array.isArray(v.pessoas)){if(primeira||!((book.rev||0)>=(v.rev||0))){const at=book.atual;carregar(JSON.parse(JSON.stringify(v)));if(!primeira&&at<book.pessoas.length)book.atual=at;
+      try{localStorage.setItem(chaveLocal(),JSON.stringify(book))}catch(e){}render()}}
+    else if(book.pessoas.some(p=>p.doses.length||p.perfil.nome))await enviar();
+    sincErr=''}catch(e){if(e.code!=='nologin')sincErr=e.msg||'Não consegui falar com o servidor.'}
+  mostraConta()}
+function abrirLocal(){let v=null;try{v=JSON.parse(localStorage.getItem(chaveLocal())||'null')}catch(e){}
+  if(!v&&sess){try{v=JSON.parse(localStorage.getItem('caderneta-vac')||'null')}catch(e){}}
+  carregar(v)}
+function mostraConta(){const el=$('#stor');if(!el)return;
+  el.innerHTML=sess?`Guardada na sua conta (${esc(sess.email||'')}): abre igual no celular e no PC.${sincErr?` <span class="err">${esc(sincErr)}</span>`:''} <button type="button" class="lnk" id="sair">Sair</button>`
+    :`Salvando só neste aparelho. <button type="button" class="lnk" id="entrar">Entrar ou criar conta</button> para guardar na nuvem e abrir em qualquer aparelho.`;
+  const a=$('#entrar');if(a)a.onclick=()=>contaDlg();
+  const s=$('#sair');if(s)s.onclick=()=>{sess=null;guardaSess();abrirLocal();render();mostraConta();toast('Você saiu da conta')}}
+const ERRS=[[/invalid_credentials|invalid login/i,'E-mail ou senha incorretos.'],[/not.confirmed/i,'Confirme o e-mail primeiro: abra o link que chegou na sua caixa de entrada.'],[/already|exists/i,'Esse e-mail já tem conta: toque em Entrar.'],[/weak|at least 6/i,'Senha fraca: use pelo menos 6 caracteres.'],[/rate|limit/i,'Muitos e-mails em pouco tempo. Tente de novo daqui a alguns minutos.']];
+const errMsg=e=>{const s=String((e&&e.code)||'')+' '+String((e&&e.msg)||'');for(const[r,m]of ERRS)if(r.test(s))return m;return (e&&e.msg)||'Não deu certo. Tente de novo.'};
+const volta=()=>encodeURIComponent(location.origin+location.pathname);
+function contaDlg(modo){const d=$('#dlgC'),nova=modo==='newpw';
+  $('#cT').textContent=nova?'Nova senha':'Sua conta';$('#cIntro').hidden=nova;$('#cEL').hidden=nova;$('#cM').textContent='';
+  $('#cS').value='';$('#cS').autocomplete=nova?'new-password':'current-password';
+  ['cIn','cNew','cFg'].forEach(id=>$('#'+id).hidden=nova);$('#cSave').hidden=!nova;d.showModal()}
+async function contaRun(fn){const bs=[...$('#dlgC').querySelectorAll('button')];bs.forEach(b=>b.disabled=true);$('#cM').textContent='Aguarde…';
+  try{await fn()}catch(e){$('#cM').textContent=errMsg(e)}finally{bs.forEach(b=>b.disabled=false)}}
+async function entrou(){$('#dlgC').close();abrirLocal();render();mostraConta();await puxar(true);toast('Conta conectada')}
+$('#cIn').onclick=()=>contaRun(async()=>{const e=$('#cE').value.trim(),p=$('#cS').value;if(!e||!p){$('#cM').textContent='Preencha e-mail e senha.';return}
+  setSess(await sbAuth('token?grant_type=password',{email:e,password:p}));await entrou()});
+$('#cNew').onclick=()=>contaRun(async()=>{const e=$('#cE').value.trim(),p=$('#cS').value;if(!e||!p){$('#cM').textContent='Preencha e-mail e senha.';return}
+  const j=await sbAuth('signup?redirect_to='+volta(),{email:e,password:p});if(j.access_token){setSess(j);await entrou()}else $('#cM').textContent=`Enviamos um e-mail para ${e}. Abra o link para confirmar e depois toque em Entrar.`});
+$('#cFg').onclick=()=>contaRun(async()=>{const e=$('#cE').value.trim();if(!e){$('#cM').textContent='Digite o seu e-mail.';return}
+  await sbAuth('recover?redirect_to='+volta(),{email:e});$('#cM').textContent='Se houver conta com esse e-mail, chegou um link para criar uma senha nova.'});
+$('#cSave').onclick=()=>contaRun(async()=>{const p=$('#cS').value;if(p.length<6){$('#cM').textContent='Senha fraca: use pelo menos 6 caracteres.';return}
+  await sbAuth('user',{password:p},await tokenOk(),'PUT');$('#dlgC').close();toast('Senha alterada')});
+$('#cX').onclick=()=>$('#dlgC').close();
+abrirLocal();
+setTimeout(async()=>{const h=location.hash;
+  if(/access_token=/.test(h)){const p=Object.fromEntries(new URLSearchParams(h.slice(1)));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    try{const u=await sbAuth('user',null,p.access_token,'GET');setSess({access_token:p.access_token,refresh_token:p.refresh_token,expires_in:p.expires_in,user:u});abrirLocal();render();
+      if(p.type==='recovery')contaDlg('newpw');else toast('E-mail confirmado. Conta conectada.')}catch(e){toast(errMsg(e))}}
+  else if(/error_description=/.test(h)){const p=Object.fromEntries(new URLSearchParams(h.slice(1)));try{history.replaceState(null,'',location.pathname)}catch(e){}toast(String(p.error_description||'').replace(/\+/g,' '))}
+  mostraConta();await puxar(true)},0);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')puxar(false)});
+
+
+/* ---------- render ---------- */
+function status(r,doses){
+  const i=idade();
+  if(semVivas()&&r.viva)return{c:'info',t:'Vírus vivo — não tomar',x:NOTA_VIVA};
+  if(r.cond&&!r.cond(i))return{c:'info',t:'Registrada',x:r.notaFora,fora:true};
+  if(r.tipo==='pn23'){if(doses.length>=2)return{c:'ok',t:'Esquema completo',x:'Confirme com o médico se precisa de outra dose após os 60.'};
+    const prox=addM(doses[0].data,60);const dias=(prox-hoje)/864e5;
+    if(!(i>=60||semVivas()))return{c:'info',t:'Registrada',x:''};
+    return dias<0?{c:'late',t:'Reforço vencido',x:`Era em ${fmtD(prox)}`}:dias<=60?{c:'warn',t:'Reforço em breve',x:`Próximo: ${fmtD(prox)}`}:{c:'ok',t:'Em dia',x:`Reforço: ${fmtD(prox)}`}}
+  if(r.tipo==='per'){const ult=doses[0].data;const prox=addM(ult,r.meses(i));const dias=(prox-hoje)/864e5;
+    if(dias<0)return{c:'late',t:'Reforço vencido',x:`Era em ${fmtD(prox)}`};
+    if(dias<=60)return{c:'warn',t:'Reforço em breve',x:`Próximo: ${fmtD(prox)}`};
+    return{c:'ok',t:'Em dia',x:`Próximo reforço: ${fmtD(prox)}`}}
+  if(r.tipo==='serie'){const n=r.n(i),f=n-doses.length;
+    return f<=0?{c:'ok',t:'Esquema completo',x:''}:{c:'late',t:`Falta${f>1?'m':''} ${f} dose${f>1?'s':''}`,x:`${doses.length} de ${n} registradas`}}
+  return{c:'info',t:'Registrada',x:''}
+}
+function render(){
+  if(!(book.atual>=0&&book.atual<book.pessoas.length))book.atual=0;
+  state=book.pessoas[book.atual];
+  $('#nome').textContent=state.perfil.nome||'Toque em “Editar dados” para pôr o nome';
+  {const s=$('#sauT');s.setAttribute('aria-pressed',saude());s.textContent=saude()?'Profissional de saúde':'Não é profissional de saúde';}
+  {const sv0=semVivas();const v=$('#vivaT');v.setAttribute('aria-pressed',sv0);v.textContent=sv0?'Não pode tomar vacinas de vírus vivo':'Pode tomar vacinas de vírus vivo';}
+  $('#gente').innerHTML=book.pessoas.map((p,i)=>`<button type="button" class="chip${i===book.atual?' on':''}" data-p="${i}" aria-pressed="${i===book.atual}">${esc(p.perfil.nome||'Sem nome')}</button>`).join('')+'<button type="button" class="chip add" id="addP">+ Pessoa</button>';
+  $('#nasc').textContent=state.perfil.ano?`Nascimento: ${state.perfil.ano} · ${idade()} anos`:'';
+  const g={};
+  for(const d of state.doses){const r=regraDe(d.vacina);const k=r?r.k:(d.vacina||'Sem nome');(g[k]=g[k]||{r,doses:[]}).doses.push(d)}
+  let ok=0,warn=0,late=0;
+  const grupos=Object.entries(g).map(([k,v])=>{v.doses.sort((a,b)=>(b.data||'').localeCompare(a.data||''));const s=(v.r&&!(state.perfil.ano&&idade()<18))?status(v.r,v.doses):{c:'info',t:'Registrada',x:''};
+    if(s.c==='ok')ok++;else if(s.c==='warn')warn++;else if(s.c==='late')late++;return{k,...v,s}})
+    .sort((a,b)=>({late:0,warn:1,ok:2,info:3}[a.s.c]-{late:0,warn:1,ok:2,info:3}[b.s.c])||a.k.localeCompare(b.k));
+  const i=idade();
+  const sv=semVivas();
+  const menor=!!state.perfil.ano&&i<18;
+  const faltam=menor?[]:REGRAS.filter(r=>!(r.cond&&!r.cond(i))&&!g[r.k]&&!(sv&&r.viva)&&!r.opc&&(!r.idade||(i&&i>=r.idade)||(sv&&r.imuno)));
+  const tomar=[...grupos.filter(G=>G.s.c==='late'||G.s.c==='warn').map(G=>({k:G.k,c:G.s.c,x:G.s.x,n:G.r&&G.r.nota})),...faltam.filter(r=>r.tipo!=='info').map(r=>({k:r.k,c:'late',x:'Sem registro',n:r.k==='Herpes zóster'&&sv?'Somente a recombinante (Shingrix), 2 doses. Rede privada.':r.nota}))];
+  ultimoTomar=tomar;
+  $('#btnWpp').href='https://wa.me/?text='+encodeURIComponent(textoResumo());
+  if(menor){tomar.length=0;for(const G of grupos)if(G.s.c!=='info')G.s={c:'info',t:'Registrada',x:''}}
+  $('#tomarL').innerHTML=menor?'<p class="note">As recomendações automáticas seguem o calendário do adulto. Para menores de 18 anos, siga o calendário indicado pelo pediatra.</p>':tomar.length?tomar.map(t=>`<div class="to"><span class="pill ${t.c}">${t.c==='warn'?'Em breve':'Tomar'}</span><div><b>${esc(t.k)}</b><br><small>${esc([t.x,t.n].filter(Boolean).join(' · '))}</small></div></div>`).join(''):'<p class="note">Nada pendente pelo que está registrado.</p>';
+  const nt=obsDe();
+  $('#notasL').innerHTML=nt.map(n=>`<li>${esc(n)}</li>`).join('');$('#notasB').hidden=!nt.length;
+  const proib=sv?REGRAS.filter(r=>r.viva).map(r=>r.k):[];
+  $('#vivas').hidden=!sv;$('#vivasL').innerHTML=proib.map(k=>`<span>${esc(k)}</span>`).join('')+'<span>BCG</span><span>Pólio oral (VOP)</span>';
+  late+=faltam.filter(r=>r.tipo!=='info').length;
+  $('#sOk').textContent=ok;$('#sWarn').textContent=warn;$('#sLate').textContent=late;
+  $('#pages').innerHTML=grupos.length?grupos.map(G=>`<article class="page">
+    <div class="ph"><h3>${esc(G.k)}</h3><span class="pill ${G.s.c}">${esc(G.s.t)}</span></div>
+    <p class="note">${esc([G.s.x,G.s.x===NOTA_VIVA||G.s.fora?'':G.r&&G.r.nota,sv&&G.k==='Herpes zóster'?'Use somente a recombinante (Shingrix), que não tem vírus vivo.':''].filter(Boolean).join(' · '))}</p>
+    <div class="stamps">${G.doses.map(d=>`<div class="stamp">
+      <div class="d">${fmt(d.data)}</div>
+      <div class="m">${esc([d.dose,G.r&&d.vacina!==G.k?d.vacina:''].filter(Boolean).join(' · '))||'&nbsp;'}</div>
+      <div class="m">${esc([d.lote&&'Lote '+d.lote,d.fabricante].filter(Boolean).join(' · '))}</div>
+      <div class="m">${esc(d.local||'')}</div>
+      <div class="row"><button class="btn sm" data-ed="${d.id}" type="button">Editar</button><button class="btn sm" data-rm="${d.id}" type="button">Excluir</button></div>
+    </div>`).join('')}</div></article>`).join('')
+    :`<div class="page empty"><h3>Nenhuma vacina ainda</h3><p>Importe o PDF do Meu SUS Digital ou uma foto da sua caderneta para começar.</p></div>`;
+  $('#miss').innerHTML=faltam.length?faltam.map(r=>`<span title="${esc(r.nota)}">${esc(r.k)}</span>`).join(''):'<span>Nenhuma pendência do calendário básico</span>';
+}
+
+/* ---------- formulário ---------- */
+let editId=null;
+function abrir(d){editId=d?d.id:null;$('#dlgT').textContent=d?'Editar dose':'Nova vacina';
+  $('#fV').value=d?.vacina||'';$('#fD').value=d?.data||'';$('#fDo').value=d?.dose||'';$('#fL').value=d?.lote||'';$('#fF').value=d?.fabricante||'';$('#fLo').value=d?.local||'';$('#fW').hidden=!(semVivas()&&ehViva($('#fV').value));$('#dlg').showModal()}
+$('#btnNova').onclick=()=>abrir();$('#dlgX').onclick=()=>$('#dlg').close();
+$('#frm').onsubmit=e=>{const d={vacina:$('#fV').value.trim(),data:$('#fD').value,dose:$('#fDo').value.trim(),lote:$('#fL').value.trim(),fabricante:$('#fF').value.trim(),local:$('#fLo').value.trim()};
+  if(!d.vacina||!d.data){e.preventDefault();return}
+  if(editId)Object.assign(state.doses.find(x=>x.id===editId),d);else state.doses.push({id:uid(),origem:'manual',...d});
+  salvar();render();toast(editId?'Dose atualizada':'Vacina adicionada')};
+$('#pages').onclick=e=>{const ed=e.target.dataset.ed,rm=e.target.dataset.rm;
+  if(ed)abrir(state.doses.find(x=>x.id===ed));
+  if(rm){const idx=state.doses.findIndex(x=>x.id===rm);const [d]=state.doses.splice(idx,1);salvar();render();
+    toast('Dose excluída',()=>{state.doses.splice(idx,0,d);salvar();render()})}};
+$('#fV').addEventListener('input',()=>{$('#fW').hidden=!(semVivas()&&ehViva($('#fV').value))});
+let novaP=false;
+$('#sauT').onclick=()=>{state.perfil.saude=!saude();salvar();render();toast(saude()?'Calendário de profissional de saúde ativado':'Calendário comum ativado')};
+$('#vivaT').onclick=()=>{state.perfil.semVivas=!semVivas();salvar();render();toast(semVivas()?`${state.perfil.nome||'Esta pessoa'}: não pode tomar vírus vivo`:`${state.perfil.nome||'Esta pessoa'}: pode tomar vírus vivo`)};
+function trocar(i){book.atual=i;state=book.pessoas[i];render()}
+$('#gente').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
+  if(b.id==='addP'){novaP=true;$('#pT').textContent='Nova pessoa';$('#pN').value='';$('#pA').value='';$('#pV').checked=false;$('#pS').checked=false;$('#pO').value='';$('#pDel').hidden=true;$('#dlgP').showModal();return}
+  trocar(+b.dataset.p);salvar();(window.scrollTo&&0)});
+$('#editPerfil').onclick=()=>{novaP=false;$('#pT').textContent='Dados da pessoa';$("#pDel").hidden=book.pessoas.length<2;$("#pDel").dataset.ok="";$('#pDel').textContent='Excluir esta ficha';$('#pN').value=state.perfil.nome||'';$('#pA').value=state.perfil.ano||'';$('#pV').checked=semVivas();$('#pS').checked=saude();$('#pO').value=state.perfil.obs||'';$('#dlgP').showModal()};
+$('#pX').onclick=()=>$('#dlgP').close();
+$('#frmP').onsubmit=()=>{const pf={nome:$('#pN').value.trim(),ano:$('#pA').value,semVivas:$('#pV').checked,saude:$('#pS').checked,obs:$('#pO').value.trim()};
+  if(novaP){book.pessoas.push({id:uid(),perfil:pf,doses:[]});trocar(book.pessoas.length-1);toast('Ficha criada')}else state.perfil=pf;salvar();render()};
+$('#pDel').onclick=()=>{const b=$('#pDel');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Toque de novo para excluir';return}
+  b.dataset.ok='';const i=book.atual;const [p]=book.pessoas.splice(i,1);trocar(0);salvar();$('#dlgP').close();
+  toast('Ficha excluída',()=>{book.pessoas.splice(i,0,p);trocar(i);salvar()})};
+
+let tt;function toast(t,undo){$('#toastT').textContent=t;const u=$('#toastU');u.hidden=!undo;u.onclick=()=>{undo();$('#toast').style.display='none'};
+  $('#toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('#toast').style.display='none',undo?6000:2500)}
+
+/* ---------- importação ---------- */
+const PADRAO='vacina; dose; data (DD/MM/AAAA); lote; fabricante; local';
+const PROMPT_IA=`Leia as fotos e documentos de vacinação que vou enviar (caderneta de papel, comprovantes, capturas de tela) e liste CADA dose aplicada, uma por linha, exatamente neste formato, separado por ponto e vírgula:
+${PADRAO}
+
+Regras:
+- Datas no formato DD/MM/AAAA. Se só houver mês e ano, use 01 como dia.
+- Use nomes em português: Influenza, COVID-19, Hepatite B, Hepatite A, Febre amarela, dT (dupla adulto), dTpa, Tríplice viral, Varicela, HPV, Pneumocócica 13, Pneumocócica 23, Meningocócica C, Meningocócica ACWY, Meningocócica B, Herpes zóster, Dengue (Qdenga), BCG, Poliomielite.
+- Dose: 1ª dose, 2ª dose, 3ª dose, Reforço, Dose única ou Anual.
+- Deixe vazio o campo que não souber, mas mantenha os ponto e vírgulas. Marque com (?) o que estiver difícil de ler.
+- Não invente doses. Responda só com as linhas, sem comentários, sem tabela e sem cabeçalho.`;
+function revBusy(t){$('#review').hidden=false;$('#revAct').hidden=true;$('#revBody').innerHTML=`<div class="busy"><span class="dot"></span>${esc(t)}</div>`;$('#review').scrollIntoView({behavior:'smooth',block:'start'})}
+function revErr(t){$('#review').hidden=false;$('#revBody').innerHTML=`<p class="err">${esc(t)}</p>`;$('#revAct').hidden=false;$('#revOk').hidden=true}
+function lerFHIR(j){const out=[];const visit=o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o))return o.forEach(visit);
+  if(o.resourceType==='Immunization'){const vc=o.vaccineCode||{};out.push({vacina:vc.text||(vc.coding||[])[0]?.display||'Vacina',data:(o.occurrenceDateTime||o.date||'').slice(0,10),
+    lote:o.lotNumber||'',fabricante:o.manufacturer?.display||'',local:o.location?.display||(o.performer||[])[0]?.actor?.display||'',dose:o.protocolApplied?.[0]?.doseNumberString||(o.protocolApplied?.[0]?.doseNumberPositiveInt?o.protocolApplied[0].doseNumberPositiveInt+'ª dose':'')});return}
+  Object.values(o).forEach(visit)};visit(j);return out}
+/* Carteira Nacional de Vacinação Digital (Meu SUS Digital) — lida direto do texto do PDF */
+function lerMeuSUS(txt){
+  let t=String(txt).replace(/\s+/g,' ');
+  const nome=((t.match(/\bNome\s+(.+?)\s+Data de nascimento/)||[])[1]||'').trim();
+  const nasc=(t.match(/Data de nascimento\s+\d{2}\/\d{2}\/(\d{4})/)||[])[1]||'';
+  t=t.replace(/Obs\.:.*?discriminat[óo]rios\./g,' ').replace(/Vacina\/Profilaxia Data Dose Lote Estrat[ée]gia \* CNES Estabelecimento de Sa[úu]de Munic[íi]pio UF/g,' ')
+     .replace(/VACINA[ÇC][ÃA]O COVID-19/g,' ').replace(/VACINAS \| SOROS \| DILUENTES ADMINISTRADOS/g,' ').replace(/\s+/g,' ');
+  const INI='(?:COVID-19|VACINA|SORO|IMUNOGLOBULINA|ANTICORPO|NIRSEVIMABE|PALIVIZUMABE)(?=\\s)';
+  const FIM='(?=\\s+(?:'+INI+'|Cart[ãa]o Digital|Minist[ée]rio|\\*)|\\s*$)';
+  const ESTR='-|Rotina|Especial|Servi[çc]o Privado|Campanha(?: [A-Za-zÀ-ú]+){0,3}|Bloqueio|Intensifica[çc][ãa]o|[A-Za-zÀ-ú]+(?: [A-Za-zÀ-ú]+){0,3}';
+  const re=new RegExp('('+INI+'(?:(?!\\d{2}\\/\\d{2}\\/\\d{4}).)+?)\\s+(\\d{2})\\/(\\d{2})\\/(\\d{4})\\s+(.+?)\\s+(\\S+)\\s+('+ESTR+')\\s+(\\d{7})\\s+(.+?)\\s+([A-Z]{2})'+FIM,'g');
+  const tc=s=>s.toLowerCase().replace(/(^|[\s(\/-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g,w=>w.toLowerCase()).replace(/\b(Ubs|Usf|Cms|Upa|Dr|Sus)\b/g,w=>w.toUpperCase());
+  const doses=[];let m;
+  while((m=re.exec(t))){
+    let [,n,dd,mm,aa,dose,lote,estr,,local,uf]=m;n=n.trim();let vacina,fab='';
+    if(/^COVID-19\s/.test(n)){vacina='COVID-19';fab=tc(n.replace(/^COVID-19\s+/,''))}
+    else{vacina=tc(n.replace(/^VACINA\s+/,''));vacina=vacina.charAt(0).toUpperCase()+vacina.slice(1)}
+    dose=dose.trim();if(/^[ÚU]nica$/i.test(dose))dose='Dose única';else dose=dose.replace(/^(\d+)\/\d+$/,'$1ª dose');
+    doses.push({vacina,dose,data:`${aa}-${mm}-${dd}`,lote:lote==='-'?'':lote,fabricante:fab,local:tc(local)+'/'+uf+(/^servi[çc]o privado$/i.test(estr)?' · particular':'')});
+  }
+  return {nome,ano:nasc,doses};
+}
+function dataISO(s){s=String(s||'').trim();let m;
+  if((m=s.match(/^(\d{4})-(\d{2})-(\d{2})/)))return m[0];
+  if((m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/))){let a=m[3];if(a.length===2)a=(+a>40?'19':'20')+a;return `${a}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
+  if((m=s.match(/^(\d{1,2})[\/.-](\d{4})/)))return `${m[2]}-${m[1].padStart(2,'0')}-01`;return ''}
+function lerPadrao(txt){const out=[];
+  for(let l of String(txt).split(/\r?\n/)){l=l.replace(/^[\s>*•`|-]+|[\s`|]+$/g,'').trim();if(!l)continue;
+    const c=l.split(/\s*[;|\t]\s*/);if(c.length<3||!c[0])continue;if(/^vacina$/i.test(c[0])||/^-+$/.test(c[0]))continue;
+    out.push({vacina:c[0],dose:c[1]||'',data:dataISO(c[2]),lote:c[3]||'',fabricante:c[4]||'',local:c.slice(5).join(' · ')})}
+  return out}
+function lerTexto(t){t=String(t||'').trim();
+  if(/^[\[{]/.test(t)){try{const j=JSON.parse(t);if(Array.isArray(j))return j.some(x=>x&&x.resourceType)?lerFHIR(j):j;if(Array.isArray(j.doses))return j.doses;return lerFHIR(j)}catch(e){}}
+  if(/Cart[ãa]o Digital de Vacinas|CNES/.test(t)){const r=lerMeuSUS(t);if(r.doses.length){pendMeta=r;return r.doses}}
+  return lerPadrao(t)}
+async function pdfTexto(file){
+  if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=()=>no(new Error('Não consegui abrir o leitor de PDF. Confira a internet.'));document.head.appendChild(s)});
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let texto='';
+  for(let p=1;p<=Math.min(pdf.numPages,30);p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();texto+=tc.items.map(i=>i.str).join(' ')+'\n'}
+  return texto}
+let pendMeta=null;
+const MSG_FOTO='Fotos são lidas por uma IA da sua escolha: toque em “Ler com a sua IA”, copie as instruções e mande junto com as fotos para o ChatGPT, Claude, Gemini ou outra. Depois cole a resposta em “Colar texto”.';
+$('#arq').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  revBusy('Lendo '+(files.length>1?files.length+' arquivos':files[0].name)+'…');pendMeta=null;
+  try{let achadas=[],fotos=0,meta=null;
+    for(const f of files){const n=f.name.toLowerCase();
+      if(f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp)$/.test(n)){fotos++;continue}
+      if(f.type==='application/pdf'||n.endsWith('.pdf')){const tx=await pdfTexto(f);const r=lerMeuSUS(tx);if(r.doses.length){achadas.push(...r.doses);meta=meta||r}else achadas.push(...lerPadrao(tx));continue}
+      achadas.push(...lerTexto(await f.text()));if(pendMeta)meta=meta||pendMeta}
+    if(!achadas.length){revErr(fotos?MSG_FOTO:'Não reconheci vacinas neste arquivo. Se for um PDF escaneado, use “Ler com a sua IA”.');return}
+    mostrarRevisao(achadas,meta);if(fotos)toast('As fotos não foram lidas: use “Ler com a sua IA” para elas.')
+  }catch(err){revErr(err.message||String(err))}};
+$('#btnColar').onclick=()=>{modoRestaurar=false;$('#txtT').textContent='Colar texto';$('#txtN').textContent='Cole a resposta da sua IA (uma vacina por linha: '+PADRAO+'), um backup ou o texto copiado do Meu SUS Digital.';$('#txtA').value='';$('#dlgTxt').showModal()};
+$('#txtX').onclick=()=>$('#dlgTxt').close();
+$('#frmTxt').onsubmit=()=>{const t=$('#txtA').value.trim();if(!t)return;
+  if(modoRestaurar){modoRestaurar=false;let v;try{v=JSON.parse(t);if(!Array.isArray(v.doses)&&!Array.isArray(v.pessoas))throw 0}catch(e){toast('Backup inválido');return}restaurar(v);return}
+  pendMeta=null;try{const l=lerTexto(t);if(!l.length)throw new Error('Não reconheci vacinas no texto. Use uma linha por dose: '+PADRAO);mostrarRevisao(l,pendMeta)}catch(err){revErr(err.message||String(err))}};
+function restaurar(v){const ps=Array.isArray(v.pessoas)?v.pessoas:[{perfil:v.perfil||{},doses:v.doses||[]}];
+  const usar=p=>{carregar({pessoas:[{id:uid(),perfil:{...(p.perfil||{})},doses:(p.doses||[]).map(d=>({...d}))}],atual:0,importados:[]});salvar();render();toast('Ficha restaurada')};
+  if(ps.length===1){usar(ps[0]);return}
+  $('#escL').innerHTML=ps.map((p,i)=>`<button class="btn" type="button" data-e="${i}">${esc((p.perfil&&p.perfil.nome)||'Sem nome')} · ${(p.doses||[]).length} doses</button>`).join('');
+  $('#escL').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;$('#dlgE').close();usar(ps[+b.dataset.e])};$('#dlgE').showModal()}
+$('#escX').onclick=()=>$('#dlgE').close();
+$('#btnIA').onclick=()=>{$('#iaT').value=PROMPT_IA;$('#dlgIA').showModal()};
+$('#iaX').onclick=()=>$('#dlgIA').close();
+$('#iaC').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT_IA);toast('Instruções copiadas')}catch(e){const a=$('#iaT');a.focus();a.select();toast('Selecionei o texto: copie e cole na sua IA')}};
+$('#iaP').onclick=()=>{$('#dlgIA').close();$('#btnColar').click()};
+function mostrarRevisao(lista,meta){
+  $('#review').hidden=false;pendMeta=meta||null;
+  pend=lista.filter(d=>d&&d.vacina).map(d=>({id:uid(),origem:'importado',vacina:String(d.vacina).trim(),data:String(d.data||'').slice(0,10),dose:d.dose||'',lote:d.lote||'',fabricante:d.fabricante||'',local:d.local||''}));
+  if(!pend.length){revErr('Nenhuma vacina encontrada. Confira o texto ou digite à mão.');return}
+  const chave=d=>(regraDe(d.vacina)?.k||d.vacina.toLowerCase())+'|'+d.data;const ja=new Set(state.doses.map(chave));
+  const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().split(/\s+/)[0];
+  const aviso=meta&&meta.nome?`<p class="note">Carteira do Meu SUS Digital de <b>${esc(meta.nome)}</b>.${state.perfil.nome&&nz(state.perfil.nome)!==nz(meta.nome)?` <span class="dup">A ficha aberta é de ${esc(state.perfil.nome)}: se não for a mesma pessoa, toque em Descartar, abra a ficha certa no topo e importe de novo.</span>`:''}</p>`:'';
+  $('#revBody').innerHTML=aviso+`<p class="note">${pend.length} dose(s) encontradas. Desmarque o que estiver errado; você pode editar depois.</p>`+pend.map((d,i)=>{const dup=ja.has(chave(d));
+    return`<label class="rv"><input type="checkbox" data-i="${i}" ${dup?'':'checked'}><span><b>${esc(d.vacina)}</b> — ${fmt(d.data)}${d.dose?' · '+esc(d.dose):''}<br><small>${esc([d.fabricante,d.lote&&'Lote '+d.lote,d.local].filter(Boolean).join(' · '))}</small>${dup?'<br><span class="dup">Já está na caderneta</span>':''}${semVivas()&&ehViva(d.vacina)?'<br><span class="dup">Vírus vivo — contraindicada para você</span>':''}${d.data?'':'<br><span class="dup">Sem data — confira depois</span>'}</span></label>`}).join('');
+  $('#revAct').hidden=false;$('#revOk').hidden=false}
+let loteClaude=null,alvoClaude=null;
+function fecharLote(){if(loteClaude){book.importados=[...book.importados,loteClaude];loteClaude=null;$('#review h2').textContent='Revisar importação'}}
+$('#revOk').onclick=()=>{const sel=[...document.querySelectorAll('#revBody input:checked')].map(c=>pend[+c.dataset.i]);state.doses.push(...sel);if(pendMeta&&pendMeta.ano&&!state.perfil.ano)state.perfil.ano=pendMeta.ano;if(pendMeta&&pendMeta.nome&&!state.perfil.nome)state.perfil.nome=pendMeta.nome.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());pendMeta=null;fecharLote();salvar();render();$('#review').hidden=true;toast(sel.length+' dose(s) adicionadas')};
+$('#revCancel').onclick=()=>{$('#review').hidden=true;pend=[];if(loteClaude){fecharLote();salvar()}};
+
+/* ---------- backup ---------- */
+async function copiar(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Não consegui copiar neste aparelho')}}
+$('#cpResumo').onclick=()=>{const l=[...state.doses].sort((a,b)=>a.vacina.localeCompare(b.vacina)||(a.data||'').localeCompare(b.data||''))
+  .map(d=>`${d.vacina} — ${fmt(d.data)}${d.dose?' ('+d.dose+')':''}${d.lote?' · lote '+d.lote:''}${d.local?' · '+d.local:''}`);
+  copiar(`Caderneta de vacinação — ${state.perfil.nome}\n\n`+l.join('\n'),'Resumo copiado')};
+$('#cpJson').onclick=()=>copiar(JSON.stringify(book),'Backup copiado');
+let modoRestaurar=false;
+$('#restaurar').onclick=()=>{modoRestaurar=true;$('#txtT').textContent='Restaurar backup';$('#txtN').textContent='Cole aqui o backup copiado (do app antigo ou de outro aparelho). Ele substitui a caderneta desta conta.';$('#txtA').value='';$('#dlgTxt').showModal()};
+$('#dlgTxt').addEventListener('close',()=>{setTimeout(()=>{modoRestaurar=false},0)});
+/* ---------- PDF em formato de caderneta ---------- */
+async function gerarPDF(){
+  toast('Gerando PDF…');
+  try{
+  if(!window.jspdf)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=()=>no(new Error('Não consegui carregar o gerador de PDF.'));document.head.appendChild(s)});
+  const doc=gerarDoc(new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}));
+  const nome=(state.perfil.nome||'caderneta').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').toLowerCase();
+  baixar(`caderneta-vacinacao-${nome}.pdf`,doc.output('blob'));
+  }catch(e){toast(e&&e.message?e.message:'Não foi possível gerar o PDF')}
+}
+function gerarDoc(doc){
+  const T=s=>String(s??'').replace(/[—–]/g,'-').replace(/[“”]/g,'"').replace(/[^\x00-\xFF]/g,'');
+  const W=297,H=210,M=10,LW=15,TOP=36,BOT=H-12,HEAD=11,MINR=21,PER=6;
+  const BLUE=[29,58,138],YEL=[242,194,48],RED=[196,54,31],INK=[20,34,77],GRY=[110,118,140];
+  const sv=semVivas();
+  const g={};for(const d of state.doses){const r=regraDe(d.vacina);const k=r?r.k:(d.vacina||'Sem nome');(g[k]=g[k]||{r,doses:[]}).doses.push(d)}
+  const ordem=k=>{const i=REGRAS.findIndex(r=>r.k===k);return i<0?99:i};
+  const grupos=Object.entries(g).map(([k,v])=>({k,...v,doses:v.doses.slice().sort((a,b)=>(a.data||'').localeCompare(b.data||''))})).sort((a,b)=>ordem(a.k)-ordem(b.k)||a.k.localeCompare(b.k));
+  let pag=0;
+  const cab=()=>{if(pag++)doc.addPage();
+    doc.setFillColor(...YEL);doc.rect(0,0,W,29,'F');
+    doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setFontSize(13);doc.text(T('CADERNETA DE VACINAÇÃO - ADULTO'),M,9);
+    doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(T(state.perfil.nome||''),M,18.5);
+    doc.setFont('helvetica','normal');doc.setFontSize(13);
+    doc.text(T(state.perfil.ano?`Nascimento: ${state.perfil.ano}   ·   Idade: ${idade()} anos`+(saude()?'   ·   Profissional de saúde':''):''),M,25.5);
+    doc.setFontSize(8);doc.text(T('Emitida em '+fmtD(new Date())),W-M,8,{align:'right'});
+    if(sv){doc.setFillColor(...RED);doc.roundedRect(W-M-78,17,78,8,1.5,1.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text(T('NÃO APLICAR VACINAS DE VÍRUS VIVO'),W-M-39,22.2,{align:'center'})}
+    doc.setTextColor(...GRY);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text(T('Página '+pag),W-M,H-5,{align:'right'});
+    doc.text(T('Gerada pelo app Caderneta de Vacinação. Lotes marcados com (?) são leituras incertas da caderneta de papel.'),M,H-5)};
+  const NC=6,NW=44,RH=19.5,HH=8,colW=(W-2*M-NW)/NC;
+  const rot=i=>i<3?`${i+1}ª dose`:`Reforço ${i-2}`;
+  if(!grupos.length){cab();doc.setTextColor(...INK);doc.setFontSize(12);doc.text('Nenhuma vacina registrada.',M,TOP+10)}
+  let y=BOT+1;
+  const cabTab=()=>{cab();y=TOP;doc.setDrawColor(...INK);doc.setLineWidth(.35);doc.setFillColor(...BLUE);doc.rect(M,y,W-2*M,HH,'FD');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('VACINA',M+3,y+5.4);
+    for(let j=0;j<NC;j++)doc.text(T(j<3?`${j+1}ª DOSE`:'REFORÇO'),M+NW+j*colW+colW/2,y+5.4,{align:'center'});y+=HH};
+  for(const G of grupos){
+    const nr=Math.max(1,Math.ceil(G.doses.length/NC));
+    if(y+nr*RH>BOT)cabTab();
+    const viva=sv&&(G.r?G.r.viva:ehViva(G.k));
+    doc.setDrawColor(...INK);doc.setLineDashPattern([],0);doc.setLineWidth(.35);
+    doc.setFillColor(...(viva?[250,224,218]:[245,242,232]));doc.rect(M,y,NW,nr*RH,'FD');
+    doc.setTextColor(...(viva?RED:INK));doc.setFont('helvetica','bold');doc.setFontSize(9);
+    const tl=doc.splitTextToSize(T(G.k.toUpperCase()),NW-5);doc.text(tl,M+3,y+6);
+    if(viva){doc.setFontSize(7);doc.text('VÍRUS VIVO - NÃO REPETIR',M+3,y+6+tl.length*3.8+1)}
+    for(let k=0;k<nr*NC;k++){const r=Math.floor(k/NC),j=k%NC;const x=M+NW+j*colW,yy=y+r*RH;const d=G.doses[k];
+      doc.setDrawColor(...INK);doc.setLineDashPattern([],0);doc.setLineWidth(.35);
+      const fora=!d&&G.r&&G.r.tipo==='serie'&&k>=G.r.n(idade());
+      if(fora){doc.setFillColor(222,222,222);doc.rect(x,yy,colW,RH,'FD')}else doc.rect(x,yy,colW,RH);
+      if(!d)continue;
+      doc.setDrawColor(...BLUE);doc.setLineWidth(.4);doc.setLineDashPattern([1.2,.8],0);doc.roundedRect(x+1.5,yy+1.5,colW-3,RH-3,1.4,1.4);doc.setLineDashPattern([],0);
+      doc.setTextColor(...GRY);doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.text(T(d.dose||rot(k)),x+3.5,yy+5);
+      doc.setTextColor(...BLUE);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(T(fmt(d.data)),x+3.5,yy+9.6);
+      doc.setTextColor(...INK);doc.setFont('helvetica','normal');doc.setFontSize(6.5);
+      const l1=d.lote?'Lote: '+d.lote:'',l2=[d.fabricante,d.local].filter(Boolean).join(' · ');
+      const ls=[l1,l2].filter(Boolean).map(s=>doc.splitTextToSize(T(s),colW-6)[0]);if(ls.length)doc.text(ls,x+3.5,yy+12.6)}
+    y+=nr*RH;
+  }
+  /* página final: pendências */
+  const TW=W-2*M-8;
+  const inl=(t,sub)=>{doc.setFont('helvetica','bold');doc.setFontSize(10);const lt=doc.splitTextToSize(T(t),TW);const w=doc.getTextWidth(lt[lt.length-1]);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);const one=sub&&doc.getTextWidth(T(sub))<=TW-w-4;return {lt,w,one,l:sub&&!one?doc.splitTextToSize(T(sub),TW):[]}};
+  const altItem=(t,sub)=>{const q=inl(t,sub);return 4.2*q.lt.length+4*q.l.length+2.2};
+  const itensTomar=ultimoTomar.length?ultimoTomar.map(t=>[t.k,[t.x,t.n].filter(Boolean).join(' · ')]):[['Nada pendente pelo que está registrado.','']];
+  const proibTxt=[...REGRAS.filter(r=>r.viva).map(r=>r.k),'BCG','Pólio oral (VOP)'].join(', ');
+  const est=7+itensTomar.reduce((s,[t,u])=>s+altItem(t,u),0)+(sv?11+altItem(proibTxt,''):0)+(obsDe().length?11+obsDe().reduce((s,n)=>s+altItem(n,''),0):0)+8;
+  if(grupos.length&&y+10+est<=BOT){y+=10}else{cab();y=TOP+2}
+  doc.setTextColor(...INK);
+  const tit=t=>{if(y>BOT-14){cab();y=TOP+2}doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...INK);doc.text(T(t),M,y);y+=7};
+  const item=(t,sub,cor)=>{if(y+altItem(t,sub)>BOT){cab();y=TOP+2}doc.setFillColor(...cor);doc.circle(M+1.5,y-1.2,1.2,'F');doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(10);
+    const q=inl(t,sub);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(q.lt,M+5,y);y+=4.2*(q.lt.length-1);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...GRY);
+    if(q.one)doc.text(T(sub),M+5+q.w+4,y);else if(q.l.length){doc.text(q.l,M+5,y+4);y+=4*q.l.length}
+    y+=4.2+2.2};
+  tit('O que tomar agora');
+  if(ultimoTomar.length)ultimoTomar.forEach(t=>item(t.k,[t.x,t.n].filter(Boolean).join(' · '),t.c==='warn'?[176,120,0]:RED));
+  else item('Nada pendente pelo que está registrado.','',[31,107,74]);
+  if(sv){y+=4;tit('Não aplicar - vírus vivo atenuado');item(proibTxt,'',RED)}
+  if(obsDe().length){y+=4;tit('Observações');obsDe().forEach(n=>item(n,'',BLUE))}
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...GRY);
+  doc.text(T('Referência geral do calendário do adulto (PNI). Confirme indicações e intervalos com seu médico.'),M,Math.min(y+6,BOT));
+  return doc;
+}
+$('#btnPdf').onclick=gerarPDF;
+/* ---------- HTML para enviar (WhatsApp) ---------- */
+function gruposOrdenados(){
+  const g={};for(const d of state.doses){const r=regraDe(d.vacina);const k=r?r.k:(d.vacina||'Sem nome');(g[k]=g[k]||{r,doses:[]}).doses.push(d)}
+  const ordem=k=>{const i=REGRAS.findIndex(r=>r.k===k);return i<0?99:i};
+  return Object.entries(g).map(([k,v])=>({k,...v,doses:v.doses.slice().sort((a,b)=>(a.data||'').localeCompare(b.data||''))})).sort((a,b)=>ordem(a.k)-ordem(b.k)||a.k.localeCompare(b.k));
+}
+function textoResumo(){
+  const L=[`*Caderneta de vacinação - ${state.perfil.nome||''}*`];
+  if(semVivas())L.push('⚠️ NÃO pode tomar vacinas de vírus vivo');
+  for(const G of gruposOrdenados())L.push(`\n*${G.k}*\n`+G.doses.map(d=>`• ${fmt(d.data)}${d.dose?' - '+d.dose:''}${d.lote?' (lote '+d.lote+')':''}`).join('\n'));
+  if(ultimoTomar.length)L.push('\n*O que tomar agora*\n'+ultimoTomar.map(t=>`• ${t.k}`).join('\n'));
+  return L.join('\n');
+}
+function gerarHTML(){
+  const sv=semVivas(),nome=state.perfil.nome||'Caderneta';
+  const rot=i=>i<3?`${i+1}ª dose`:`Reforço ${i-2}`;
+  const linhas=gruposOrdenados().map(G=>{const viva=sv&&(G.r?G.r.viva:ehViva(G.k));
+    return `<section class="v${viva?' viva':''}"><h2>${esc(G.k)}${viva?'<small>Vírus vivo — não repetir</small>':''}</h2><div class="ds">${G.doses.map((d,i)=>`<div class="d"><span>${esc(d.dose||rot(i))}</span><b>${fmt(d.data)}</b>${d.lote?`<i>Lote ${esc(d.lote)}</i>`:''}${(d.fabricante||d.local)?`<i>${esc([d.fabricante,d.local].filter(Boolean).join(' · '))}</i>`:''}</div>`).join('')}</div></section>`}).join('');
+  const tomar=ultimoTomar.length?`<h2 class="t">O que tomar agora</h2><ul>${ultimoTomar.map(t=>`<li><b>${esc(t.k)}</b><br><small>${esc([t.x,t.n].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`:'';
+  const proib=sv?`<h2 class="t">Não aplicar — vírus vivo atenuado</h2><p>${esc([...REGRAS.filter(r=>r.viva).map(r=>r.k),'BCG','Pólio oral (VOP)'].join(', '))}</p>`:'';
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vacinas — ${esc(nome)}</title><style>
+body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#14224d;background:#fbf8ef}
+header{background:#f2c230;padding:22px 18px}h1{margin:0;font-size:26px}header p{margin:4px 0 0}.nm{font-size:24px;font-weight:800;margin-top:10px}.dt{font-size:18px}
+.alerta{display:inline-block;margin-top:10px;background:#c4361f;color:#fff;font-weight:700;padding:6px 12px;border-radius:99px;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:16px}
+.v{background:#fff;border:1px solid #e3dcc6;border-radius:12px;padding:12px 14px;margin:0 0 12px}.v h2{margin:0 0 8px;font-size:18px}
+.v h2 small{display:block;color:#c4361f;font-size:13px}.viva{border-color:#f0b4a8;background:#fdf1ee}
+.ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.d{border:2px dashed #1d3a8a;border-radius:8px;padding:6px 9px;font-size:13px}.d span{display:block;color:#6e768c;font-size:12px}
+.d b{display:block;color:#1d3a8a;font-size:17px}.d i{display:block;font-style:normal}
+h2.t{font-size:20px;margin:22px 0 8px}ul{padding-left:20px}li{margin-bottom:8px}li small{color:#55618a}
+footer{color:#6e768c;font-size:12px;padding:16px}
+</style></head><body><header><h1>Caderneta de Vacinação</h1><p class="nm">${esc(nome)}</p>${state.perfil.ano?`<p class="dt">Nascimento: ${esc(state.perfil.ano)} · Idade: ${idade()} anos${saude()?' · Profissional de saúde':''}</p>`:''}${sv?'<span class="alerta">NÃO aplicar vacinas de vírus vivo</span>':''}</header>
+<main>${linhas||'<p>Nenhuma vacina registrada.</p>'}${tomar}${proib}</main>
+<footer>Gerada em ${fmtD(new Date())}. Referência geral do calendário do adulto (PNI); confirme indicações com o médico.</footer></body></html>`;
+}
+$('#btnHtml').onclick=()=>{
+  const nome=(state.perfil.nome||'caderneta').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').toLowerCase();
+  baixar(`vacinas-${nome}.html`,new Blob([gerarHTML()],{type:'text/html'}));toast('Arquivo baixado: envie pelo WhatsApp como documento')};
+function baixar(nome,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
+
+render();
+}
+</script>
 </body>
 </html>
