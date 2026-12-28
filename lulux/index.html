@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=50"></script>
+<script src="ateliers.js?v=51"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -73,6 +73,9 @@ button{cursor:pointer}
 .msg{background:var(--soft);border-radius:var(--r);padding:10px 12px;font-size:14px}
 main{padding-block:16px 110px;display:flex;flex-direction:column;gap:14px}
 .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vh.um{flex-wrap:nowrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo .btn{width:100%;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips>.mut{align-self:center;font-size:13px}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
@@ -107,6 +110,7 @@ img.ext{position:absolute;inset:0}
 .seg button.on{background:var(--soft);color:var(--accent)}
 .empty{border:1px dashed var(--line);border-radius:var(--r);padding:22px 16px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:center}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.filters select.ativo{border-color:var(--accent)!important;color:var(--accent);font-weight:700}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
 .tabs div{display:flex;max-width:720px;margin:0 auto}
 .tabs button{flex:1;border:0;background:transparent;padding:14px 2px 12px;font-size:12px;font-weight:600;color:var(--muted);border-top:3px solid transparent;min-width:0}
@@ -746,8 +750,6 @@ A.fechar=function(){closeSheet()};
 A.entrar=function(){var s=$('#splash');if(s){s.classList.add('out');setTimeout(function(){s.hidden=true},400)}};
 A.tab=function(id){tab=id;lsSet(LS+'tab',id);window.scrollTo(0,0);render(true)};
 A.sub=function(id,b){sub[b.dataset.g]=id;render(true)};
-A.filtro=function(id){filt.pecas=id;render(true)};
-A.filtroAutor=function(id){filt.pa=id;render(true)};
 A.quem=function(){var l=S.pessoas.slice().sort(function(x,y){return String(x.nome).localeCompare(String(y.nome))});if(ESCOLA&&!isDono)l=l.filter(function(p){return p.id===userEmail});
   openSheet(ESCOLA?(isDono?'Alunos':'Sua conta'):'Usuários',(ESCOLA&&isDono?pedidosHtml():'')+'<div class="list">'+l.map(function(p){var fi=ESCOLA&&isDono?by('fichas',p.id):null,tel=(fi&&fi.tel)||p.tel;return '<div class="card">'+avatar(p.id,p.nome,'lg')+'<span class="col"><strong>'+esc(p.nome)+(ESCOLA&&AT.donos.indexOf(p.id)>=0?' <span class="tag">administra</span>':'')+'</strong><span class="mut">'+esc(p.id)+'</span>'+(isDono&&tel?'<span class="mut">WhatsApp: '+esc(tel)+'</span>':'')+(ESCOLA&&isDono&&AT.donos.indexOf(p.id)<0&&planoAluno(p.id)?'<span>'+esc(plNome(planoAluno(p.id)))+(conf().financeiro&&planoAluno(p.id)!=='av'?' · <strong class="tn">'+reais(valorAluno(p.id))+'</strong>'+(combinado(p.id)?' <span class="tag">combinado</span>':''):'')+'</span>':'')+(ESCOLA?turmasDe(p.id).map(function(t){return '<span class="mut">'+esc(t.nome||'Turma')+' · '+esc(quando(t))+' · '+esc(plNome(planoDe(t,p.id).freq).toLowerCase())+'</span>'}).join(''):'')+((isDono||p.id===userEmail)?'<span class="acts">'+(ESCOLA&&isDono&&AT.donos.indexOf(p.id)<0?'<button class="btn sm" data-act="editaAluno" data-id="'+esc(p.id)+'">Editar</button>':'')+'<label class="btn sm ic-cam">Câmera<input type="file" accept="image/*" capture="user" data-av="'+esc(p.id)+'" hidden></label><label class="btn sm ic-gal">Galeria<input type="file" accept="image/*" data-av="'+esc(p.id)+'" hidden></label></span>':'')+'</span>'+(isDono&&p.id!==userEmail?'<button class="btn sm dan" data-act="del" data-col="pessoas" data-id="'+esc(p.id)+'">Excluir</button>':'')+'</div>'}).join('')+'</div>'
   +(isDono?'<div class="sec"><h3>'+(ESCOLA?'Adicionar aluno':'Novo usuário')+'</h3>'+fld('Nome',inp('u-nome','text','','maxlength="40"'))+fld('E-mail da conta Google',inp('u-mail','text','','inputmode="email" autocapitalize="none" autocomplete="off"'))+(ESCOLA?fld('WhatsApp (opcional)',inp('u-tel','tel','','maxlength="20" inputmode="tel" autocomplete="off"'))+plCampos({pl:'u-pl',val:'u-val',ini:'u-ini'},'7','',today())+'<p class="mut">Já é aluno antigo? Em “Começa em”, ponha uma data do mês passado ou antes: a mensalidade entra inteira.</p>':'')+'<div class="acts"><button class="btn pri" data-act="novoUser">'+(ESCOLA?'Adicionar aluno':'Adicionar usuário')+'</button></div></div>':'<p class="mut">'+(ESCOLA?'Só a professora adiciona alunos.':'Só o dono do caderno adiciona usuários.')+'</p>')
@@ -856,12 +858,14 @@ V.pecas=function(){var all=vis().slice().sort(function(a,b){return ESCOLA?String
   if(!ESCOLA){all.forEach(function(p){var a=aut(p);if(!a)semA=true;else if(auts.indexOf(a)<0)auts.push(a)});auts.sort(function(a,b){return a.localeCompare(b)})}
   if(auts.length+(semA?1:0)<2||(filt.pa==='-'?!semA:filt.pa&&auts.indexOf(filt.pa)<0))filt.pa='';
   if(filt.pa)l=l.filter(function(p){var a=aut(p);return filt.pa==='-'?!a:a===filt.pa});
-  var h='<div class="vh"><h2>Peças</h2><span class="acts"><button class="btn" data-act="colecoes">Coleções</button><button class="btn" data-act="novaAntiga">Peça antiga</button><button class="btn pri" data-act="novaPeca">Nova peça</button></span></div>'
+  var h='<div class="vh um"><h2>Peças</h2><button class="btn pri" data-act="novaPeca">Nova peça</button></div><div class="duo"><button class="btn" data-act="colecoes">Coleções</button><button class="btn" data-act="novaAntiga">Peça antiga</button></div>'
    +(ESCOLA?seg('pecas',[['minhas','Minhas peças'],['escola',isDono?'Dos alunos':'Do ateliê']]):'');
   if(esc2&&!all.length)return h+empty('pecas',eProf()?'Aqui aparecem as peças dos alunos.':'Aqui aparecem as peças que os colegas e '+(TX.professora||'a professora')+' abrirem para todo o ateliê.');
   if(!all.length)return h+empty('pecas','Nenhuma peça registrada ainda. Cada peça ganha uma ficha com argila, esmaltes e fotos de cada fase.','novaPeca','Registrar a primeira peça');
-  if(!(esc2&&!eProf()))h+='<div class="chips">'+[['todas','Todas'],['andamento','Em andamento'],['queima','Esperando queima'],['prontas','Prontas']].map(function(c){return '<button class="chip'+(filt.pecas===c[0]?' on':'')+'" data-act="filtro" data-id="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
-  if(auts.length+(semA?1:0)>1)h+='<div class="chips" role="group" aria-label="Quem fez"><span class="mut">Quem fez</span>'+[['','Todos']].concat(auts.map(function(a){return [a,a]})).concat(semA?[['-','Sem nome']]:[]).map(function(c){return '<button class="chip'+(filt.pa===c[0]?' on':'')+'" data-act="filtroAutor" data-id="'+esc(c[0])+'"'+(filt.pa===c[0]?' aria-pressed="true"':'')+'>'+(c[0]&&c[0]!=='-'?avNome(c[0]):'')+esc(c[1])+'</button>'}).join('')+'</div>';
+  /* filtros em listas de escolher, lado a lado: ocupam uma linha só */
+  var fs2='';if(!(esc2&&!eProf()))fs2+='<select data-f="pecas" id="f-pecas" aria-label="Etapa"'+(filt.pecas!=='todas'?' class="ativo"':'')+'>'+opts([['todas','Todas as etapas'],['andamento','Em andamento'],['queima','Esperando queima'],['prontas','Prontas']],filt.pecas)+'</select>';
+  if(auts.length+(semA?1:0)>1)fs2+='<select data-f="pa" id="f-pa" aria-label="Quem fez"'+(filt.pa?' class="ativo"':'')+'>'+opts(auts.map(function(a){return [a,a]}).concat(semA?[['-','Sem nome']]:[]),filt.pa,'Quem fez: todos')+'</select>';
+  if(fs2)h+='<div class="filters">'+fs2+'</div>';
   if(!l.length)return h+'<div class="empty">Nenhuma peça neste filtro.</div>';
   return h+'<div class="list">'+l.map(function(p){var f=p.fotos||{};
     return '<button class="card" data-act="verPeca" data-id="'+esc(p.id)+'"><span class="th">'+img(f.final||f.biscoito||f.crua||p.refFoto)+'</span><span class="col"><span><span class="num">#'+esc(p.num)+'</span> <strong>'+esc(p.nome||'Peça')+'</strong>'+(p.surpresa?' <span class="tag warn">Surpresa</span>':'')+visTag(p)+(!p.argilaId&&minha(p)?' <span class="tag">completar</span>':'')+'</span><span class="mut">'+avNome(p.autor)+esc(p.autor||'')+(ESCOLA&&!minha(p)&&!eProf()?'':' · '+esc(argNome(p))+' · '+esc(etq(p.etapa||'')))+(colDe(p)?' · coleção '+esc(colDe(p).nome):'')+'</span>'+(ESCOLA&&!minha(p)&&!eProf()?'':track(p.etapa))+'</span></button>'}).join('')+'</div>'};
@@ -2960,7 +2964,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=50;
+var VERSAO=51;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
