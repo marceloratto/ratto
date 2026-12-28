@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=48"></script>
+<script src="ateliers.js?v=49"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -786,7 +786,25 @@ function avAbre(file,email){var u=URL.createObjectURL(file),im=new Image();
   im.onerror=function(){toast('Não consegui abrir essa imagem.')};im.src=u}
 A.avSalva=function(){var m=AV;if(!m)return;var c=document.createElement('canvas');c.width=c.height=200;c.getContext('2d').drawImage(m.im,-m.x/m.s,-m.y/m.s,m.V/m.s,m.V/m.s,0,0,200,200);
   return put('avatares',m.email,{d:c.toDataURL('image/jpeg',0.85),em:new Date().toISOString()}).then(function(ok){if(ok){toast('Foto salva.');AV=null;A.quem()}})};
-A.login=function(){var p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(function(e){var c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('Não foi possível entrar. Tente de novo.')})};
+/* Login direto no Google: a página vai ao Google e volta para AT.google.volta com o crachá (id_token) no endereço.
+   Não passa por firebaseapp.com, que o Safari do iPhone bloqueia ("Unable to save initial state").
+   Só vale quando o ateliê tem google.cliente e o app está aberto no mesmo domínio de google.volta; fora disso, usa a janela do Firebase. */
+var gIndo=false;
+function gCfg(){var g=AT.google;return g&&g.cliente&&g.volta&&new URL(g.volta).origin===location.origin?g:null}
+function gAleat(){var a=new Uint8Array(24);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
+function gVai(g){var k={s:gAleat(),n:gAleat(),em:Date.now()};lsSet(LS+'glogin',JSON.stringify(k));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:g.cliente,redirect_uri:g.volta,response_type:'id_token',scope:'openid email profile',state:k.s,nonce:k.n,prompt:'select_account'}))}
+/* na volta: confere se foi este aparelho que pediu, limpa o endereço e devolve {token} ou {erro} */
+function gVolta(){var h=location.hash.slice(1),q,k=null,d;if(!/(^|&)(id_token|error)=/.test(h))return null;
+  q=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);
+  try{k=JSON.parse(lsGet(LS+'glogin'))}catch(e){}lsSet(LS+'glogin','');
+  if(q.get('error'))return{erro:q.get('error')==='access_denied'?'':q.get('error')};
+  if(!k||!k.s||k.s!==q.get('state')||Date.now()-k.em>9e5)return{erro:'pedido-vencido'};
+  try{d=JSON.parse(atob(q.get('id_token').split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return{erro:'resposta-invalida'}}
+  return d.nonce===k.n?{token:q.get('id_token')}:{erro:'resposta-invalida'}}
+function entrarTela(erro){sx((erro?'<p class="msg">Não foi possível entrar. Tente de novo.<br><small>'+esc(erro)+'</small></p>':'')+'<button class="btn pri" data-act="login">Entrar com Google</button>')}
+A.login=function(){var g=gCfg();if(g){gVai(g);return}
+  var p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(function(e){var c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')entrarTela(c||'erro')})};
 A.sair=function(){return auth.signOut().then(function(){location.reload()})};
 var SEED=null,seedFeito=false;
 function seedImgs(){if(seedFeito||!SEED||!isDono||!loaded.inspiracoes)return;seedFeito=true;Object.keys(SEED.inspiracoes||{}).forEach(function(id){var a=by('inspiracoes',id),k=SEED.inspiracoes[id];if(a&&!a.img&&!a.foto&&k.img)upd('inspiracoes',id,{img:k.img})})}
@@ -2928,8 +2946,10 @@ firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore();
 fs.enablePersistence({synchronizeTabs:true}).catch(function(){});
 db=fs;assets=fotoShim;
 new MutationObserver(hidrata).observe(document.body,{childList:true,subtree:true});
+var gv=gVolta();
+if(gv&&gv.token){gIndo=true;auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(gv.token)).then(function(){gIndo=false},function(e){gIndo=false;gv={erro:e&&e.code||'erro'};entrarTela(gv.erro)})}
 auth.onAuthStateChanged(function(u){
-  if(!u){userEmail=null;me=null;sx('<button class="btn pri" data-act="login">Entrar com Google</button>');return}
+  if(!u){userEmail=null;me=null;if(gIndo)sx('<span class="mut">Entrando…</span>');else{entrarTela(gv&&gv.erro);gv=null}return}
   userEmail=String(u.email||'').toLowerCase();isDono=AT.donos.indexOf(userEmail)>=0;
   sx('<span class="mut">Entrando…</span>');
   fs.collection('pessoas').doc(userEmail).get().then(function(d){
@@ -2940,7 +2960,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=48;
+var VERSAO=49;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
