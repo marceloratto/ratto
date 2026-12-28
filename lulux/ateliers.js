@@ -21,7 +21,7 @@ window.ATELIES = {
       appId: "1:372307770132:web:bc73d7491ba7effa382001"
     },
     // Login direto no Google (ver gCfg no index.html). 'cliente' é o ID do cliente OAuth do projeto; 'volta' tem que estar igual em "URIs de redirecionamento autorizados".
-    google: { cliente: '', volta: 'https://ratto.app.br/lulux/' },
+    google: { cliente: '372307770132-42nv4kghk3r50ndlhm8kqppsdqmj9ha6.apps.googleusercontent.com', volta: 'https://ratto.app.br/lulux/' },
     donos: ['marceloratto71@gmail.com'],   // os mesmos de firestore.rules
     estoqueInicial: false,                  // true oferece estoque-inicial.json (lote lido das etiquetas)
     escola: false,                          // sem aulas, turmas e pedidos de cadastro
@@ -45,7 +45,7 @@ window.ATELIES = {
       messagingSenderId: '950220217287',
       appId: '1:950220217287:web:c9706aacff2bb0f89057e2'
     },
-    google: { cliente: '', volta: 'https://ratto.app.br/juliana/' },   // a página juliana/ repassa a resposta para o programa
+    google: { cliente: '950220217287-519hu90s7j8st43uuju9a8b4q7i32ndc.apps.googleusercontent.com', volta: 'https://ratto.app.br/juliana/' },   // a página juliana/ repassa a resposta para o programa
     // Só a professora administra: aceita alunos, monta turmas, queimas e contas. Os mesmos de ateliers/juliana/firestore.rules.
     donos: ['julianaelael.atelie@gmail.com'],
     // A professora vê as peças de todos os alunos e cuida das queimas e das contas. Os mesmos de firestore.rules (professora).
