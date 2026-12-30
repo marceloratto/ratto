@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=52"></script>
+<script src="ateliers.js?v=53"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -514,6 +514,50 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 .rk-svg .rk-fita{fill:var(--surface);stroke:var(--ink);stroke-width:1.1}
 @media (max-width:430px){.wm.txt b{font-size:14.5px;letter-spacing:-.02em}}
 @media (max-width:380px){.tabs.aperta button{font-size:9.4px;letter-spacing:-.03em}}
+/* ---------- molde, verniz e fogo ---------- */
+.shead{position:relative;z-index:4}
+.tor-topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;margin:0 -16px;padding:0 16px 8px;background:var(--bg)}
+.tor-topo::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:var(--bg)}
+.tor-palco{position:relative;height:min(46vh,430px);min-height:240px;border-radius:22px 28px 20px 26px/26px 20px 28px 22px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line),0 2px 0 var(--line),0 10px 12px -8px rgba(var(--t-sh),.35);--cal:0;
+  background:radial-gradient(110% 85% at 26% 12%,#f6f1ea 0,#ded6cb 48%,#b7ac9e 100%);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tor-palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.tor-palco:not(.livre) canvas{cursor:pointer}
+.tor-fogo{position:absolute;inset:0;opacity:var(--cal);background:radial-gradient(75% 70% at 50% 62%,#ffb35c 0,#d9591c 34%,#5a1a08 68%,#1d0904 100%)}
+#tor-cx .msg{margin:18px}
+.tor-med{opacity:calc(1 - var(--cal)*3);position:absolute;left:12px;top:10px;display:flex;flex-direction:column;line-height:1.15;color:#3a2a1e;pointer-events:none;font-variant-numeric:tabular-nums}
+.tor-med strong{font-family:var(--display);font-size:17px}.tor-med small{font-size:11.5px;font-weight:600;opacity:.75}
+.tor-grau{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--display);font-weight:700;font-size:26px;color:#fff3df;text-shadow:0 1px 8px rgba(60,15,0,.8);pointer-events:none;font-variant-numeric:tabular-nums}
+.tor-bt{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:9px}
+.tor-bt .chip{width:42px;height:40px;padding:0;display:grid;place-items:center}
+.tor-bt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tor-bt .chip:disabled{opacity:.4}
+#tor-painel{display:flex;flex-direction:column;gap:14px}#tor-painel p{margin:0}
+#tor-passos{flex-wrap:nowrap}
+.tor-fita{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:4px 16px 12px;scroll-padding:16px;-webkit-overflow-scrolling:touch}
+.tor-of{flex:none;width:92px;display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:6px;border:0;background:var(--surface);text-align:left;border-radius:16px 20px 14px 18px/18px 14px 20px 16px;box-shadow:inset 0 0 0 1px var(--line),0 2px 0 var(--line);min-width:0}
+.tor-of.on{box-shadow:inset 0 0 0 2.5px var(--accent),0 2px 0 var(--line)}
+.tor-of .tor-sw{width:100%;height:58px}
+.tor-of b{font-size:12.5px;line-height:1.2;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.tor-of small{font-size:11px;line-height:1.2;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.tor-of small.ale{color:var(--warn);font-weight:600}.tor-of:disabled{opacity:.6}
+.tor-sw{flex:none;width:48px;height:48px;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--muted);background-color:var(--soft);border:1px solid var(--line);border-radius:12px 16px 11px 15px/15px 11px 16px 12px;position:relative;overflow:hidden}
+.tor-sw[data-p]::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 30%,var(--p1) 0 1.6px,transparent 2.2px),radial-gradient(circle at 64% 22%,var(--p2) 0 1.2px,transparent 1.8px),radial-gradient(circle at 78% 62%,var(--p1) 0 1.9px,transparent 2.5px),radial-gradient(circle at 40% 72%,var(--p2) 0 1.4px,transparent 2px),radial-gradient(circle at 12% 84%,var(--p1) 0 1.1px,transparent 1.7px),radial-gradient(circle at 90% 88%,var(--p2) 0 1.5px,transparent 2.1px)}
+.tor-li .step{gap:4px}.tor-li .step .btn{min-width:36px;padding:5px 0;font-size:17px}.tor-li .simn{min-width:20px;font-size:17px}
+.tor-li .tor-x{min-width:36px;padding:5px 0;font-size:19px;line-height:1.2;transform:none}
+.tor-li .col strong{font-size:14.5px;line-height:1.25}
+.seg.q4{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+.tor-cq{position:absolute;left:12px;bottom:12px;display:flex;border-radius:999px;background:rgba(255,250,243,.82);box-shadow:0 1px 5px rgba(60,40,20,.28);padding:3px}
+.tor-cq button{border:0;background:none;color:#4a3526;font-weight:700;font-size:13.5px;padding:7px 13px;border-radius:999px}
+.tor-cq button.on{background:#4a3526;color:#fff8ef}
+.tor-formas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.tor-formas .btn.mo-t{min-height:62px;font-size:11.5px;padding:7px 1px 8px}
+.tor-formas .btn.mo-t svg{width:28px;height:28px}
+.tor-q .seg{max-width:320px}
+.tor-args{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}
+.tor-of{cursor:pointer}
+.tor-args .tor-of{width:auto}
+.tor-args .simsplit{aspect-ratio:auto;height:58px;border:1px solid var(--line);border-radius:12px 16px 11px 15px/15px 11px 16px 12px;overflow:hidden}
+.tor-li .simn small{font-family:var(--body);font-size:10.5px;font-weight:600;color:var(--muted);display:block;line-height:1;margin-top:-1px}
 </style>
 <script>
 /* Escolhe o ateliê pelo endereço (?atelie=juliana). Sem parâmetro, é o Lulux. */
@@ -592,7 +636,7 @@ if(ESCOLA)ETAPAS=['Modelada','Secando','Na queima de biscoito','Biscoito','Esmal
 else ETAPAS=['Modelada','Retocada','Secando','Biscoito','Esmaltada','Pronta'];
 var LADOS=['Dentro e fora','Por dentro','Por fora'];
 var TECP=TEC.indexOf(AT.tecnica)>=0?AT.tecnica:'Torno';TEC=[TECP].concat(TEC.filter(function(t){return t!==TECP})); /* a técnica padrão do ateliê vem marcada e em primeiro */
-var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas','avatares','colecoes'].concat(ESCOLA?['turmas','avulsas','fornos','lancamentos','config']:[]).concat(AT.simulador?['simtestes']:[]);
+var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas','avatares','colecoes'].concat(ESCOLA?['turmas','avulsas','fornos','lancamentos','config']:[]).concat(AT.simulador?['simtestes']:[]).concat(AT.simulador&&!ESCOLA?['torno']:[]);
 var SO_DONO=['fornadas','fornos','lancamentos'];
 var S={pedidos:[],fichas:[],contas:[],pesos:[]},loaded={};COLS.forEach(function(c){S[c]=[]});
 var db=null,assets=null,me=null,tab='pecas',sub={mat:'compras',insp:'album',pecas:'minhas',forn:'fora',contas:'mes',tes:'most',sim:'mix'};
@@ -683,7 +727,7 @@ function subscribe(){
       packAuto();
       if((c==='pessoas'||c==='avatares')&&quemOpen&&!/^(u-|pt-|pp-|pv-|pi-)/.test((document.activeElement||{}).id||''))A.quem();
       render();
-    },function(){if(c==='simtestes'||c==='colecoes'){loaded[c]=true;return}clearTimeout(timer);dbState='err';note()});
+    },function(){if(c==='simtestes'||c==='colecoes'||c==='torno'){loaded[c]=true;return}clearTimeout(timer);dbState='err';note()});
   });
 }
 /* escola: a professora lê todas as peças; o aluno lê as dele e as abertas a todo o ateliê */
@@ -772,7 +816,7 @@ document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!==
 /* ---------- navegação e folha ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.disabled)return;var f=A[b.dataset.act];if(!f)return;var r=f(b.dataset.id||'',b);if(r&&r.then){b.disabled=true;r.then(function(){b.disabled=false},function(){b.disabled=false})}});
 function openSheet(title,html){$('#stitle').textContent=title;if(html!=null)$('#sbody').innerHTML=html;$('#sheet').hidden=false;$('#sheet').scrollTop=0;document.body.classList.add('lock')}
-function closeSheet(){rkSolta();quemOpen=false;$('#sheet').hidden=true;document.body.classList.remove('lock');F=null}
+function closeSheet(){rkSolta();torFecha();quemOpen=false;$('#sheet').hidden=true;document.body.classList.remove('lock');F=null}
 /* foto posta e ainda não salva: o primeiro toque em Fechar só avisa */
 A.fechar=function(){if(F&&F.fotoNova&&!F.sair){F.sair=true;toast('A foto ainda não foi salva. Toque em Salvar, no fim da ficha. Para sair sem ela, toque em Fechar de novo.',6500);return}closeSheet()};
 A.entrar=function(){var s=$('#splash');if(s){s.classList.add('out');setTimeout(function(){s.hidden=true},400)}};
@@ -913,7 +957,7 @@ function pecaForm(d,title){visPadrao(d);F={d:d,rowT:{esmaltes:function(){return 
     +'<div class="sec"><h3>Esmaltes, na ordem de aplicação</h3><p class="mut">Várias camadas do mesmo esmalte: use uma linha só e aumente as camadas. Abra outra linha quando mudar de esmalte.</p>'
     +(x.esmaltes||[]).map(function(e,i){return '<div class="rowx er"><select class="full" id="pe-id-'+i+'">'+opts(S.esmaltes.map(function(g){return [g.id,g.nome+(g.fora?' · de fora':'')]}).concat([['__outro','Outro, de fora do ateliê']]),e.esmalteId,(i+1)+'º esmalte')+'</select>'+(e.esmalteId==='__outro'?'<input class="full" type="text" id="pe-o-'+i+'" value="'+esc(e.outro||'')+'" placeholder="Qual esmalte? (pode detalhar depois)">':'')+'<div class="fld"><span>Camadas</span><div class="step"><button type="button" class="btn sm" data-act="cam" data-id="'+i+'" data-d="-1" aria-label="Menos uma camada">−</button><input id="pe-cam-'+i+'" type="number" inputmode="numeric" min="1" step="1" value="'+esc(e.camadas||1)+'" aria-label="Camadas"><button type="button" class="btn sm" data-act="cam" data-id="'+i+'" data-d="1" aria-label="Mais uma camada">+</button></div></div><label class="fld"><span>Aplicação</span><select id="pe-apl-'+i+'">'+opts(APL,e.aplicacao==='Spray'?'Compressor':e.aplicacao)+'</select></label>'+(ESCOLA?'':'<label class="fld full"><span>Onde</span><select id="pe-l-'+i+'">'+opts(LADOS,e.lado||'Dentro e fora')+'</select></label>')+'<button class="btn sm full" data-act="rmRow" data-list="esmaltes" data-id="'+i+'">Remover</button></div>'}).join('')
     +'<button class="btn sm" data-act="addRow" data-id="esmaltes">Adicionar esmalte</button></div>'
-    +'<div class="sec"><h3>Fotos</h3>'+(x.refFoto?'<div class="slot"><span class="th">'+img(x.refFoto)+'</span><div class="col"><strong>Referência</strong><span class="mut">Veio do álbum de inspiração.</span></div></div>':'')+fotosFase('Peça crua','crua')+fotosFase('Biscoito','biscoito')+fotosFase('Peça final','final')+(ESCOLA?'':fotosFase('Desenho com medidas','desenho'))+fotosMais()+achaHtml()+'</div>'
+    +'<div class="sec"><h3>Fotos</h3>'+(x.refFoto||x._ref?'<div class="slot"><span class="th">'+(x._ref?'<img src="'+esc(x._ref)+'" alt="">':img(x.refFoto))+'</span><div class="col"><strong>Referência</strong><span class="mut">'+refTxt(x)+'</span></div></div>':'')+fotosFase('Peça crua','crua')+fotosFase('Biscoito','biscoito')+fotosFase('Peça final','final')+(ESCOLA?'':fotosFase('Desenho com medidas','desenho'))+fotosMais()+achaHtml()+'</div>'
     +fld('Anotações','<textarea id="p-notas" placeholder="Rachou na secagem, esmalte escorreu…">'+esc(x.notas)+'</textarea>')
     +saveBar('salvaPeca','pecas',x.id);
     $('#sbody').innerHTML=h;void a};
@@ -932,9 +976,9 @@ A.novaPeca=function(){pecaForm({num:nextNum(),nome:'',autor:me,data:today(),tecn
 A.editaPeca=function(id){var p=by('pecas',id);if(p&&minha(p)){var d=clone(p);d.fotos=d.fotos||{};d.esmaltes=d.esmaltes||[];pecaForm(d,'Editar peça')}};
 A.repetePeca=function(id){var p=by('pecas',id);if(!p||(ESCOLA&&!minha(p)&&!eProf()&&!p.receita))return;pecaForm({num:nextNum(),nome:p.nome||'',autor:me,data:today(),tecnica:p.tecnica||TECP,argilaId:p.argilaId||'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:clone(p.esmaltes||[]),fotos:{},notas:'',colecaoId:colDe(p)&&(minha(colDe(p))||colDe(p).vis==='todos')?p.colecaoId:''},'Repetir peça #'+p.num)};
 A.salvaPeca=function(){F.collect();var d=F.d,pc=F.pcru;if(!d.nome){toast('Diga o que é a peça.');return}if(!colPronta(d))return;if(!ESCOLA)dataEtapa(d,d.etapa,d.etapa==='Modelada'?d.data:today());guardaJul(d);['pesoCru','pesoBisc','pesoPronta','biscEm','prontaEm'].forEach(function(k){delete d[k]});d.esmaltes=d.esmaltes.filter(function(e){return e.esmalteId});if(!d.criadoEm)d.criadoEm=new Date().toISOString();
-  return put('pecas',d.id,d).then(function(id){if(id){fotosVis(d);if(ESCOLA&&pc!==undefined){var pp={id:id,por:d.por},w0=pz(pp);if(String(pc)!==String(w0.pesoCru==null?'':w0.pesoCru))pesoSet(pp,{pesoCru:pc})}closeSheet();toast('Peça salva.')}})};
+  return torRefSobe(d).then(function(){return put('pecas',d.id,d)}).then(function(id){if(id){fotosVis(d);if(ESCOLA&&pc!==undefined){var pp={id:id,por:d.por},w0=pz(pp);if(String(pc)!==String(w0.pesoCru==null?'':w0.pesoCru))pesoSet(pp,{pesoCru:pc})}closeSheet();toast('Peça salva.')}})};
 A.verPeca=function(id){var p=by('pecas',id);if(!p)return;var f=p.fotos||{},a=by('argilas',p.argilaId),outro=ESCOLA&&!minha(p)&&!eProf(),rec=!outro||!!p.receita;
-  var fotos=[['Referência',p.refFoto],['Peça crua',f.crua],['Peça crua',f.crua2],['Peça crua',f.crua3],['Biscoito',f.biscoito],['Biscoito',f.biscoito2],['Biscoito',f.biscoito3],['Peça final',f.final],['Peça final',f.final2],['Peça final',f.final3],['Desenho',f.desenho],['Desenho',f.desenho2],['Desenho',f.desenho3],['Mais uma foto',f.mais1],['Mais uma foto',f.mais2]].filter(function(x){return okId(x[1])});
+  var fotos=[[p.refDe==='torno'?'Previsão':'Referência',p.refFoto],['Peça crua',f.crua],['Peça crua',f.crua2],['Peça crua',f.crua3],['Biscoito',f.biscoito],['Biscoito',f.biscoito2],['Biscoito',f.biscoito3],['Peça final',f.final],['Peça final',f.final2],['Peça final',f.final3],['Desenho',f.desenho],['Desenho',f.desenho2],['Desenho',f.desenho3],['Mais uma foto',f.mais1],['Mais uma foto',f.mais2]].filter(function(x){return okId(x[1])});
   var forn=S.fornadas.filter(function(x){return (x.pecaIds||[]).indexOf(p.id)>=0});
   var h=(fotos.length?'<div class="big">'+fotos.map(function(x){return '<figure><span class="ph">'+img(x[1])+'</span><figcaption>'+esc(x[0])+'</figcaption></figure>'}).join('')+'</div>':'<p class="mut">Sem fotos ainda.'+(minha(p)?' Toque em Editar para adicionar.':'')+'</p>')
   +(outro?'':'<div class="sec"><h3>Etapa</h3><div class="steps">'+ETAPAS.map(function(e){return podeEtapa(p)?'<button class="chip'+(p.etapa===e?' on':'')+'" data-act="etapa" data-id="'+esc(p.id)+'" data-e="'+esc(e)+'">'+esc(etq(e))+'</button>':'<span class="chip'+(p.etapa===e?' on':'')+'">'+esc(etq(e))+'</span>'}).join('')+'</div></div>')
@@ -1133,7 +1177,8 @@ A.rmLote=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Co
   return put('esmaltes',id,d).then(function(ok){if(ok){e.lotes=d.lotes;A.verEsmalte(id)}})};
 
 /* ---------- TESTES ---------- */
-V.testes=function(){var sm=AT.simulador?seg('tes',[['most','Mostruário'],['ep','Esmaltes prontos'],['sim','Verniz com corante']]):'';
+V.testes=function(){var sm=AT.simulador?seg('tes',[['most','Mostruário'],['ep','Esmaltes prontos'],['sim','Verniz com corante'],['tor','Molde, verniz e fogo']]).replace('"seg"','"seg q4"'):'';
+  if(AT.simulador&&sub.tes==='tor')return '<div class="vh"><h2>Molde, verniz e fogo</h2></div>'+sm+torHtml();
   if(AT.simulador&&sub.tes==='ep')return '<div class="vh"><h2>Como o esmalte fica</h2></div>'+sm+epHtml();
   if(AT.simulador&&sub.tes==='sim')return '<div class="vh"><h2>Simulador de verniz</h2></div>'+sm+simHtml();
   var h='<div class="vh"><h2>Mostruário de testes</h2><button class="btn pri" data-act="novoTeste">Novo teste</button></div>'+sm;
@@ -1389,7 +1434,7 @@ function simMix(){var ms=simMats(),n=simC.n,h='';
   h+='<div id="sim-avisos">'+simAvisos()+'</div>';
   h+='<div class="sec"><h3>Receita</h3>'+fld('Pó transparente (g)',inp('sim-po','number',SIM.po,'inputmode="decimal" min="0" step="any"'))+'<ul class="simrec" id="sim-rec">'+simRecHtml()+'</ul>'
     +'<p class="mut">Proporção indicada pela Arte Brasil, a marca do pó e do CMC: para cada 100 g de pó, 50 mL de água e 70 mL de CMC líquido. Se ficar grosso, mais água. CMC líquido: 10 g de CMC (1 colher de sopa) em 1 litro de água morna, batido no liquidificador; na geladeira dura 60 dias. Misture primeiro os pós secos e, se puder, passe o verniz pronto na peneira.</p></div>';
-  h+='<div class="acts"><button class="btn pri" data-act="simNovo">Registrar resultado real</button>'+(simPode()?'<button class="btn" data-act="simRec">Guardar como receita</button>':'')+'</div>';
+  h+='<div class="acts"><button class="btn pri" data-act="simNovo">Registrar resultado real</button>'+'<button class="btn" data-act="torSim">Ver numa peça</button>'+(simPode()?'<button class="btn" data-act="simRec">Guardar como receita</button>':'')+'</div>';
   return h+'<details class="cx"><summary>Como o simulador calcula</summary><p class="mut">O verniz é tratado como uma camada de vidro colorido sobre a argila. Cada corante absorve e espalha a luz do seu jeito (teoria de Kubelka-Munk, a mesma usada para prever cor de tintas), e a argila aparece mais ou menos conforme a camada é fina ou transparente.</p><p class="mut">As cores de partida são valores típicos de cada corante e óxido. A química de verdade (base do verniz, forno, atmosfera) só os seus testes mostram: é com eles que o simulador se corrige. Não substitui a plaquinha de teste.</p></details>'}
 function simSplit(partes){return '<span class="simsplit">'+partes.map(function(p){return '<i'+(p[2]?' class="vz"':'')+' style="background-color:'+p[0]+';color:'+simTx(p[0])+'"><b>'+esc(p[1])+'</b></i>'}).join('')+'</span>'}
 function simNiveis(c){return [0,0.5,1,1.5].map(function(f){return Math.min(c.max,Math.round(c.ref*f/c.passo)*c.passo)}).map(function(v){return Math.round(v*100)/100})}
@@ -1652,8 +1697,511 @@ A.epVer=function(id,b){var e=by('esmaltes',id),a=by('argilas',b.dataset.a);if(!e
       +'<span class="simvar"><i style="height:22px;background-image:linear-gradient(90deg,'+u.fino+','+u.hx+','+u.gr+')"></i></span><p class="mut">Da camada fina (esquerda) à grossa (direita).</p><p>'+esc(EP_EF[c.ef]||'')+'</p>'
       +(c.pts.length?'<div class="sec"><h3>'+(c.fonte==='fab'?'Cores medidas nas fotos do fabricante':'Testes do ateliê')+'</h3><p class="mut">Em cada par: a argila sem esmalte e o esmalte queimado.</p><div class="ep-fs">'+c.pts.map(function(p){return sw(linHex(p.f),linHex(p.c),simCurto(p.n),p.meu)}).join('')+'</div></div>':'<p class="mut">Não achei foto do fabricante para este esmalte: a cor é um palpite pelo nome. Um teste seu acerta na hora.</p>')
       +(u.ar.palpite?'<p class="mut">A cor desta argila queimada é um palpite. Acerte em Verniz com corante › Cores, tocando na argila.</p>':''):'<p>Ainda não há informação da cor deste esmalte depois da queima. Registre um teste com foto e ele aparece aqui.</p>')
-    +'<div class="acts"><button class="btn pri" data-act="epTeste" data-id="'+esc(e.id)+'" data-a="'+esc(a.id)+'">Registrar resultado real</button>'+(c&&/^https:\/\//.test(c.u)?'<a class="btn" href="'+esc(c.u)+'" target="_blank" rel="noopener">Fotos na loja</a>':'')+'</div>')};
+    +'<div class="acts"><button class="btn pri" data-act="epTeste" data-id="'+esc(e.id)+'" data-a="'+esc(a.id)+'">Registrar resultado real</button>'+(u?'<button class="btn" data-act="torEp" data-id="'+esc(e.id)+'" data-a="'+esc(a.id)+'">Ver numa peça</button>':'')+(c&&/^https:\/\//.test(c.u)?'<a class="btn" href="'+esc(c.u)+'" target="_blank" rel="noopener">Fotos na loja</a>':'')+'</div>')};
 A.epTeste=function(id,b){testeForm({argilaId:b.dataset.a,esmalteId:id,camadas:EP.cam,temp:simGrau(EP.q),data:today(),notas:'',ensina:true})};
+
+/* ---------- MOLDE, VERNIZ E FOGO: a peça em 3D, da argila ao forno (nos ateliês com simulador: true) ----------
+   Quatro passos: Argila, Molde, Verniz e Fogo. Feito do zero para este app, sem biblioteca e sem IA.
+   Molde: os mesmos tipos e campos da aba Moldes (moCampos), numa cópia própria (d.mv), mais o torno, para modelar com o dedo.
+   Toda peça vira uma silhueta: d.r guarda o raio de fora (cm, peça PRONTA) em TOR_N+1 alturas, do pé (0) à boca (1), e d.sec diz o contorno
+   visto de cima (redondo, retangular, oval ou flor); fora do redondo, d.r - d.rr é quanto a parede abre ou fecha em relação ao contorno.
+   d.fora e d.den são os esmaltes de base; d.fxs, as faixas pintadas por cima.
+   A cor sai das mesmas contas do resto de Testes: epPred (esmaltes prontos) e simPred (receitas e mistura do simulador); onde um esmalte
+   passa por cima do outro, a cor do de baixo entra como fundo. O desenho é WebGL: a malha (torMalha), uma textura com a cor de cada
+   altura em 16 espessuras de esmalte (torCores) e um sombreador que põe luz, brilho, manchas, pintas e escorrido.
+   Antes do fogo a peça aparece crua, maior; no fogo ela encolhe pela retração da argila (moRetArg, a mesma de Moldes). */
+var TOR_N=48,TOR_M=96,TOR=null,TORG=null,TOR_PE=0.6;
+/* formas para começar no torno: [id, nome, altura, [[altura relativa, raio]...], com alça] */
+var TOR_FORMAS=[['caneca','Caneca',9.5,[[0,3.6],[0.07,4.05],[0.5,4.25],[1,4.15]],1],['copo','Copo',11,[[0,2.9],[0.06,3.2],[0.5,3.65],[1,4.1]],0],['tigela','Tigela',7,[[0,3.2],[0.1,4.2],[0.42,6.5],[1,7.9]],0],
+  ['prato','Prato',2.8,[[0,7],[0.3,8.7],[0.62,10.9],[1,12.6]],0],['vaso','Vaso',19,[[0,4.4],[0.24,7.1],[0.48,7.9],[0.78,4.5],[0.9,3.5],[1,4.2]],0],['garrafa','Garrafa',21,[[0,5],[0.28,6.4],[0.5,5.6],[0.7,2.5],[0.86,1.7],[1,2.1]],0]];
+var TOR_LIM={h0:1.8,h1:36,r0:1.1,r1:18};
+/* jeito de cada tipo de esmalte: [variação de espessura, quanto escorre (cm), cristais] */
+var TOR_EF={liso:[0.13,0.06,0],reativo:[0.8,0.7,0],cristal:[0.45,0.35,1],cometa:[0.2,0.15,0],transp:[0.3,0.12,0],translucido:[0.45,0.25,0]};
+function torTr(v,a,b){return v<a?a:v>b?b:v}
+/* curva suave que passa pelos pontos sem passar do ponto (Hermite monótona) */
+function torMono(p,t){var n=p.length,i,d=[],m=[],a,b,s;for(i=0;i<n-1;i++)d.push((p[i+1][1]-p[i][1])/(p[i+1][0]-p[i][0]));
+  m[0]=d[0];m[n-1]=d[n-2];for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+  for(i=0;i<n-1;i++){if(Math.abs(d[i])<1e-9){m[i]=m[i+1]=0;continue}a=m[i]/d[i];b=m[i+1]/d[i];s=a*a+b*b;if(s>9){s=3/Math.sqrt(s);m[i]=s*a*d[i];m[i+1]=s*b*d[i]}}
+  i=0;while(i<n-2&&t>p[i+1][0])i++;var h=p[i+1][0]-p[i][0],x=(t-p[i][0])/h,x2=x*x,x3=x2*x;
+  return (2*x3-3*x2+1)*p[i][1]+(x3-2*x2+x)*h*m[i]+(3*x2-2*x3)*p[i+1][1]+(x3-x2)*h*m[i+1]}
+
+/* ---- o desenho da peça ---- */
+function torForma(d,id){var f=TOR_FORMAS.filter(function(x){return x[0]===id})[0]||TOR_FORMAS[0],i;d.tipo='torno';d.forma=f[0];d.H=f[2];d.r=[];for(i=0;i<=TOR_N;i++)d.r.push(torMono(f[3],i/TOR_N));d.ris=[];d.alca=!!f[4];d.al=null;torMuda(d);return d}
+/* peça nova: começa pelo último molde usado e pela argila pedida, a de Moldes ou a mais clara que tem em estoque */
+function torNova(a){var l=simArgs().filter(moTemEst);a=a||(MO.arg&&by('argilas',MO.arg))||l[0]||simArgs()[0]||moArgs()[0];var tp=MO.tipo==='alca'?'cil':MO.tipo,d={v:2,nome:'',arg:'',q:'alta',tipo:tp,mv:clone(MO.v[tp]),esp:torTr(num(MO.esp)||6,2,25),ris:[],alca:false,al:null,fora:null,den:null,fxs:[]};
+  if(MO.tipo==='alca'){d.alca=true;d.al=clone(MO.v.alca)}torPoeArg(d,a);var er=torMuda(d);if(er){d.tipo='cil';d.mv=clone(MO_PAD.cil);d.esp=6;torMuda(d);d.er=er}return d}
+function torPoeArg(d,a){d.arg=a?a.id:'';d.q=a&&num(a.temp)>0&&num(a.temp)<1100?'baixa':'alta'}
+function torArg(d){var a=d.arg&&by('argilas',d.arg);if(a)return a;var l=moArgs();return l[0]||{id:'',nome:'Argila clara'}}
+function torK(d){return 1/(1-torTr(moRetArg(torArg(d)).pct,0,30)/100)}
+/* parede da peça pronta (cm): d.esp é a placa crua em mm, como em Moldes */
+function torE(d){return d.bola?0.1:d.esp/torK(d)/10}
+function torTemAlca(d){return d.tipo==='torno'||d.tipo==='cil'||d.tipo==='cone'||d.tipo==='perfil'}
+/* refaz a silhueta e o contorno a partir das medidas do molde. Devolve o erro, se houver (e aí a peça fica como estava) */
+function torMuda(d){if(d.tipo==='torno'){d.sec={t:'red'};d.rr=5;d.base=true;d.tampa=false;return ''}
+  var v=d.mv,tp=d.tipo,n=TOR_N,H=0,rr=0,s={t:'red'},er='',f=null,r=[],i,j,p,e=torE(d),N=num,falta=function(l){l.forEach(function(x){if(er)return;if(!(N(x[0])>0))er='Falta '+x[1]+'.';else if(N(x[0])>80)er='Confira '+x[1]+': passa de 80 cm.'})};
+  if(tp==='cil'){falta([[v.d,'o diâmetro'],[v.h,'a altura']]);H=N(v.h);rr=N(v.d)/2;f=function(){return rr}}
+  else if(tp==='cone'){falta([[v.db,'o Ø de baixo'],[v.dt,'o Ø da boca'],[v.h,'a altura']]);H=N(v.h);rr=N(v.dt)/2;f=function(t){return (N(v.db)+(N(v.dt)-N(v.db))*t)/2}}
+  else if(tp==='perfil'){p=(v.pts||[]).map(function(q){return [N(q[0]),N(q[1])]});if(p.length<2)er='Ponha pelo menos duas medidas.';p.forEach(function(q,i){if(er)return;if(!(q[1]>0))er='Falta o Ø na medida '+(i+1)+'.';else if(q[1]>80||q[0]>80)er='Confira a medida '+(i+1)+': passa de 80 cm.';else if(i&&!(q[0]>p[i-1][0]))er='A altura da medida '+(i+1)+' precisa ser maior que a de baixo.'});if(!er&&p[0][0]!==0)er='A primeira medida é a do fundo: altura 0.';
+    if(!er){H=p[p.length-1][0];rr=p[p.length-1][1]/2;f=function(t){var y=t*H;j=0;while(j<p.length-2&&y>p[j+1][0])j++;return (p[j][1]+(p[j+1][1]-p[j][1])*(y-p[j][0])/(p[j+1][0]-p[j][0]))/2}}}
+  else if(tp==='esfera'){falta([[v.d,'o diâmetro']]);var R=N(v.d)/2,bo=N(v.boca)/2,fu=N(v.fundo)/2;if(!er&&bo>=R*0.95)er='A boca precisa ser menor que a esfera.';if(!er&&fu>=R*0.95)er='O fundo precisa ser menor que a esfera.';
+    if(!er){var yb=fu>0?-Math.sqrt(R*R-fu*fu):-R,yt=bo>0?Math.sqrt(R*R-bo*bo):R,g=bo>0?torTr(N(v.gar),0,40):0;H=yt-yb+g;rr=R;f=function(t){var y=t*H+yb;return y>yt?bo:Math.sqrt(Math.max(0.03,R*R-y*y))}}}
+  else if(tp==='caixa'){falta([[v.c,'o comprimento'],[v.l,'a largura'],[v.a,'a altura']]);H=N(v.a);s={t:'ret',a:N(v.c)/2,b:N(v.l)/2,rc:0.3};rr=Math.min(s.a,s.b);f=function(){return rr}}
+  else if(tp==='prato'){var ab=0;H=N(v.a);if(v.f==='red'||v.f==='flor')falta([[v.d,'o diâmetro'],[v.a,'a altura da borda']]);else falta([[v.c,'o comprimento'],[v.l,'a largura'],[v.a,'a altura da borda']]);
+    if(v.f==='red'){rr=N(v.d)/2;ab=N(v.ab)}else if(v.f==='flor'){j=Math.round(N(v.pet));if(!er&&!(j>=3&&j<=12))er='Use de 3 a 12 pétalas.';rr=N(v.d)/2;s={t:'flor',R:rr,n:j,p:Math.max(0,N(v.prof))}}
+    else{s={t:v.f==='oval'?'oval':'ret',a:N(v.c)/2,b:N(v.l)/2,rc:Math.max(0.3,N(v.r))};rr=Math.min(s.a,s.b);if(v.f==='ret'&&N(v.r)===0)ab=N(v.ab)}
+    f=function(t){return rr-ab*(1-t)};if(!er&&rr-ab<e*2)er='A abertura da borda ficou grande demais.'}
+  if(!er&&H<e*2)er='A altura ficou pequena para a placa.';
+  if(!er){for(i=0;i<=n;i++)r.push(f(i/n));if(tp==='perfil')for(j=0;j<3;j++){p=r.slice();for(i=1;i<n;i++)r[i]=(p[i-1]+2*p[i]+p[i+1])/4}if(tp!=='esfera'&&Math.min.apply(null,r)<e+0.35)er='Ficou estreito demais para essa placa.'}
+  if(er)return er;d.H=H;d.r=r;d.sec=s;d.rr=rr;d.base=v.base!==false;d.tampa=!!v.tampa;d.ris=[];return ''}
+/* desenho vindo do banco ou do aparelho: confere tudo antes de usar */
+function torLe(o){try{if(typeof o==='string')o=JSON.parse(o);if(!o||typeof o!=='object')return null;var L=TOR_LIM,tp=o.tipo==='torno'||(o.tipo!=='alca'&&MO_PAD[o.tipo])?o.tipo:'',d;if(!tp)return null;
+    d={v:2,nome:String(o.nome||'').slice(0,60),tipo:tp,forma:String(o.forma||''),esp:torTr(num(o.esp)||6,2,25),alca:!!o.alca,al:null,arg:String(o.arg||''),q:o.q==='baixa'?'baixa':'alta',surpresa:!!o.surpresa,na:!!o.na,ris:[]};
+    if(o.al&&typeof o.al==='object')d.al={f:o.al.f==='D'?'D':'C',alt:torTr(num(o.al.alt)||7,1,30),proj:torTr(num(o.al.proj)||3,1,15),larg:torTr(num(o.al.larg)||1.6,0.4,6)};
+    if(tp==='torno'){if(!Array.isArray(o.r)||o.r.length!==TOR_N+1)return null;d.H=torTr(num(o.H)||9,L.h0,L.h1);d.r=o.r.map(function(v){return torTr(num(v)||4,L.r0,L.r1)});d.ris=(Array.isArray(o.ris)?o.ris:[]).map(num).filter(function(t){return t>0&&t<1}).slice(0,12)}
+    else{var b=clone(MO_PAD[tp]),m=o.mv||{},j;for(j in b){if(m[j]==null)continue;if(j==='pts')b.pts=(Array.isArray(m.pts)?m.pts:[]).slice(0,8).map(function(q){return Array.isArray(q)?[num(q[0]),num(q[1])]:[num(q&&q.z),num(q&&q.d)]});else if(typeof b[j]==='boolean')b[j]=!!m[j];else if(typeof b[j]==='number')b[j]=num(m[j]);else if((j==='f'&&['red','oval','ret','flor'].indexOf(m[j])>=0)||(j==='canto'&&m[j]==='chanfro'))b[j]=m[j]}d.mv=b}
+    if(torMuda(d))return null;
+    var e1=function(e,fx){if(!e||typeof e.k!=='string'||!/^(e:.+|m)$/.test(e.k))return null;var x={k:e.k,cam:torTr(Math.round(num(e.cam))||2,1,6),nome:String(e.nome||'').slice(0,80)};if(hexOk(e.cor))x.cor=e.cor;if(e.k==='m')x.mix=(Array.isArray(e.mix)?e.mix:[]).map(function(i){return {m:String(i.m||''),p:num(i.p)}}).filter(function(i){return i.m&&i.p>0});
+      if(fx){x.fx=(Array.isArray(e.fx)?e.fx:[]).map(function(f){f=Array.isArray(f)?f:[f&&f.a,f&&f.b];return [torTr(num(f[0]),0,1),torTr(num(f[1]),0,1)]}).filter(function(f){return f[1]>f[0]});if(!x.fx.length)return null}return x};
+    d.fora=e1(o.fora,1);d.den=e1(o.den);d.fxs=(Array.isArray(o.fxs)?o.fxs:[]).map(function(e){return e1(e,1)}).filter(Boolean).slice(0,10);if(o.id)d.id=String(o.id);if(o.autor)d.autor=String(o.autor);if(o.em)d.em=String(o.em);return d}catch(e){return null}}
+/* só o que não dá para refazer. O Firestore não aceita lista dentro de lista: medidas e faixas vão como objetos */
+function torGrava(d){var o={v:2,nome:d.nome||'',tipo:d.tipo,forma:d.forma||'',esp:d.esp,alca:!!d.alca,arg:d.arg||'',q:d.q,fora:null,den:null,fxs:[]},f=function(e){if(!e)return null;var x=clone(e);if(x.fx)x.fx=x.fx.map(function(y){return {a:Math.round(y[0]*1e4)/1e4,b:Math.round(y[1]*1e4)/1e4}});return x};
+  if(d.al)o.al=clone(d.al);if(d.tipo==='torno'){o.H=Math.round(d.H*100)/100;o.r=d.r.map(function(v){return Math.round(v*1000)/1000});o.ris=d.ris.map(function(v){return Math.round(v*1e4)/1e4})}else{o.mv=clone(d.mv);for(var j in o.mv)if(typeof (MO_PAD[d.tipo]||{})[j]==='number')o.mv[j]=num(o.mv[j]);if(o.mv.pts)o.mv.pts=o.mv.pts.map(function(q){return {z:num(q[0]),d:num(q[1])}})}
+  o.fora=f(d.fora);o.den=f(d.den);o.fxs=d.fxs.map(f);['id','autor','em'].forEach(function(k){if(d[k])o[k]=d[k]});if(d.surpresa)o.surpresa=true;if(d.na)o.na=true;return o}
+function torRasc(){if(TOR&&TOR.ras&&!TOR.er)lsSet(LS+'torno',JSON.stringify({p:TOR.passo,d:torGrava(TOR.d)}))}
+function torRascLe(){try{var o=JSON.parse(lsGet(LS+'torno')||'null'),d=o&&torLe(o.d);return d?{d:d,p:torTr(Math.round(num(o.p))||1,1,4)}:null}catch(e){return null}}
+
+/* ---- medidas (cm, peça pronta) ---- */
+function torR(d,t){var n=TOR_N,x=torTr(t,0,1)*n,i=Math.min(n-1,Math.floor(x)),f=x-i,r=d.r,a=r[Math.max(0,i-1)],b=r[i],c=r[i+1],e=r[Math.min(n,i+2)];return b+0.5*f*(c-a+f*(2*a-5*b+4*c-e+f*(3*(b-c)+e-a)))}
+function torSec(d,t){var u=Math.min(1,t+0.012),v=Math.max(0,t-0.012),s=(torR(d,u)-torR(d,v))/((u-v)*d.H);return Math.min(3.2,Math.sqrt(1+s*s))}
+function torRisL(d){return Math.max(0.15,d.H*0.011)}
+function torFundo(d){return d.bola?d.H*0.985:d.base===false?0.01:Math.min(Math.max(torE(d)*1.05,0.3),d.H*0.45)}
+function torRi(d,y){var t=y/d.H;return Math.max(0.18,torR(d,t)-torE(d)*torSec(d,t))}
+/* contorno visto de cima: devolve uma função que põe em o[0], o[1] o ponto k (0 a TOR_M) quando a parede está no raio r */
+var TOR_COS=[],TOR_SIN=[],TOR_RET=[];(function(){var M=TOR_M,i,S=[[1,1],[-1,1],[-1,-1],[1,-1]],canto=function(c){for(var j=0;j<=8;j++){var f=(c+j/8)*Math.PI/2;TOR_RET.push([S[c][0],S[c][1],Math.cos(f),Math.sin(f),0,0,0,0,0])}},lado=function(c,w){var n=(c+1)%4,f=(c+1)*Math.PI/2;TOR_RET.push([S[c][0],S[c][1],Math.cos(f),Math.sin(f),S[n][0],S[n][1],Math.cos(f),Math.sin(f),w])},w=function(x){return 0.5-0.5*Math.cos(Math.PI*x)};
+  for(i=0;i<=M;i++){TOR_COS.push(Math.cos(2*Math.PI*i/M));TOR_SIN.push(Math.sin(2*Math.PI*i/M))}
+  for(i=0;i<8;i++)lado(3,w((8+i)/16));canto(0);for(i=1;i<16;i++)lado(0,w(i/16));canto(1);for(i=1;i<16;i++)lado(1,w(i/16));canto(2);for(i=1;i<16;i++)lado(2,w(i/16));canto(3);for(i=1;i<=8;i++)lado(3,w(i/16))})();
+function torCont(d){var s=d.sec||{t:'red'},rr=d.rr;
+  if(s.t==='ret')return function(k,r,o){var q=TOR_RET[k],f=r-rr,a=Math.max(0.12,s.a+f),b=Math.max(0.12,s.b+f),c=torTr(s.rc+f,0.05,Math.min(a,b)),w=q[8],u=1-w;o[0]=u*(q[0]*(a-c)+c*q[2])+w*(q[4]*(a-c)+c*q[6]);o[1]=u*(q[1]*(b-c)+c*q[3])+w*(q[5]*(b-c)+c*q[7])};
+  if(s.t==='oval')return function(k,r,o){o[0]=Math.max(0.12,s.a+r-rr)*TOR_COS[k];o[1]=Math.max(0.12,s.b+r-rr)*TOR_SIN[k]};
+  if(s.t==='flor')return function(k,r,o){var v=Math.max(s.R-s.p,s.R*0.4),x=Math.max(0.12,v+(s.R-v)*Math.pow(Math.abs(Math.cos(s.n*Math.PI*k/TOR_M)),0.55)+r-rr);o[0]=x*TOR_COS[k];o[1]=x*TOR_SIN[k]};
+  return function(k,r,o){o[0]=r*TOR_COS[k];o[1]=r*TOR_SIN[k]}}
+function torArea(d,r){if(!d.sec||d.sec.t==='red')return Math.PI*r*r;var c=torCont(d),a=[0,0],b=[0,0],s=0,k;c(0,r,a);for(k=1;k<=TOR_M;k++){c(k,r,b);s+=a[0]*b[1]-b[0]*a[1];a=[b[0],b[1]]}return Math.abs(s)/2}
+/* contas: barro cru (g), quanto cabe até a borda (mL), medidas de fora */
+function torConta(d){var n=120,H=d.H,dy=H/n,vo=0,vi=0,yf=torFundo(d),mx=0,i,y,r,red=!d.sec||d.sec.t==='red',k=torK(d),v;for(i=0;i<n;i++){y=(i+0.5)*dy;r=torR(d,y/H);if(r>mx)mx=r;vo+=torArea(d,r)*dy;vi+=torArea(d,torRi(d,yf+(i+0.5)*(H-yf)/n))*(H-yf)/n}
+  mx=Math.max(mx,d.r[0],d.r[TOR_N]);v=vo-vi+(torTemAlca(d)&&d.alca?H*1.35:0)+(d.tampa?torArea(d,mx)*torE(d):0);var off=mx-d.rr,q={barro:v*k*k*k*1.9,cabe:d.base===false?0:vi,vol:v,dm:mx*2,k:k,red:red,H:H};if(!red){q.c=2*((d.sec.a||d.sec.R)+off);q.l=2*((d.sec.b||d.sec.R)+off);if(d.sec.t==='flor'){q.red=true;q.dm=q.c}}return q}
+function torMed(c,k){k=k||1;return c.red?'Ø '+moN1(c.dm*k)+' × '+moN1(c.H*k)+' cm':moN1(c.c*k)+' × '+moN1(c.l*k)+' × '+moN1(c.H*k)+' cm'}
+
+/* ---- torno: o dedo mexe na silhueta ---- */
+/* parede muito deitada cai: limita a inclinação dos dois lados do ponto mexido */
+function torAcerta(d,c){var n=TOR_N,m=3*d.H/n,L=TOR_LIM,r=d.r,i;c=Math.round(torTr(c,0,1)*n);for(i=0;i<=n;i++)r[i]=torTr(r[i],L.r0,L.r1);for(i=c+1;i<=n;i++)r[i]=torTr(r[i],r[i-1]-m,r[i-1]+m);for(i=c-1;i>=0;i--)r[i]=torTr(r[i],r[i+1]-m,r[i+1]+m)}
+/* a parede vai até o dedo e não passa dele: quem já está no lugar (ou além) não se mexe */
+function torPuxa(d,t,alvo,sg){var n=TOR_N,dl=alvo-torR(d,t),i,x,v,o;for(i=0;i<=n;i++){x=(i/n-t)/sg;v=d.r[i];o=v+dl*Math.exp(-x*x);d.r[i]=dl>0?(v>=alvo?v:Math.min(o,alvo)):(v<=alvo?v:Math.max(o,alvo))}
+  o=d.r.slice();for(i=1;i<n;i++){x=(i/n-t)/(sg*2);d.r[i]+=((o[i-1]+o[i+1])/2-o[i])*0.5*Math.exp(-x*x)}torAcerta(d,t)}
+function torAlisa(d,t){var n=TOR_N,o=d.r.slice(),i,x,m;for(i=0;i<=n;i++){x=(i/n-t)/0.13;m=i<2||i>n-2?(i===0?2*o[1]-o[2]:i===n?2*o[n-1]-o[n-2]:(o[i-1]+o[i+1])/2):(o[i-2]+o[i-1]+o[i+1]+o[i+2])/4;d.r[i]=o[i]+(m-o[i])*0.7*Math.exp(-x*x)}
+  d.ris=d.ris.filter(function(g){return Math.abs(g-t)>0.05});torAcerta(d,t)}
+function torUne(fx,a,b){var o=[];a=Math.max(0,a);b=Math.min(1,b);fx.forEach(function(f){if(f[1]<a-1e-4||f[0]>b+1e-4)o.push(f);else{a=Math.min(a,f[0]);b=Math.max(b,f[1])}});o.push([a,b]);return o.sort(function(x,y){return x[0]-y[0]})}
+function torTira(fx,a,b){var o=[];fx.forEach(function(f){if(f[1]<=a||f[0]>=b){o.push(f);return}if(f[0]<a-0.004)o.push([f[0],a]);if(f[1]>b+0.004)o.push([b,f[1]])});return o}
+/* silhueta pequena, para os botões das formas */
+function torIcone(f){var i,n=16,p=[],q=[],mx=0,h=f[2],r,k,c=f[4]?10.4:12;for(i=0;i<=n;i++)mx=Math.max(mx,torMono(f[3],i/n));k=Math.min(19/h,(f[4]?7.6:9.5)/mx);for(i=0;i<=n;i++){r=torMono(f[3],i/n)*k;p.push((c-r).toFixed(1)+' '+(21.5-i/n*h*k).toFixed(1));q.unshift((c+r).toFixed(1)+' '+(21.5-i/n*h*k).toFixed(1))}
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M'+p.join('L')+'L'+q.join('L')+'Z"/>'+(f[4]?'<path d="M18 8.5h1.2a2.6 2.6 0 0 1 2.6 2.6v2.6a3.4 3.4 0 0 1-3.4 3.4H18"/>':'')+'</svg>'}
+
+/* ---- os esmaltes: do estoque, das receitas e da mistura do simulador ---- */
+/* receita própria: última versão, com os corantes em % sobre o pó (CMC e água ficam de fora da conta) */
+function torReceita(e){var vs=e.versoes||[],v=vs[vs.length-1],po=0,it=[];if(!v)return null;(v.itens||[]).forEach(function(i){var m=by('materiais',i.m),g=num(i.g);if(!m||!(g>0))return;if(simCfg(m).on)it.push({m:i.m,p:g});else if(!/cmc|carboxi|[áa]gua/i.test(m.nome||''))po+=g});
+  return po>0?it.map(function(i){return {m:i.m,p:Math.round(i.p/po*1e4)/100}}):null}
+function torMist(a,b,f){a=hexLin(a)||SIMW;b=hexLin(b)||SIMW;return linHex(a.map(function(v,i){return v+(b[i]-v)*f}))}
+/* tudo o que o torno precisa saber de um esmalte numa queima. null = não há informação da cor */
+function torVz(e,q){if(!e)return null;var C=TOR_C,sg=[S.esmaltes,S.materiais,S.testes,S.simtestes,S.argilas,QM];if(!C.sg||sg.some(function(x,i){return x!==C.sg[i]})){C.sg=sg;C.v={}}
+  var ch=q+'|'+e.k+(e.mix?JSON.stringify(e.mix):'');if(C.v[ch]===undefined)C.v[ch]=torVz0(e,q);return C.v[ch]||torSo(e)}
+var TOR_C={v:{}};
+/* esmalte apagado do cadastro: vale a última cor que a peça tinha */
+function torSo(e){return hexOk(e.cor)?{nome:e.nome||'Esmalte que saiu do estoque',cor:function(){return e.cor},cru:torMist(e.cor,'#efe8dd',0.5),ef:'liso',br:1,pal:[],sumiu:true}:null}
+function torVz0(e,q){var es=null,it,c,ds;if(e.k!=='m'){es=by('esmaltes',e.k.slice(2));if(!es)return null;
+    if(es.tipo!=='receita'){c=epCfg(es,q);if(!c)return null;return {nome:epNome(es),es:es,pronto:true,cor:function(bg,cam){return epPred(c,bg,cam)},cru:torMist(epPred(c,'#f3efe6',3),'#efe8dd',0.52),ef:TOR_EF[c.ef]?c.ef:'liso',br:c.br==='brilhante'?1:c.br==='acetinado'?0.55:0.22,pal:c.pintas||[],c:c,palpite:c.fonte==='nome'&&!c.meus}}
+    it=torReceita(es);if(!it)return null}
+  else it=(e.mix||simItens()).filter(function(i){var m=by('materiais',i.m);return m&&simCfg(m).on});
+  var P=simParams(q),fe=0,cr=[0,0,0],w=0;it.forEach(function(i){var x=simCfg(by('materiais',i.m)),h=hexLin(x.cru),f=Math.min(0.8,i.p*0.09);if(x.chave==='ferro')fe+=i.p;w+=f;h.forEach(function(v,k){cr[k]+=v*f})});
+  ds=simDesc(it,SIMW,2,q);
+  return {nome:es?es.nome:it.length?it.map(function(i){return simCurto(nm('materiais',i.m))+' '+fp(i.p)}).join(' + '):'Só o transparente',es:es,mix:it,cor:function(bg,cam){return linHex(simPred(P,it,hexLin(bg)||SIMW,cam,q))},
+    cru:w>0?torMist('#f1ece3',linHex(cr.map(function(v){return v/w})),Math.min(0.75,w)):'#f1ece3',ef:/^opaco|· opaco/.test(ds.linha)?'liso':it.length?'translucido':'transp',br:ds.g==='vz'?1:ds.g==='vza'?0.55:0.22,pal:[],fe:fe,palpite:!simC.n}}
+/* por que não combina com esta queima ou esta argila: [curto, longo] ou null */
+function torNao(e,d){var v=torVz(e,d.q),b;if(!v||v.sumiu)return null;if(v.pronto)return epNao(v.es,null,d.q,v.c);b=simBase();if(d.q==='alta'&&b.t&&b.t<1150)return ['pó de '+b.t+' °C','O pó transparente é de '+b.t+' °C. A 1240 °C ele fica muito mais líquido e pode escorrer: teste antes numa plaquinha deitada.'];
+  if(d.q==='baixa'&&b.t>=1150)return ['pó de '+b.t+' °C','O pó transparente é de '+b.t+' °C. A 1000 °C ele não derrete por completo.'];return null}
+function torTodos(d){return [d.fora,d.den].concat(d.fxs).filter(Boolean)}
+function torIgual(d){return !!(d.fora&&d.den&&d.fora.k===d.den.k&&d.fora.cam===d.den.cam&&JSON.stringify(d.fora.mix)===JSON.stringify(d.den.mix))}
+/* o que aparece para escolher: primeiro o que serve para esta queima (estoque, receitas, mistura do simulador); depois o que não combina, o que acabou ou é de fora e, no fim, o que ainda não tem cor */
+function torOfertas(d){var te=temEstoque(),l=[],ad=0,poe=function(x,fim){var e=torPoe(x.k),v=torVz(e,d.q),n=v&&torNao(e,d);x.v=v;x.n=n;x.e=e;x.o=!v?3:fim?2:n?1:0;l.push(x)};
+  porNome(S.esmaltes.filter(function(e){return e.tipo!=='receita'})).forEach(function(e){if(epAditivo(e)){ad++;return}var acab=te&&!e.fora&&e.quant!==''&&e.quant!=null&&num(e.quant)<=0;poe({k:'e:'+e.id,nome:epNome(e),sub:e.fora?'de fora':acab?'acabou':te&&(!ESCOLA||isDono)&&num(e.quant)>0?qesm(e):''},e.fora||acab)});
+  porNome(S.esmaltes.filter(function(e){return e.tipo==='receita'})).forEach(function(e){poe({k:'e:'+e.id,nome:e.nome,sub:'receita'})});
+  if(simMatsTodos().length)poe({k:'m',nome:simItens().length?'Mistura do simulador':'Só o transparente',sub:simItens().length?simItens().map(function(i){return simCurto(nm('materiais',i.m))+' '+fp(i.p)}).join(' + '):'do simulador'});
+  return {l:l.map(function(x,i){x.i=i;return x}).sort(function(a,b){return a.o-b.o||a.i-b.i}),ad:ad}}
+
+/* ---- cor de cada altura ---- */
+/* est: 'barro' (molhado, antes de queimar), 'cru' (biscoito com esmalte cru por cima) ou 'forno' (queimado) */
+function torCores(d,est){var N=512,W=16,cor=new Uint8Array(N*W*4),aux=new Uint8Array(N*8),pal=new Uint8Array(128),a=torArg(d),bg=simArgCor(a,est==='barro'?'cru':est==='cru'?'baixa':d.q).cor,lut={},pals=[],run=[],esc=0,poca=null,j,t,i,H=d.H,rl=torRisL(d)/H,fg=est==='forno',baixo=1;
+  function rgb(h){var n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]}
+  function lutDe(p){var k=p.map(function(e){return e.k+(e.mix?JSON.stringify(e.mix):'')+e.cam}).join('>');if(lut[k])return lut[k];var l=[],i,f,c;for(i=0;i<W;i++){f=0.25+i/(W-1)*1.75;c=bg;if(p.length&&est!=='barro'){if(fg)p.forEach(function(e){var v=torVz(e,d.q);if(v)c=v.cor(c,e.cam*f)});else{var v=torVz(p[p.length-1],d.q);if(v)c=torMist(bg,v.cru,Math.min(1,0.45+f*0.6))}}l.push(rgb(c))}return lut[k]=l}
+  for(j=0;j<N;j++){var fo=j<N/2,p=[],e1=1,vz=null,gl=0,vr=0,cr=0,ip=0,tp=0,rn=0;t=fo?(j+0.5)/(N/2):0;
+    if(est!=='barro'){if(fo){[d.fora].concat(d.fxs).forEach(function(e){if(e&&torVz(e,d.q)&&e.fx.some(function(f){return t>=f[0]&&t<=f[1]}))p.push(e)})}else if(d.den&&torVz(d.den,d.q))p.push(d.den)}
+    if(p.length){var e0=p[p.length-1],fx=e0.fx,E;vz=torVz(e0,d.q);E=TOR_EF[vz.ef];
+      if(fo){var dst=9;fx.forEach(function(f){if(t>=f[0]&&t<=f[1])dst=Math.min(f[0]<=0?9:(t-f[0])*H,f[1]>=0.999?9:(f[1]-t)*H)});e1*=0.4+0.6*Math.min(1,dst/0.22);if((1-t)*H<0.45)e1*=0.55+0.45*(1-t)*H/0.45;d.ris.forEach(function(g){var x=(t-g)/rl;e1*=1+0.7*Math.exp(-x*x)})}
+      if(fg){gl=vz.br;vr=E[0];cr=E[2];rn=E[1]*torTr(e0.cam/3,0.6,1.8)*(vz.fe>4?2.2:1);var na=torNao(e0,d);if(na&&d.q==='alta'&&/de (9|10)\d\d/.test(na[0]))rn=3.4;if(vz.pal.length){var kp=vz.pal.join();ip=pals.indexOf(kp)+1;if(!ip&&pals.length<8){pals.push(kp);ip=pals.length;for(i=0;i<4;i++){var q3=rgb(vz.pal[i%vz.pal.length]);pal.set([q3[0],q3[1],q3[2],255],((ip-1)*4+i)*4)}}tp=vz.ef==='cometa'?1:0}}
+      else vr=0.12;if(fo)baixo=Math.min(baixo,t)}
+    var L=lutDe(p);for(i=0;i<W;i++){var o=(j*W+i)*4;cor[o]=L[i][0];cor[o+1]=L[i][1];cor[o+2]=L[i][2];cor[o+3]=255}
+    run.push(fo?rn/H:0);o=j*8;aux[o]=torTr(e1/2,0,1)*255;aux[o+1]=gl*255;aux[o+2]=vr*255;aux[o+3]=p.length?255:0;aux[o+4]=ip*25;aux[o+5]=cr*255;aux[o+7]=tp*255}
+  /* o escorrido passa um pouco da borda de baixo do esmalte */
+  var hd=0,ht=0;for(j=N/2-1;j>=0;j--){t=(j+0.5)/(N/2);if(run[j]>=hd||ht-t>hd){hd=run[j];ht=t}aux[j*8+6]=torTr(Math.max(run[j],hd)/0.5,0,1)*255}
+  if(fg&&baixo<1){j=torTr(Math.floor(baixo*N/2)+1,0,N/2-1);esc=run[j];if(baixo<esc*0.8){var cc=(j*W+W-1)*4;poca={cor:[cor[cc],cor[cc+1],cor[cc+2]],r:torTr((esc-baixo)*H*0.42,0.25,1.6)}}}
+  return {cor:cor,aux:aux,pal:pal,poca:poca,baixo:baixo}}
+/* cor prevista para mostrar em palavras: a camada de base, sem as variações */
+function torCorDe(e,d){var v=torVz(e,d.q);return v?v.cor(simArgCor(torArg(d),d.q).cor,e.cam):''}
+
+/* ---- malha: partes feitas de anéis. Cada anel: [raio, altura, linha da textura, luz que chega, encolhe para o centro (0 a 1)] ---- */
+/* v: parte do mesmo tipo que saiu de cena, para reaproveitar a memória enquanto o dedo modela */
+function torParte(tp,n,M,v){v=v&&v.tp===tp&&v.n===n&&v.M===M?v:null;return {tp:tp,n:n,M:M,P:v?v.P:new Float32Array(n*(M+1)*3),U:v?v.U:new Float32Array(n*(M+1)*6),inv:1}}
+/* bola de barro do primeiro passo: o mesmo volume da peça */
+function torBola(d){var v=torConta(d).vol,R=Math.pow(3*v/(4*Math.PI),1/3)*1.03,r=[],i,x;for(i=0;i<=TOR_N;i++){x=i/TOR_N*1.87-0.87;r.push(R*Math.sqrt(Math.max(0,1-x*x)))}return {bola:true,R:R,H:R*1.7,r:r,sec:{t:'red'},rr:R,ris:[],base:true,alca:false,tampa:false}}
+function torCorpo(d,v){var H=d.H,e=torE(d),yc=H-e/2,yf=torFundo(d),rl=torRisL(d),A=[],i,k,t,y,r,r0=d.r[0],ch=Math.min(0.22,H*0.07,r0*0.2),alto=Math.min(H,12)*0.2,cont=torCont(d),o=[0,0],
+    Rg=function(y){var r=torR(d,y/H);d.ris.forEach(function(g){var x=(y-g*H)/rl;r-=rl*0.62*Math.exp(-x*x)});return r},aoF=function(y){return 0.4+0.6*Math.min(1,Math.sqrt(y/alto))},ri0=torRi(d,0.02),ini,dn=[],tot=0,ac=[0],mn=1e9,rf;
+  if(d.base===false)A.push([ri0,0,0,0.2,1],[(ri0+r0-ch)/2,0,0,0.2,1]);else A.push([r0-ch,0,0,0.2,0],[r0-ch,0,0,0.2,0.6]);
+  for(i=0;i<=3;i++){t=i/3*Math.PI/2;y=ch-ch*Math.cos(t);A.push([torR(d,y/H)-ch*(1-Math.sin(t)),y,0.5*y/H,aoF(y),1])}
+  if(d.bola){for(i=1;i<=162;i++){t=i<=92?0.55*i/92-(1-i/92)*0.83:Math.sin(Math.asin(0.55)+(Math.PI/2-Math.asin(0.55))*(i-92)/70);y=(t+0.87)/1.87*H;if(i===93)ini=A.length;A.push([d.R*Math.sqrt(Math.max(0,1-t*t)),y,i<93?0.2:0.8,i<93?aoF(y):1,1])}yf=0}
+  else{for(i=1;i<=92;i++){y=ch+(yc-ch)*i/92;A.push([Rg(y),y,0.5*y/H,aoF(y),1])}
+  var ro=torR(d,yc/H),rn=torRi(d,yc),rm=(ro+rn)/2,w=(ro-rn)/2;for(i=1;i<=9;i++){t=Math.PI*i/10;A.push([rm+w*Math.cos(t),yc+e/2*Math.sin(t),i<5?0.4995:0.5005,1,1])}
+  /* por dentro: parede, canto arredondado e fundo */
+  ini=A.length;rf=d.base===false?0.01:Math.max(0.05,Math.min(1.4,torRi(d,yf)*0.55,(H-yf)*0.4));if(d.sec.t!=='red'&&d.base!==false)rf=Math.min(rf,0.6);
+  for(i=0;i<=46;i++){y=yc+(yf+rf-yc)*i/46;dn.push([torRi(d,y),y,1])}for(i=1;i<=8;i++){t=i/8*Math.PI/2;y=yf+rf-rf*Math.sin(t);dn.push([Math.max(0.12,torRi(d,y)-rf*(1-Math.cos(t))),y,1])}
+  r=dn[dn.length-1][0];for(i=1;i<=6;i++)dn.push([r,yf,d.base===false?1:1-i/6]);
+  for(i=1;i<dn.length;i++){tot+=Math.hypot(dn[i][0]*dn[i][2]-dn[i-1][0]*dn[i-1][2],dn[i][1]-dn[i-1][1]);ac.push(tot)}
+  dn.forEach(function(q,i){if(q[1]>yf+rf*0.5)mn=Math.min(mn,q[0]);var z=H-q[1],ab=mn*mn/(mn*mn+z*z);A.push([q[0],q[1],0.502+0.497*ac[i]/tot,0.14+0.86*Math.pow(ab,0.55),q[2]])})}
+  /* volta do contorno, para as manchas não esticarem */
+  var M=TOR_M,us=[0],cx=0,p=torParte('c',A.length,M,v),a=[0,0],n=0,m=0,b=d.bola?1:0;cont(0,d.rr,a);for(k=1;k<=M;k++){cont(k,d.rr,o);cx+=Math.hypot(o[0]-a[0],o[1]-a[1]);us.push(cx);a=[o[0],o[1]]}p.circ=cx;p.ini=ini;
+  for(i=0;i<A.length;i++){var q=A[i],dt=i>=ini;for(k=0;k<=M;k++){cont(k,q[0],o);var x=o[0]*q[4],z=o[1]*q[4],l=Math.hypot(x,z),g=dt?1+(q[1]-yf)/Math.max(0.6,l):1;
+      if(b){var an=2*Math.PI*k/M,h=q[1]/H,s=1+Math.min(1,l/(d.R*0.85))*l/d.R*(0.045*Math.sin(3*an+1.3+h*2)+0.035*Math.sin(2*an-5*h)+0.022*Math.sin(5*an+7*h));x*=s;z*=s}
+      p.P[n++]=x;p.P[n++]=q[1];p.P[n++]=z;p.U[m++]=us[k]/cx;p.U[m++]=q[2];p.U[m++]=q[3];p.U[m++]=dt?x*g:0;p.U[m++]=dt?z*g:0;p.U[m++]=dt?1:0}}
+  return p}
+/* tampa do molde de caixa ou prato: placa apoiada na boca */
+function torTampa(d,v){var H=d.H,e=torE(d),r=d.r[TOR_N],A=[[r-0.12,H+0.015,1],[r,H+0.09,1],[r,H+e-0.12,1],[r-0.04,H+e-0.03,1],[r-0.14,H+e,1],[r-0.3,H+e,1],[r-0.3,H+e,0.5],[r-0.3,H+e,0]],M=TOR_M,p=torParte('t',A.length,M,v),cont=torCont(d),o=[0,0],n=0,m=0;
+  A.forEach(function(q){for(var k=0;k<=M;k++){cont(k,q[0],o);var x=o[0]*q[2],z=o[1]*q[2];p.P[n++]=x;p.P[n++]=q[1];p.P[n++]=z;p.U[m++]=k/M;p.U[m++]=0.475;p.U[m++]=1;p.U[m++]=x;p.U[m++]=z;p.U[m++]=1}});return p}
+/* alça: tira de seção arredondada ao longo de uma curva; a linha da textura é a altura, então o esmalte dela acompanha o da parede. d.al: medidas do molde de alça */
+function torAlca(d,v){var H=d.H,al=d.al,y1=H*0.83,y0=H*0.2,m=14,C=[],i,j,n=0,u6=0,lw=torTr(H*0.085,0.5,1),es=torTr(H*0.1,0.7,1.15);
+  if(al){var h=Math.min(num(al.alt),H*0.94);y1=torTr(H*0.52+h/2,h,H*0.97);y0=y1-h;lw=num(al.larg)/2;es=torE(d)*1.5;var x1=torR(d,y1/H)-0.18,x0=torR(d,y0/H)-0.18,cv=moAlcaCurva(al.f,num(al.proj),h);cv.reverse().forEach(function(q){var f=(q[1]+h/2)/h;C.push([x0+(x1-x0)*f+q[0],y0+q[1]+h/2])})}
+  else{var r1=torR(d,0.83)-0.18,r0=torR(d,0.2)-0.18,pj=torTr(H*0.36,1.9,4),P=[[r1,y1],[r1+pj*1.45,y1+H*0.07],[r0+pj*1.2,y0+H*0.16],[r0,y0]];for(i=0;i<=30;i++){var t=i/30,u=1-t;C.push([0,1].map(function(c){return u*u*u*P[0][c]+3*u*u*t*P[1][c]+3*u*t*t*P[2][c]+t*t*t*P[3][c]}))}}
+  var N=C.length-1,p=torParte('a',N+1,m,v);p.inv=-1;p.x0=C[0][0];
+  for(i=0;i<=N;i++){var a=C[Math.max(0,i-1)],b=C[Math.min(N,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l,f=i/N,pt=Math.pow(Math.abs(2*f-1),4),lg=(al?1:0.72+0.28*pt)*lw,e2=(0.34+0.12*pt)*es;
+    for(j=0;j<=m;j++){var w=2*Math.PI*j/m,c=Math.cos(w),s=Math.sin(w),cc=(c<0?-1:1)*Math.pow(Math.abs(c),0.8),ss=(s<0?-1:1)*Math.pow(Math.abs(s),0.8),yy=C[i][1]+ny*cc*e2;p.P[n++]=C[i][0]+nx*cc*e2;p.P[n++]=yy;p.P[n++]=ss*lg;
+      p.U[u6++]=0.02+j/m*0.12;p.U[u6++]=0.5*torTr(yy/H,0.004,0.99);p.U[u6++]=0.62+0.38*Math.min(1,Math.min(f,1-f)*7);p.U[u6++]=0;p.U[u6++]=0;p.U[u6++]=0}}
+  return p}
+/* normais pela vizinhança: servem para qualquer contorno e para o meio da transformação de uma forma em outra */
+function torNormal(p,P,N,o){var n=p.n,M=p.M,w=M+1,i,k,s=p.inv;for(i=0;i<n;i++){var a=Math.max(0,i-1)*w,b=Math.min(n-1,i+1)*w;for(k=0;k<=M;k++){var c=(i*w+(k===0?M-1:k-1))*3,e=(i*w+(k===M?1:k+1))*3,f=(a+k)*3,g=(b+k)*3,
+      ix=P[g]-P[f],iy=P[g+1]-P[f+1],iz=P[g+2]-P[f+2],kx=P[e]-P[c],ky=P[e+1]-P[c+1],kz=P[e+2]-P[c+2],x=(iy*kz-iz*ky)*s,y=(iz*kx-ix*kz)*s,z=(ix*ky-iy*kx)*s,l=Math.sqrt(x*x+y*y+z*z);if(l<1e-9){x=0;y=i<n/2?-1:1;z=0;l=1}N[o++]=x/l;N[o++]=y/l;N[o++]=z/l}}return o}
+
+/* ---- WebGL ---- */
+var TOR_VS='attribute vec3 aP,aN,aU,aQ;uniform mat4 uVP;uniform float uGiro,uEsc;varying vec3 vP,vN,vU,vL,vQ;void main(){float c=cos(uGiro),s=sin(uGiro);vec3 p=aP*uEsc;vP=vec3(c*p.x+s*p.z,p.y,c*p.z-s*p.x);vN=vec3(c*aN.x+s*aN.z,aN.y,c*aN.z-s*aN.x);vU=aU;vL=aP;vQ=aQ;gl_Position=uVP*vec4(vP,1.);}';
+/* comum aos dois sombreadores: a luz vem de uma janela à esquerda, com caixilho, que também aparece no brilho do esmalte */
+var TOR_F0='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
+ +'varying vec3 vP,vN,vU,vL,vQ;uniform sampler2D tCor,tAux,tPal,tRui,tBr;uniform vec3 uCam;uniform float uCalor;'
+ +'vec3 lin(vec3 c){return pow(c,vec3(2.2));}'
+ +'float caixa(vec2 p,vec2 h,float b){vec2 k=1.-smoothstep(h-b,h+b,abs(p));return k.x*k.y;}'
+ +'vec3 ceu(vec3 d,float b){vec3 c=mix(vec3(.09,.078,.07),vec3(.44,.44,.45),smoothstep(-.3,.95,d.y));'
+ +'vec3 W=normalize(vec3(-.66,.44,.61)),T=normalize(vec3(W.z,0.,-W.x)),B=cross(W,T);float z=dot(d,W);'
+ +'if(z>.06){vec2 p=vec2(dot(d,T),dot(d,B))/z;float j=caixa(p,vec2(.33,.47),.012+b),l=.016+b*.7,x=min(smoothstep(.010,.010+l,abs(p.x)),smoothstep(.010,.010+l,abs(abs(p.y)-.157)));j*=mix(x,.82,smoothstep(.03,.25,b));c+=vec3(1.,.97,.92)*j*12./(1.+b*b*34.+b*3.);}'
+ +'vec3 G=normalize(vec3(.90,.24,.36)),U=normalize(vec3(G.z,0.,-G.x)),E=cross(G,U);z=dot(d,G);if(z>.06){vec2 p=vec2(dot(d,U),dot(d,E))/z;c+=vec3(.80,.88,1.)*caixa(p,vec2(.10,.55),.03+b)*2.4/(1.+b*9.);}return c;}'
+ +'vec3 quente(vec3 o,float ao,float f){if(uCalor<=0.)return o;vec3 q=uCalor<.5?mix(vec3(0.),vec3(.50,.045,.004),uCalor*2.):mix(vec3(.50,.045,.004),vec3(1.45,.60,.17),uCalor*2.-1.);return o*(1.-smoothstep(.08,.7,uCalor)*.94)+q*(.66+.34*ao)*(.66+.34*f);}'
+ +'vec4 sai(vec3 x){x=mix(x,.8+.2*(1.-exp(-(x-.8)/.2)),step(vec3(.8),x));return vec4(pow(max(x,vec3(0.)),vec3(1./2.2)),1.);}';
+/* dn: lado de dentro (luz); pl: manchas em planta (dentro e tampa) em vez de em volta */
+var TOR_FS=TOR_F0+'uniform vec3 uGuia;uniform float uMolh,uCirc,uAnel;'
+ +'vec4 pinta(vec2 p,float per,float sd){vec2 c=floor(p),f=p-c;c.x=mod(c.x,per);vec4 h=texture2D(tBr,(c+sd+.5)/64.);float r=.12+.30*h.z*h.z;vec2 o=r+.04+(.92-2.*r)*h.xy;return vec4(1.-smoothstep(r*.66,r,length((f-o)*vec2(1.,.8+.4*h.w))),h.w,h.z,r);}'
+ +'float flor(vec2 p,float per,float sd){vec2 c=floor(p),f=p-c;c.x=mod(c.x,per);vec4 h=texture2D(tBr,(c+sd+.5)/64.);vec2 q=f-(.32+.36*h.xy);float a=atan(q.y,q.x),r=.30*(.55+.45*h.z)*(.82+.18*cos(a*(5.+floor(h.w*3.))+h.z*6.));return step(h.w,.62)*pow(1.-smoothstep(0.,r,length(q)),.8);}'
+ +'void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);float s=vU.y,u=vU.x,ao=vU.z,dn=step(.5,s),pl=step(.5,vQ.z);'
+ +'vec4 nA=mix(texture2D(tRui,vec2(u*2.,vL.y*.033)),texture2D(tRui,vQ.xy*.045),pl),nB=mix(texture2D(tRui,vec2(u*9.,vL.y*.014+.31)),texture2D(tRui,vQ.xy*.10+.4),pl);'
+ +'vec4 x2=texture2D(tAux,vec2(.75,s));float g=texture2D(tRui,vec2(u*2.,.137)).a*.6+texture2D(tRui,vec2(u*7.,.613)).a*.4,dr=pow(smoothstep(.30,.80,g),1.5),s2=s;'
+ +'if(pl<.5)s2=clamp(s+.25*x2.b*dr+(nA.g-.5)*.0045,.001,.4985);'
+ +'vec4 x1=texture2D(tAux,vec2(.25,s2));x2=texture2D(tAux,vec2(.75,s2));float vd=smoothstep(.35,.65,x1.a);'
+ +'float e=x1.r*2.*(1.+x1.b*((nA.r-.5)*1.5+(nB.r-.5)*1.25))*(1.+.42*smoothstep(.01,.17,s2-s)*vd);'
+ +'if(x2.g>.05){float n=max(4.,floor(uCirc/1.9+.5));vec2 p=mix(vec2(u*n,vL.y/1.9),vQ.xy/1.9,pl);e+=x2.g*(flor(p,n,3.)*1.25-flor(p*2.+.37,n*2.,21.)*.6);}'
+ +'vec3 cor=lin(texture2D(tCor,vec2((clamp((e-.25)/1.75,0.,1.)*15.+.5)/16.,s2)).rgb);'
+ +'float ip=floor(x2.r*10.2+.5);if(ip>.5&&vd>.4){float y=(ip-.5)/8.;for(int i=0;i<3;i++){float z=(i==0?.62:i==1?.34:.19)*mix(1.,1.7,x2.a),n=max(5.,floor(uCirc/z+.5));vec4 k=pinta(mix(vec2(u*n,vL.y/z),vQ.xy/z,pl),n,float(i)*17.+5.);cor=mix(cor,lin(texture2D(tPal,vec2((floor(k.z*3.99)+.5)/4.,y)).rgb),k.x*.85*step(k.y,i==0?.30:.42));}}'
+ +'float gr=texture2D(tRui,mix(vec2(u*uCirc,vL.y),vQ.xy,pl)*1.55).b;cor*=mix(.90+.2*gr,1.,vd*.9);'
+ +'cor*=1.-uMolh*(.14+.20*(texture2D(tRui,mix(vec2(u*2.,vL.y*.16),vQ.xy*.06,pl)).g-.5));'
+ +'float an=uAnel*(1.-abs(N.y))*(sin(vL.y*8.+u*6.2832)+.55*sin(vL.y*19.+u*12.5664+1.3))*.055*(1.-.6*vd);N=normalize(N+vec3(0.,an,0.));'
+ +'vec3 L=normalize(vec3(-.62,.60,.68));float si=mix(1.,smoothstep(.22,.92,ao),dn),kd=max(0.,(dot(N,L)+.2)/1.2);'
+ +'vec3 lz=vec3(1.03,.99,.93)*kd*.84*si+mix(vec3(.17,.143,.125),vec3(.33,.345,.37),N.y*.5+.5)*ao;lz+=vec3(.20,.21,.235)*pow(max(0.,dot(N,normalize(vec3(.94,.18,-.05)))),2.)*ao*si;'
+ +'vec3 o=cor*lz;float br=max(x1.g*vd,uMolh*(.26+.44*texture2D(tRui,mix(vec2(u,vL.y*.21+.1),vQ.xy*.05,pl)).r)),nv=max(dot(N,V),0.),F=.045+.955*pow(1.-nv,5.);'
+ +'o+=ceu(reflect(-V,N),mix(.46,0.,sqrt(br)))*F*smoothstep(0.,.2,br)*(.35+.65*br)*mix(.28,1.,si)*ao;'
+ +'o=quente(o,ao,nv);if(uGuia.z>0.&&dn<.5)o=mix(o,vec3(1.,.97,.9),uGuia.z*exp(-pow((vL.y-uGuia.x)/uGuia.y,2.)));gl_FragColor=sai(o);}';
+/* apoio da peça: tábua de madeira (moldes), prato do torno com barbotina ou placa do forno */
+var TOR_FD=TOR_F0+'uniform vec3 uBarro,uPocaC;uniform vec4 uSec;uniform float uPlaca,uTorno,uLama,uAlt,uPocaR,uGordo,uOval,uGira;'
+ +'float pe(vec2 p){if(uOval>.5)return (length(p/uSec.xy)-1.)*min(uSec.x,uSec.y);vec2 q=abs(p)-(uSec.xy-uSec.z);return length(max(q,vec2(0.)))+min(max(q.x,q.y),0.)-uSec.z;}'
+ +'void main(){vec2 p=vL.xz;float r=length(p),dp=pe(p);vec3 V=normalize(uCam-vP),N=normalize(vN),L=normalize(vec3(-.62,.60,.68));'
+ +'float n=texture2D(tRui,vec2(r*.33,.21)).g,f=texture2D(tRui,vec2(r*2.1,.77)).b;vec3 mt=mix(vec3(.23,.215,.20),vec3(.34,.32,.30),n)*(.93+.14*f);mt*=1.-.42*(1.-smoothstep(.02,.09,abs(fract(r/2.4)-.5)*2.4));'
+ +'float gx=p.x*.16+texture2D(tRui,p*.012+.2).r*.55;vec4 v1=texture2D(tRui,vec2(gx*1.6,p.y*.006+.3)),v2=texture2D(tRui,vec2(gx*9.,p.y*.03));vec3 md=mix(vec3(.33,.185,.085),vec3(.56,.36,.19),smoothstep(.2,.85,v1.g*.7+v2.r*.3))*(.90+.2*v2.g);'
+ +'vec3 pc=vec3(.63,.565,.475)*(.88+.24*texture2D(tRui,p*.09).g)*(.95+.1*texture2D(tRui,p*.9).b);'
+ +'float w=texture2D(tRui,p*.05).r*.7+texture2D(tRui,p*.17).g*.3,m=uLama*smoothstep(.50,.60,w+clamp((1.6-dp)*.13,-.30,.30))*step(.5,N.y);vec3 cor=mix(mix(mix(md,mt,uTorno),uBarro*.86,m),pc,uPlaca);'
+ /* sombra da peça: o contorno dela esticado para longe da janela */
+ +'float cg=cos(uGira),sg=sin(uGira);vec2 dw=normalize(vec2(.62,-.68)),dl=vec2(cg*dw.x-sg*dw.y,sg*dw.x+cg*dw.y);float cp=uAlt*1.1,sb=0.;for(int i=0;i<7;i++){float t=(float(i)+.3)/7.,a=cp*t;sb=max(sb,1.-smoothstep(-.35,1.1+a*.26,pe(p-dl*a)-uGordo*(1.-.5*t)));}'
+ +'float oc=smoothstep(0.,1.,clamp(dp/(uAlt*.25+1.5),0.,1.)),kd=max(0.,dot(N,L));vec3 lz=vec3(1.03,.99,.93)*kd*1.15*(1.-.72*sb)+vec3(.27,.275,.29)*(.25+.75*oc);vec3 o=cor*lz;'
+ +'vec3 tg=normalize(vec3(-vP.z,0.,vP.x)+vec3(1e-4)),H=normalize(L+V);float th=dot(tg,H),sp=pow(max(0.,1.-th*th),18.)*pow(max(dot(N,H),0.),5.);o+=vec3(1.,.97,.92)*sp*.55*uTorno*(1.-uPlaca)*(1.-m*.8)*(1.-.75*sb)*step(.5,N.y);o+=ceu(reflect(-V,N),.12)*m*.05*(1.-uPlaca)*(1.-.7*sb);'
+ +'if(uPocaR>0.&&N.y>.5){float b=uPocaR*(.30+.9*smoothstep(.1,.9,texture2D(tRui,vec2(vU.x*2.,.31)).a)),k=1.-smoothstep(b-.10,b,dp),a=smoothstep(b-.55*uPocaR,b,dp);vec2 q=vP.xz/max(length(vP.xz),.1)*a*.9;vec3 M=normalize(vec3(q.x,1.,q.y));o=mix(o,uPocaC*(lz*.95)*(1.-.25*a)+ceu(reflect(-V,M),.02)*.055,k);}'
+ +'o=quente(o,.55+.45*oc,.8);gl_FragColor=sai(o);}';
+/* ruído que emenda nas bordas: R e G manchas, B grão fino, A ondas largas */
+function torRuido(){var N=256,s=20261230,o=new Uint8Array(N*N*4),i;function rnd(){s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
+  function capa(p,oit,c){var a=new Float32Array(N*N),am=1,k,x,y,g,mn=9,mx=-9;for(k=0;k<oit;k++){g=new Float32Array(p*p);for(i=0;i<p*p;i++)g[i]=rnd();for(y=0;y<N;y++){var fy=y/N*p,iy=Math.floor(fy),vy=fy-iy,l0=iy*p,l1=(iy+1)%p*p;vy=vy*vy*(3-2*vy);for(x=0;x<N;x++){var fx=x/N*p,ix=Math.floor(fx),vx=fx-ix,i1=(ix+1)%p;vx=vx*vx*(3-2*vx);var u=g[l0+ix]+(g[l0+i1]-g[l0+ix])*vx,v=g[l1+ix]+(g[l1+i1]-g[l1+ix])*vx;a[y*N+x]+=am*(u+(v-u)*vy)}}am*=0.55;p*=2}
+    for(i=0;i<N*N;i++){if(a[i]<mn)mn=a[i];if(a[i]>mx)mx=a[i]}for(i=0;i<N*N;i++)o[i*4+c]=(a[i]-mn)/(mx-mn)*255}
+  capa(4,5,0);capa(8,5,1);for(i=0;i<N*N;i++)o[i*4+2]=rnd()*255;capa(4,3,3);var b=new Uint8Array(64*64*4);for(i=0;i<b.length;i++)b[i]=rnd()*255;return {r:o,b:b}}
+function torGL(){if(TORG)return TORG.gl?TORG:null;var cv=document.createElement('canvas'),gl=null;try{gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true})}catch(e){}TORG={cv:cv,gl:gl};if(!gl)return null;cv.setAttribute('role','img');cv.setAttribute('aria-label','Peça em 3D');
+  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();TORG.ok=false});cv.addEventListener('webglcontextrestored',function(){torMonta();if(TOR){TOR.sj=TOR.sc=true;torAnda()}});
+  if(!torMonta()){TORG.gl=null;return null}torGestos(cv);return TORG}
+var TOR_AT=['aP','aN','aU','aQ'];
+function torMonta(){var G=TORG,gl=G.gl;function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error(gl.getShaderInfoLog(x));return x}
+  function prog(f){var p=gl.createProgram(),u={},i,n,a;gl.attachShader(p,sh(gl.VERTEX_SHADER,TOR_VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));TOR_AT.forEach(function(a,i){gl.bindAttribLocation(p,i,a)});gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(i=0;i<n;i++){a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return {p:p,u:u}}
+  function tex(rep,mip,lin){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);var w=rep?gl.REPEAT:gl.CLAMP_TO_EDGE,f=lin?gl.LINEAR:gl.NEAREST;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:f);return t}
+  try{G.pp=prog(TOR_FS);G.pd=prog(TOR_FD)}catch(e){if(window.console)console.warn('peça em 3D: '+e.message);return false}
+  G.t=[tex(0,0,1),tex(0,0,1),tex(0,0,0),tex(1,1,1),tex(1,0,0)];var z=G.rui||(G.rui=torRuido());gl.bindTexture(gl.TEXTURE_2D,G.t[3]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,z.r);gl.generateMipmap(gl.TEXTURE_2D);gl.bindTexture(gl.TEXTURE_2D,G.t[4]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,64,64,0,gl.RGBA,gl.UNSIGNED_BYTE,z.b);
+  G.m={v:gl.createBuffer(),u:gl.createBuffer(),i:gl.createBuffer(),n:0,ch:''};G.d={v:gl.createBuffer(),u:gl.createBuffer(),i:gl.createBuffer(),R:0};
+  /* apoio: disco com borda */
+  var M=TOR_M,R=[[0,0,0,1],[0.25,0,0,1],[0.5,0,0,1],[0.75,0,0,1],[0.97,0,0,1],[1,-0.02,1,0],[1,-0.09,1,0],[0.94,-0.1,0,-1]],V=[],U=[];R.forEach(function(q){for(var k=0;k<=M;k++){var c=TOR_COS[k],s=TOR_SIN[k];V.push(q[0]*c,q[1],q[0]*s,q[2]*c,q[3],q[2]*s);U.push(k/M,0,1,0,0,0)}});
+  G.d.V=new Float32Array(V);G.d.n=torIndices(gl,G.d,[{n:R.length,M:M,inv:-1}]);gl.bindBuffer(gl.ARRAY_BUFFER,G.d.u);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(U),gl.STATIC_DRAW);
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);G.ok=true;return true}
+function torIndices(gl,B,ps){var I=[],b=0;ps.forEach(function(p){var w=p.M+1,i,k,q,u;for(i=0;i<p.n-1;i++)for(k=0;k<p.M;k++){q=b+i*w+k;u=q+w;if(p.inv>0)I.push(q,u,q+1,q+1,u,u+1);else I.push(q,q+1,u,q+1,u+1,u)}b+=p.n*w});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return I.length}
+/* partes de uma peça (ou da bola de barro) */
+function torPartes(d,bola,v){v=v||[];var a=function(t){return v.filter(function(x){return x.tp===t})[0]},p;if(bola)return [torCorpo(torBola(d),a('c'))];p=[torCorpo(d,a('c'))];if(d.alca&&torTemAlca(d))p.push(torAlca(d,a('a')));if(d.tampa)p.push(torTampa(d,a('t')));return p}
+/* manda para a placa de vídeo. de: posições de onde a forma está saindo; f: quanto já virou a nova (0 a 1) */
+function torManda(ps,de,f){var G=TORG,gl=G.gl,B=G.m,nv=0,V,U,o=0,ch=ps.map(function(p){return p.n+'x'+p.M}).join();ps.forEach(function(p){nv+=p.n*(p.M+1)});V=B.V&&B.V.length===nv*6?B.V:B.V=new Float32Array(nv*6);U=B.U&&B.U.length===nv*6?B.U:B.U=new Float32Array(nv*6);
+  ps.forEach(function(p,j){var P=p.P,n=p.n*(p.M+1),N=B['N'+j]&&B['N'+j].length===n*3?B['N'+j]:B['N'+j]=new Float32Array(n*3),i,q=p.P;if(de&&f<1){q=B['Q'+j]&&B['Q'+j].length===n*3?B['Q'+j]:B['Q'+j]=new Float32Array(n*3);if(j===0)for(i=0;i<n*3;i++)q[i]=de[i]+(P[i]-de[i])*f;else for(i=0;i<n*3;i+=3){if(p.inv<0){q[i]=p.x0+(P[i]-p.x0)*f;q[i+1]=P[i+1]}else{q[i]=P[i];q[i+1]=P[i+1]+(1-f)*7}q[i+2]=P[i+2]}}
+    if(j===0)B.at=q;torNormal(p,q,N,0);for(i=0;i<n;i++){V[o*6]=q[i*3];V[o*6+1]=q[i*3+1];V[o*6+2]=q[i*3+2];V[o*6+3]=N[i*3];V[o*6+4]=N[i*3+1];V[o*6+5]=N[i*3+2];o++}});
+  gl.bindBuffer(gl.ARRAY_BUFFER,B.v);gl.bufferData(gl.ARRAY_BUFFER,V,gl.DYNAMIC_DRAW);if(B.ps!==ps){B.ps=ps;o=0;ps.forEach(function(p){U.set(p.U,o);o+=p.U.length});gl.bindBuffer(gl.ARRAY_BUFFER,B.u);gl.bufferData(gl.ARRAY_BUFFER,U,gl.DYNAMIC_DRAW);G.circ=ps[0].circ}
+  if(B.ch!==ch){B.ch=ch;B.n=torIndices(gl,B,ps)}}
+function torPoeCores(d,est){var G=TORG,gl=G.gl,c=torCores(d,est);[[16,512,c.cor],[2,512,c.aux],[4,8,c.pal]].forEach(function(x,i){gl.bindTexture(gl.TEXTURE_2D,G.t[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,x[0],x[1],0,gl.RGBA,gl.UNSIGNED_BYTE,x[2])});G.poca=c.poca}
+var TOR_FOV=0.42;
+function torVP(c,asp){var f=1/Math.tan(TOR_FOV/2),n=c.ds*0.2,z=c.ds*4,ce=Math.cos(c.el),se=Math.sin(c.el),A=(z+n)/(n-z),B=2*z*n/(n-z);return [f/asp,0,0,0,0,f*ce,A*se,-se,0,-f*se,A*ce,-ce,0,-f*ce*c.ty,A*(-se*c.ty-c.ds)+B,se*c.ty+c.ds]}
+/* meia largura da peça vista de qualquer lado (caixa conta a diagonal) */
+function torMeia(d){var m=Math.max.apply(null,d.r),s=d.sec||{t:'red'};return s.t==='red'||s.t==='flor'?m:Math.hypot(s.a,s.b)*(s.t==='oval'?0.86:0.94)}
+/* onde a câmera precisa ficar para a peça caber (k: escala em que ela aparece) */
+function torEnq(d,k,el,asp,folga){var m=torMeia(d)*k,H=(d.H+(d.tampa?torE(d):0))*k,al=d.alca&&torTemAlca(d)?(d.al?num(d.al.proj):torTr(d.H*0.36,1.9,4))*k:0,f=Math.tan(TOR_FOV/2),h=H*Math.cos(el)+2*m*Math.sin(el)+(folga||1.6),w=2*m+al*1.7+(folga||1.6);return {ds:Math.max(h/(0.80*2*f),w/(0.80*2*f*asp))+m*0.6,ty:H*0.47}}
+/* desenha um quadro. o = {el, ds, ty, giro, esc, molh, calor, placa, torno, lama, guia, anel, prato} */
+function torDesenha(d,o){var G=TORG,gl=G.gl,cv=G.cv,asp=cv.width/cv.height,vp=new Float32Array(torVP(o,asp)),cam=[0,o.ty+o.ds*Math.sin(o.el),o.ds*Math.cos(o.el)];gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  function usa(P,B){gl.useProgram(P.p);[B.v,B.u].forEach(function(b,j){gl.bindBuffer(gl.ARRAY_BUFFER,b);[0,1].forEach(function(i){gl.enableVertexAttribArray(j*2+i);gl.vertexAttribPointer(j*2+i,3,gl.FLOAT,false,24,i*12)})});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.i);
+    ['tCor','tAux','tPal','tRui','tBr'].forEach(function(n,i){if(P.u[n]){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,G.t[i]);gl.uniform1i(P.u[n],i)}});gl.activeTexture(gl.TEXTURE0);
+    var f={uGiro:o.giro,uGira:o.giro,uCalor:o.calor||0,uMolh:o.molh||0,uAnel:o.anel||0,uCirc:G.circ,uPlaca:o.placa||0,uTorno:o.torno||0,uLama:o.lama||0,uAlt:(o.H||d.H)*o.esc,uPocaR:G.poca?G.poca.r*o.esc:0};for(var k in f)if(P.u[k])gl.uniform1f(P.u[k],f[k]);gl.uniformMatrix4fv(P.u.uVP,false,vp);if(P.u.uCam)gl.uniform3fv(P.u.uCam,cam)}
+  if(o.prato!==false){var u=G.pd.u,R=Math.max(16,torMeia(d)*o.esc*1.12),s=d.sec||{t:'red'},r0=o.pe||torR(d,0),q=r0-d.rr,sc=s.t==='ret'||s.t==='oval'?[s.a+q,s.b+q,s.t==='ret'?s.rc:0,0]:[r0*(s.t==='flor'?0.94:1),r0*(s.t==='flor'?0.94:1),r0*(s.t==='flor'?0.94:1),0];if(o.pe)sc=[r0,r0,r0,0];
+    if(G.d.R!==R){G.d.R=R;var V=G.d.V.slice(),i,n=V.length/6;for(i=0;i<n;i++){V[i*6]*=R;V[i*6+1]*=R*0.7;V[i*6+2]*=R}gl.bindBuffer(gl.ARRAY_BUFFER,G.d.v);gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW)}
+    usa(G.pd,G.d);gl.uniform1f(u.uEsc,1);gl.disable(gl.CULL_FACE);gl.uniform4fv(u.uSec,sc.map(function(x){return Math.max(0,x*o.esc)}));gl.uniform1f(u.uOval,s.t==='oval'&&!o.pe?1:0);gl.uniform1f(u.uGordo,Math.max(0,(o.pe?o.pe*1.9:torR(d,0.3))-r0)*o.esc);gl.uniform3fv(u.uBarro,hexLin(simArgCor(torArg(d),'cru').cor)||SIMW);gl.uniform3fv(u.uPocaC,G.poca?G.poca.cor.map(function(v){return sLin(v)}):[0,0,0]);gl.drawElements(gl.TRIANGLES,G.d.n,gl.UNSIGNED_SHORT,0)}
+  usa(G.pp,G.m);gl.uniform1f(G.pp.u.uEsc,o.esc);gl.uniform3fv(G.pp.u.uGuia,o.guia||[0,1,0]);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);gl.drawElements(gl.TRIANGLES,G.m.n,gl.UNSIGNED_SHORT,0)}
+/* foto da peça queimada, para a estante e para a ficha */
+function torFoto(d,w,h){var G=torGL();if(!G||!G.ok)return '';var cv=G.cv,W=cv.width,H=cv.height,el=0.32,q,c=document.createElement('canvas'),x,g;c.width=w;c.height=h;cv.width=w*2;cv.height=h*2;torManda(torPartes(d),null,1);torPoeCores(d,'forno');q=torEnq(d,1,el,w/h,1.2);torDesenha(d,{el:el,ds:q.ds,ty:q.ty,giro:d.alca&&torTemAlca(d)?-0.42:0.6,esc:1,anel:d.tipo==='torno'?0.6:0,prato:false});
+  x=c.getContext('2d');g=x.createRadialGradient(w*0.32,h*0.18,w*0.05,w*0.5,h*0.5,w*0.95);g.addColorStop(0,'#f3efe8');g.addColorStop(0.6,'#d8d0c5');g.addColorStop(1,'#b6ab9c');x.fillStyle=g;x.fillRect(0,0,w,h);
+  /* sombra no chão, na altura do pé */
+  var f=1/Math.tan(TOR_FOV/2),px=f*h/2/q.ds,rb=(d.sec.t==='red'||d.sec.t==='flor'?torR(d,0):torMeia(d)*0.92)*px,yb=h/2+q.ty*Math.cos(el)*f*h/2/(q.ds+Math.sin(el)*q.ty);x.save();x.translate(w/2+rb*0.22,yb-rb*0.03);x.scale(1,0.36);g=x.createRadialGradient(0,0,rb*0.5,0,0,rb*1.7);g.addColorStop(0,'rgba(50,34,22,.55)');g.addColorStop(1,'rgba(50,34,22,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,rb*1.7,0,7);x.fill();x.restore();
+  x.drawImage(cv,0,0,w,h);cv.width=W;cv.height=H;if(TOR)TOR.sj=TOR.sc=true;return c.toDataURL('image/jpeg',0.86)}
+
+/* ---- palco: gestos e quadros ---- */
+function torParado(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+/* passos: 1 Argila, 2 Molde, 3 Verniz, 4 Fogo */
+function torEst(){return TOR.passo<3?'barro':TOR.passo===3?(TOR.ver?'forno':'cru'):TOR.fogo<0.5?'cru':'forno'}
+function torDedo(){var p=TOR.passo;return p===2?TOR.d.tipo==='torno':p===3&&(TOR.onde==='fx'||TOR.onde==='esp')}
+function torHist(){var j=JSON.stringify(torGrava(TOR.d));if(TOR.hist[TOR.hist.length-1]!==j){TOR.hist.push(j);if(TOR.hist.length>40)TOR.hist.shift()}TOR.ras=true;var b=$('#tor-volta');if(b)b.disabled=false}
+function torMexeu(malha){TOR.sj=TOR.sj||!!malha;TOR.sc=true;torAnda();torInfo()}
+/* a forma que está na tela vira a nova aos poucos */
+function torVira(ms){if(TORG&&TORG.ok&&TORG.m.at&&!torParado())TOR.vira={t:0,d:ms||650,de:new Float32Array(TORG.m.at)};torMexeu(true)}
+/* do dedo para a peça: x = distância do eixo, y = altura (cm, peça pronta), no plano que corta a peça de frente */
+function torPonto(e){var r=TORG.cv.getBoundingClientRect(),c=TOR.cam,nx=(e.clientX-r.left)/r.width*2-1,ny=1-(e.clientY-r.top)/r.height*2,f=1/Math.tan(TOR_FOV/2),ce=Math.cos(c.el),se=Math.sin(c.el),Y=ny*c.ds/(f*ce+ny*se),w=c.ds-se*Y;return {x:nx*w*(r.width/r.height)/f/TOR.esc,y:(Y+c.ty)/TOR.esc,nx:nx*(r.width/r.height)/f,ny:ny/f}}
+/* altura em que o dedo encosta de verdade na parede da frente; null se passou fora */
+function torToca(p){var d=TOR.d,c=TOR.cam,k=TOR.esc,ce=Math.cos(c.el),se=Math.sin(c.el),cg=Math.cos(TOR.giro),sg=Math.sin(TOR.giro),R=torMeia(d)*k*1.15+1,s=d.sec,i,n=110;
+  for(i=0;i<=n;i++){var w=c.ds-R+2*R*i/n,X=p.nx*w/k,Y=(c.ty+se*c.ds+ce*p.ny*w-se*w)/k,Z=(ce*c.ds-se*p.ny*w-ce*w)/k,t=Y/d.H;if(t<0||t>1)continue;var r=torR(d,t),f=r-d.rr,x=cg*X-sg*Z,z=sg*X+cg*Z;
+    if(s.t==='ret'?Math.abs(x)<=s.a+f&&Math.abs(z)<=s.b+f:s.t==='oval'?Math.pow(x/(s.a+f),2)+Math.pow(z/(s.b+f),2)<=1:x*x+z*z<=r*r)return Y}return null}
+function torGestos(cv){var g=null;
+  function pinta(p){var d=TOR.d,y=torToca(p);if(y==null)y=p.y+g.dy;else g.dy=y-p.y;var t=torTr(y/d.H,0,1),b=0.32/d.H,a=Math.min(t,g.t)-b,z=Math.max(t,g.t)+b;g.t=t;TOR.guia=null;
+    if(TOR.onde==='esp'){[d.fora].concat(d.fxs).forEach(function(e){if(e)e.fx=torTira(e.fx,a-0.1/d.H,z+0.1/d.H)});if(d.fora&&!d.fora.fx.length)d.fora=null;d.fxs=d.fxs.filter(function(e){return e.fx.length})}
+    else{if(!g.e){var u=d.fxs[d.fxs.length-1];if(u&&u.k===TOR.pinc&&!TOR.nova&&u.k!=='m')g.e=u;else{g.e=torPoe(TOR.pinc,[]);d.fxs.push(g.e)}TOR.nova=false}g.e.fx=torUne(g.e.fx,a,z)}
+    torMexeu(false)}
+  function mexe(p){var d=TOR.d,H=d.H,L=TOR_LIM,t,n,y=p.y+g.dy;
+    if(TOR.ferr==='mod'){if(g.topo){n=torTr(g.H+(p.y-g.y),L.h0,L.h1);d.H=n;torPuxa(d,1,torTr(g.r+Math.abs(p.x)-Math.abs(g.x),L.r0,L.r1),0.2);TOR.guia=n;torMexeu(true);return}
+      t=torTr(y/H,0,1);torPuxa(d,t,torTr(Math.abs(p.x)+g.of,L.r0,L.r1),t<0.08?0.09:0.15);TOR.guia=t*H}
+    else if(TOR.ferr==='ali'){t=torTr(y/H,0,1);torAlisa(d,t);TOR.guia=t*H}
+    else{t=torTr(y/H,0.05,0.95);d.ris[g.i]=t;TOR.guia=t*H}
+    torMexeu(true)}
+  cv.addEventListener('pointerdown',function(e){if(!TOR||g||TOR.anim||e.button>0)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}var p=torPonto(e),d=TOR.d,y=torDedo()?torToca(p):null,t;if(y==null)y=p.y;t=y/d.H;g={id:e.pointerId,x:p.x,y:p.y,dy:y-p.y,t:torTr(t,0,1),px:e.clientX,py:e.clientY,el:TOR.elA,gi:TOR.giro};e.preventDefault();
+    if(document.activeElement&&document.activeElement.blur&&$('#sbody').contains(document.activeElement))document.activeElement.blur();
+    if(!torDedo()){g.vira=true;return}TOR.vira=null;
+    if(TOR.passo===2){torHist();g.topo=TOR.ferr==='mod'&&t>0.87;g.H=d.H;g.r=torR(d,1);g.of=torR(d,g.t)-Math.abs(p.x);if(TOR.ferr==='ris'){g.i=-1;d.ris.forEach(function(x,i){if(Math.abs(x-g.t)<0.03)g.i=i});if(g.i<0){if(d.ris.length>=12)d.ris.shift();g.i=d.ris.length;d.ris.push(torTr(t,0.05,0.95))}}TOR.pega=true;if(TOR.ferr!=='mod')mexe(p);else{TOR.guia=g.topo?d.H:g.t*d.H;torAnda()}}
+    else{if(TOR.onde==='fx'&&!TOR.pinc){toast('Escolha antes um esmalte na lista.');g=null;return}torHist();TOR.pega=g.pinta=true;pinta(p)}});
+  cv.addEventListener('pointermove',function(e){if(!g||e.pointerId!==g.id||!TOR)return;var p=torPonto(e);if(g.vira){TOR.giro=g.gi+(e.clientX-g.px)*0.011;TOR.elA=TOR.cam.el=torTr(g.el+(e.clientY-g.py)*0.006,0.02,1.2);TOR.solta=Date.now();torAnda();return}
+    if(g.pinta)pinta(p);else mexe(p)});
+  function fim(e){if(!g||e.pointerId!==g.id)return;var pt=g.pinta;g=null;if(!TOR)return;TOR.pega=false;TOR.guia=null;torRasc();torAnda();if(pt)torPainel()}
+  cv.addEventListener('pointerup',fim);cv.addEventListener('pointercancel',fim)}
+/* o desenho só anda enquanto a folha está aberta */
+function torAnda(){if(!TOR||TOR.rq||!TORG||!TORG.ok)return;TOR.rq=requestAnimationFrame(torQuadro)}
+function torQuadro(ag){if(!TOR)return;TOR.rq=0;var G=TORG,T=TOR,d=T.d,cv=G.cv,bx=$('#tor-palco');if(!bx||F!==T.F||$('#sheet').hidden){torFecha();return}if(!G.ok)return;if(T.calma&&!T.sj&&!T.sc&&!T.vira&&!T.anim&&!T.pega&&ag-T.ult<30&&ag>=T.ult){torAnda();return}
+  var dt=Math.min(0.05,(ag-(T.ult||ag))/1000),W=bx.clientWidth,H=bx.clientHeight,pr=Math.min(2,window.devicePixelRatio||1),par=torParado(),w=Math.round(W*pr),h=Math.round(H*pr),mv=false,mvE=false,to=d.tipo==='torno';T.ult=ag;if(!w||!h)return;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  /* fogo: esquenta, troca o esmalte cru pelo queimado no pico e esfria; a peça encolhe no meio */
+  var cal=0,k=torK(d),escA=T.passo<3?k:T.passo===3?1+(k-1)*0.55:1;if(T.anim){var x=(ag-T.anim.t)/T.anim.d;if(T.anim.t===0){T.anim.t=ag;x=0}if(x>=1){T.anim=null;T.fogo=1;T.sc=true;T.esc=1;torPainel()}else{cal=x<0.42?Math.pow(x/0.42,1.4):x<0.56?1:Math.pow(1-(x-0.56)/0.44,1.7);if(x>=0.49&&T.fogo<0.5){T.fogo=0.5;T.sc=true}escA=x<0.3?1+(k-1)*0.55:1+(k-1)*0.55*(1-torTr((x-0.3)/0.3,0,1));T.esc=escA}
+    var tx=$('#tor-grau');if(tx)tx.textContent=T.anim?Math.round(25+(num(simGrau(d.q))-25)*cal)+' °C':'';bx.style.setProperty('--cal',cal.toFixed(3));mv=true}
+  if(T.sj){T.ps=torPartes(d,T.passo===1,T.ps);T.bola=T.passo===1?torBola(d):null;if(!T.vira)torManda(T.ps,null,1);T.sj=false}
+  if(T.vira){if(!T.vira.t)T.vira.t=ag;var v=(ag-T.vira.t)/T.vira.d;if(v>=1){T.vira=null;torManda(T.ps,null,1)}else{torManda(T.ps,T.vira.de,v*v*(3-2*v));mv=true}}
+  if(T.sc){torPoeCores(d,torEst());T.sc=false}
+  var fa=par?1:1-Math.exp(-dt*7),c=T.cam,ei=function(o,p,v){var a=o[p];if(Math.abs(v-a)<1e-3*Math.max(1,Math.abs(v)))o[p]=v;else{o[p]=a+(v-a)*fa;mv=mvE=true}};
+  if(!T.anim)ei(T,'esc',escA);ei(c,'el',T.elA);ei(T,'placa',T.passo===4?1:0);ei(T,'torn',to?1:0);ei(T,'molh',T.passo<3?1:0);if(!T.pega){var q=torEnq(T.bola||d,k,c.el,w/h,T.bola?4.5:0);ei(c,'ds',q.ds);ei(c,'ty',q.ty)}
+  /* giro: rápido no torno, devagar para olhar */
+  var va=par||(T.solta&&Date.now()-T.solta<2500)?0:T.passo===2&&to?(d.alca?0.9:5.2):T.passo===3&&T.pega?3.4:0.45;ei(T,'vel',va);if(!par){mv=true;if(d.alca&&torTemAlca(d)&&T.passo>1&&!(T.passo===2&&to)&&!T.pega){if(va){T.bal=(T.bal||0)+dt*0.5;T.giro=torPerto(T.giro,-0.35)+(-0.35+0.6*Math.sin(T.bal)-torPerto(T.giro,-0.35))*(1-Math.exp(-dt*1.6))}}else T.giro+=T.vel*dt}
+  ei(T,'gf',T.guia==null?0:0.42);if(T.guia!=null)T.gy=T.guia;T.calma=!mvE&&!(T.passo===2&&to);
+  torDesenha(d,{el:c.el,ds:c.ds,ty:c.ty,giro:T.giro,esc:T.esc,calor:cal,molh:T.molh,placa:T.placa,torno:T.torn,lama:T.molh*T.torn,anel:T.torn*(T.passo===2?1:0.6)*(T.bola?0:1),guia:[T.gy||0,Math.max(0.12,d.H*0.022),T.gf],pe:T.bola?T.bola.r[0]:0,H:T.bola?T.bola.H:0});
+  if(mv||T.sj||T.sc)torAnda()}
+/* o mesmo ângulo, na volta mais perto de b */
+function torPerto(a,b){var v=2*Math.PI;return a-Math.round((a-b)/v)*v}
+function torFecha(){if(!TOR)return;if(TOR.rq)cancelAnimationFrame(TOR.rq);torRasc();TOR=null;setTimeout(torFotos,60)}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&TOR){TOR.ult=0;torAnda()}});
+
+/* ---- telas ---- */
+function torEnc(a){return fp(moRetArg(a).pct)}
+/* medidas e conta de barro, que mudam enquanto se modela */
+function torInfo(){var d=TOR.d,c=torConta(d),e=$('#tor-med'),a=torArg(d);if(e)e.innerHTML=TOR.passo===1?'<strong>'+esc(simCurto(a.nome))+'</strong><small>barro cru</small>':'<strong>'+torMed(c)+'</strong><small>pronta</small>';
+  e=$('#tor-info');if(e)e.innerHTML=torInfoHtml(c);if(d.tipo==='torno')[['#tor-h',d.H],['#tor-dm',c.dm]].forEach(function(x){var i=$(x[0]);if(i&&document.activeElement!==i)i.value=Math.round(x[1]*10)/10})}
+function torInfoHtml(c){var d=TOR.d;return (d.tipo==='torno'?'No torno, com o barro cru: ':'No molde, com o barro cru: ')+'<strong>'+torMed(c,c.k)+'</strong>. Vai perto de <strong>'+esc(fg(Math.round(c.barro/10)*10))+'</strong> de barro, fora a sobra.'+(c.cabe>0&&!d.tampa?' Cheia até a borda, cabe <strong>'+esc(c.cabe>=1000?(c.cabe/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' '+(c.cabe>=1950?'litros':'litro'):Math.round(c.cabe/10)*10+' mL')+'</strong>.':'')}
+function torSegue(p,t){return '<div class="acts"><button type="button" class="btn pri" data-act="torPasso" data-id="'+p+'">'+t+'</button></div>'}
+/* 1: argila, da mais clara para a mais escura; o que tem em estoque vem antes */
+function torP1(){var d=TOR.d,l=simArgsTodos(),at=torArg(d);l=l.filter(moTemEst).concat(l.filter(function(a){return !moTemEst(a)}));if(!l.length)return '<div class="empty">Cadastre as argilas em Materiais para usar as suas aqui. Por enquanto vale uma argila clara.</div>'+torSegue(2,'Escolher o molde');
+  return '<div class="fld"><span>Escolha a argila</span><div class="tor-args">'+l.map(function(a){var q=num(a.temp)>0&&num(a.temp)<1100?'baixa':'alta',on=a.id===at.id;return '<button type="button" class="tor-of'+(on?' on':'')+'" data-act="torArg" data-id="'+esc(a.id)+'" aria-pressed="'+on+'">'+simSplit([[simArgCor(a,'cru').cor,'crua'],[simArgCor(a,q).cor,simGrau(q)+'°']])+'<b>'+esc(simCurto(a.nome))+'</b><small>encolhe '+torEnc(a)+(moTemEst(a)||(ESCOLA&&!isDono)?'':' · sem estoque')+'</small></button>'}).join('')+'</div></div>'+torSegue(2,'Escolher o molde')}
+var TOR_DICA={mod:'Passe o dedo na parede para abrir ou fechar. Puxe a borda para subir ou baixar.',ali:'Passe o dedo onde quiser deixar a parede mais lisa.',ris:'Toque na altura em que quer um risco em volta da peça.'};
+var TOR_IC="<ellipse cx='12' cy='18' rx='9' ry='2.4'/><path d='M8.2 16.6C6.4 14.4 6.6 11.5 8 9M15.8 16.6c1.8-2.2 1.6-5.1.2-7.6'/><ellipse cx='12' cy='8.6' rx='4' ry='1.2'/><path d='M12 20.4v1.8'/>";
+/* os campos são os da aba Moldes, com outro nome para mexerem só nesta peça */
+function torCampos(d){return moCampos(d.tipo,d.mv).replace(/<label class="fld"><span>Cantos<\/span>[\s\S]*?<\/label>/,'').replace(/data-mo="/g,'data-tm="').replace(/id="mo-/g,'id="tm-').replace(/data-act="mo/g,'data-act="tm')}
+function torP2(){var d=TOR.d,c=torConta(d),to=d.tipo==='torno',h='<div class="fld"><span>Escolha o molde</span><div class="mo-tipos">'+MO_TIPOS.filter(function(x){return x[0]!=='alca'}).concat([['torno','Torno']]).map(function(x){var on=x[0]===d.tipo;return '<button type="button" class="btn sm mo-t'+(on?' pri':'')+'" data-act="torTipo" data-id="'+x[0]+'" aria-pressed="'+on+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(MO_IC[x[0]]||TOR_IC)+'</svg><span>'+esc(x[1])+'</span></button>'}).join('')+'</div></div>';
+  if(to)h+='<div class="fld"><span>Começar por</span><div class="tor-formas">'+TOR_FORMAS.map(function(f){return '<button type="button" class="btn sm mo-t" data-act="torForma" data-id="'+f[0]+'">'+torIcone(f)+'<span>'+f[1]+'</span></button>'}).join('')+'</div></div>'
+    +'<div class="sec"><div class="seg">'+[['mod','Modelar'],['ali','Alisar'],['ris','Riscar']].map(function(x){return '<button type="button" data-act="torFerr" data-id="'+x[0]+'"'+(TOR.ferr===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div><p class="mut">'+TOR_DICA[TOR.ferr]+'</p></div>'
+    +'<div class="row2">'+fld('Altura pronta (cm)',inp('tor-h','number',Math.round(d.H*10)/10,'inputmode="decimal" step="any" min="0" data-tor="h"'))+fld('Ø maior pronto (cm)',inp('tor-dm','number',Math.round(c.dm*10)/10,'inputmode="decimal" step="any" min="0" data-tor="dm"'))+'</div>';
+  else h+='<div class="sec"><h3>Medidas da peça pronta</h3>'+torCampos(d)+'</div>';
+  h+='<div id="tor-er"></div>'+(torTemAlca(d)?'<label class="chk"><input type="checkbox" id="tor-alca" data-tor="alca"'+(d.alca?' checked':'')+'><span><strong>Com alça</strong></span></label>':'')+fld(to?'Espessura da parede crua (mm)':'Espessura da placa crua (mm)',inp('tor-esp','number',d.esp,'inputmode="decimal" step="any" min="0" data-tor="esp"'));
+  return h+'<p class="mut" id="tor-info">'+torInfoHtml(c)+'</p>'+torSegue(3,'Passar o verniz')}
+function torErro(t){var e=$('#tor-er');if(e)e.innerHTML=t?'<div class="msg"><strong>Confira as medidas</strong><br>'+esc(t)+'</div>':''}
+function torChips(l,cur,act){return l.map(function(x){return '<button type="button" class="chip'+(x[0]===cur?' on':'')+'" data-act="'+act+'" data-id="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'">'+esc(x[1])+'</button>'}).join('')}
+function torPoe(k,fx){var e={k:k,cam:k==='m'?SIM.cam:/^e:/.test(k)&&(by('esmaltes',k.slice(2))||{}).tipo==='receita'?2:3};if(k==='m')e.mix=simItens();if(fx)e.fx=fx;return e}
+function torBase(d){return [[Math.min(0.3,TOR_PE/d.H),1]]}
+function torNoCampo(k){var d=TOR.d,o=TOR.onde,t=function(e){return !!e&&e.k===k};return o==='tudo'?t(d.fora)&&t(d.den):o==='fora'?t(d.fora):o==='den'?t(d.den):o==='fx'?TOR.pinc===k:false}
+function torSw(e){var d=TOR.d,v=torVz(e,d.q),h=v?v.cor(simArgCor(torArg(d),d.q).cor,e.cam):'';return '<i class="tor-sw'+(v&&v.br===1?' vz':v&&v.br>0.4?' vza':'')+'"'+(v?' style="background-color:'+h+(v.pal.length?';--p1:'+v.pal[0]+';--p2:'+v.pal[v.pal.length-1]:'')+'"':'')+(v&&v.pal.length?' data-p="1"':'')+'>'+(v?'':'?')+'</i>'}
+function torLinha(e,tit,ref){var v=torVz(e,TOR.d.q);return '<div class="slot tor-li">'+torSw(e)+'<div class="col"><strong>'+esc(v?v.nome:e.nome||'Esmalte')+'</strong><span class="mut">'+esc(tit)+'</span></div><div class="step"><button type="button" class="btn sm" data-act="torCam" data-id="'+ref+'" data-d="-1" aria-label="Menos uma camada">−</button><strong class="simn tn">'+e.cam+'<small> cam.</small></strong><button type="button" class="btn sm" data-act="torCam" data-id="'+ref+'" data-d="1" aria-label="Mais uma camada">+</button></div><button type="button" class="btn sm tor-x" data-act="torTiraE" data-id="'+ref+'" aria-label="Tirar este esmalte">×</button></div>'}
+function torFxTxt(e,d){return e.fx.map(function(f){return moN1(f[0]*d.H)+' a '+moN1(f[1]*d.H)+' cm'}).join(', ')}
+/* 3: verniz */
+function torP3(){var d=TOR.d,of=torOfertas(d),h='<div class="fld"><span>Onde passar</span><div class="chips">'+torChips([['tudo','Peça toda'],['fora','Por fora'],['den','Por dentro'],['fx','Faixa'],['esp','Esponja']],TOR.onde,'torOnde')+'</div></div>'
+    +'<p class="mut">'+({tudo:'Toque num verniz: ele cobre a peça toda, menos o pé. Cru, ele é claro e fosco; a cor aparece no fogo.',fora:'Toque num verniz para trocar só o lado de fora.',den:'Toque num verniz para trocar só o lado de dentro.',fx:'Escolha o verniz e passe o dedo na peça: ela gira e a faixa se forma.',esp:'Passe o dedo na peça para limpar o verniz naquela altura.'})[TOR.onde]+'</p>';
+  if(TOR.onde!=='esp')h+=of.l.length?'<div class="tor-fita" id="tor-fita">'+of.l.map(function(x){var v=x.v,n=x.n;return '<button type="button" class="tor-of'+(torNoCampo(x.k)?' on':'')+'" data-act="torEsm" data-id="'+esc(x.k)+'"'+(v?'':' disabled')+'>'+torSw(x.e)+'<b>'+esc(x.nome)+'</b>'+(v&&x.sub?'<small>'+esc(x.sub)+'</small>':'')+(n||!v?'<small class="ale">'+esc(n?n[0]:'sem cor: registre um teste')+'</small>':'')+'</button>'}).join('')+'</div>':'<div class="empty">Cadastre os esmaltes em Materiais. Eles aparecem aqui sozinhos.</div>';
+  var li=(torIgual(d)?torLinha(d.fora,'Peça toda','fora den'):(d.fora?torLinha(d.fora,'Por fora','fora'):'')+(d.den?torLinha(d.den,'Por dentro','den'):''))+d.fxs.map(function(e,i){return torLinha(e,'Faixa de '+torFxTxt(e,d),'fx'+i)}).join('');
+  if(li)h+='<div class="sec"><h3>Na peça, na ordem</h3>'+li+(d.fxs.length&&(d.fora||d.fxs.length>1)?'<p class="mut">Onde um esmalte passa por cima do outro, a cor é só uma ideia: no fogo eles se misturam.</p>':'')+'</div>';
+  return h+(of.ad?'<p class="mut">Aditivo não entra: ele muda conforme o esmalte que está embaixo.</p>':'')+torSegue(4,'Levar ao fogo')}
+function torAvisos(d){var r=[],a=torArg(d),at=num(a.temp),vis={},tds=torTodos(d),pe=tds.some(function(e){return e.fx&&e.fx.some(function(f){return f[0]*d.H<0.25})});
+  tds.forEach(function(e){var n=torNao(e,d),v=torVz(e,d.q);if(n&&!vis[n[1]]){vis[n[1]]=1;r.push(n[1].replace(/^A etiqueta deste esmalte/,'A etiqueta de '+(v?v.nome:'um esmalte')).replace(/^Este esmalte/,v?v.nome:'Este esmalte'))}});
+  if(d.q==='alta'&&at&&at<1100)r.push('Esta argila é indicada para '+at+' °C. A 1240 °C ela pode deformar.');if(d.q==='baixa'&&at>=1150)r.push('A 1000 °C esta argila fica porosa: serve para peça decorativa, não para louça de uso.');
+  if(pe)r.push('O esmalte chega até o pé e gruda na placa do forno. Volte ao verniz e passe a esponja embaixo.');
+  else if(tds.some(function(e){var v=torVz(e,d.q);return e.fx&&v&&v.ef==='reativo'}))r.push('Tem esmalte reativo, que escorre. Deixe uma faixa limpa no pé.');
+  if(tds.some(function(e){var v=torVz(e,d.q);return v&&v.palpite}))r.push('Tem cor que ainda é palpite. Um teste registrado em Testes acerta.');
+  return r.length?'<div class="msg"><strong>Atenção</strong><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':''}
+function torCor(e,d,t){var h=e?torCorDe(e,d):simArgCor(torArg(d),d.q).cor;return '<div class="slot tor-li">'+(e?torSw(e):'<i class="tor-sw" style="background-color:'+h+'"></i>')+'<div class="col"><strong>'+esc(h?corNome(h):'sem cor')+'</strong><span class="mut">'+esc(t+': '+(e?(torVz(e,d.q)||{}).nome||e.nome||'esmalte':'sem verniz'))+'</span></div></div>'}
+/* 4: fogo */
+function torP4(){var d=TOR.d,c=torConta(d),h='<div class="tor-q fld"><span>Queima</span><div class="seg">'+[['baixa','1000 °C'],['alta','1240 °C']].map(function(x){return '<button type="button" data-act="torQ" data-id="'+x[0]+'"'+(d.q===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>';
+  if(TOR.anim)return h+'<p class="mut">No fogo…</p>';
+  h+='<div class="sec"><h3>Como deve sair do forno</h3>'+(torIgual(d)?torCor(d.fora,d,'Peça toda'):torCor(d.fora,d,'Por fora')+torCor(d.den,d,'Por dentro'))+d.fxs.map(function(e){return torCor(e,d,'Faixa')}).join('')
+    +'<p class="mut">Pronta: '+torMed(c)+'. '+(d.tipo==='torno'?'No torno, faça com':'No molde, corte com')+' <strong>'+torMed(c,c.k)+'</strong>: esta argila encolhe '+torEnc(torArg(d))+'.</p></div>'+torAvisos(d);
+  h+='<div class="sec">'+fld('Nome',inp('tor-nome','text',d.na?'':d.nome,'maxlength="60" data-tor="nome" placeholder="'+esc(torNomeAuto(d))+'"'))+(ESCOLA?'':'<label class="chk"><input type="checkbox" id="tor-sur" data-tor="sur"'+(d.surpresa?' checked':'')+'><span><strong>Peça surpresa</strong><br><span class="mut">Na estante, só você vê.</span></span></label>')
+    +'<div class="acts"><button type="button" class="btn pri" data-act="torGuarda">'+(d.id?'Guardar de novo':'Guardar na estante')+'</button><button type="button" class="btn" data-act="torFazer">Fazer esta peça</button><button type="button" class="btn" data-act="torMolde">Imprimir ou riscar o molde</button>'+(d.id?'<button type="button" class="btn" data-act="torCopia">Guardar como outra</button><button type="button" class="btn dan" data-act="torApaga" data-id="'+esc(d.id)+'">Excluir da estante</button>':'')+'</div></div>';
+  return h+'<p class="mut">É uma previsão, com as mesmas contas dos simuladores. O forno, a espessura e a mão mudam o resultado.</p>'}
+function torNomeAuto(d){var f=TOR_FORMAS.filter(function(x){return x[0]===d.forma})[0],e=d.fora||d.den,h=e?torCorDe(e,d):'',n=d.tipo==='torno'?(f?f[1]:'Peça'):d.tipo==='cil'||d.tipo==='cone'?(d.alca?'Caneca':d.H>14||torMeia(d)>6.5?'Vaso':'Copo'):d.tipo==='perfil'?(d.H>torR(d,1)*2?'Vaso':'Tigela'):d.tipo==='esfera'?'Esfera':d.tipo==='caixa'?'Caixa':d.mv.f==='red'||d.mv.f==='flor'?'Prato':'Travessa',c=h?corNome(h):'';if(/a$/.test(n))c=c.replace(/(vermelh|amarel|branc|pret|rox|clar|escur|[a-z]+ad)o(?!-ouro)\b/g,'$1a');return n+(c?' '+c:'')}
+/* nome escrito pela pessoa; sem ele, um nome automático que acompanha as mudanças */
+function torNome(d){return d.nome&&!d.na?d.nome:torNomeAuto(d)}
+function torPainel(){var p=$('#tor-painel');if(!p||!TOR)return;var ft=$('#tor-fita'),sl=ft?ft.scrollLeft:0,ps=TOR.passo;p.innerHTML=[torP1,torP2,torP3,torP4][ps-1]();ft=$('#tor-fita');if(ft&&sl)ft.scrollLeft=sl;$$('#tor-passos button').forEach(function(b){var on=+b.dataset.id===ps;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'step':'false')});
+  var v=$('#tor-volta');if(v){v.hidden=ps===1||ps===4;v.disabled=!TOR.hist.length}var bx=$('#tor-palco');if(bx){$('#tor-cq').hidden=ps!==3;$$('#tor-cq button').forEach(function(b){var on=(b.dataset.id==='1')===TOR.ver;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});bx.classList.toggle('livre',!torDedo())}torInfo()}
+/* o: {d: desenho, passo, pronto: já queimado} */
+function torAbre(o){if(!QM){toast('Abrindo…');return qmLoad().catch(function(){QM={esmaltes:{}}}).then(function(){torAbre(o)})}
+  if(TOR)torFecha();var d=o.d,G=torGL(),k=torK(d),p=o.passo||1;TOR={d:d,passo:p,ras:!o.ver,ferr:'mod',onde:'tudo',pinc:'',ver:false,fogo:o.pronto?1:0,hist:[],giro:d.alca?-0.4:0.5,vel:0,esc:p<3?k:p===3?1+(k-1)*0.55:1,elA:0.31,cam:{el:0.31},placa:p===4?1:0,torn:d.tipo==='torno'?1:0,molh:p<3?1:0,gf:0,sj:true,sc:true};
+  F={d:{},collect:function(){},draw:function(){}};TOR.F=F;
+  openSheet('Molde, verniz e fogo','<div class="tor-topo"><div id="tor-palco" class="tor-palco"><div class="tor-fogo"></div><div id="tor-cx"></div><div id="tor-med" class="tor-med"></div><div id="tor-grau" class="tor-grau"></div><div class="tor-bt"><button type="button" class="chip" data-act="torCima" aria-label="Olhar por cima" title="Olhar por cima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="chip" id="tor-volta" data-act="torVolta" aria-label="Desfazer" title="Desfazer" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div><div class="tor-cq" id="tor-cq" role="group" aria-label="Como mostrar o verniz"><button type="button" data-act="torVerQ" data-id="0">Cru</button><button type="button" data-act="torVerQ" data-id="1">Queimado</button></div></div></div>'
+    +'<div class="seg" id="tor-passos">'+['Argila','Molde','Verniz','Fogo'].map(function(x,i){return '<button type="button" data-act="torPasso" data-id="'+(i+1)+'">'+x+'</button>'}).join('')+'</div><div id="tor-painel"></div>');
+  var bx=$('#tor-palco'),q=torEnq(p===1?torBola(d):d,k,0.31,(bx.clientWidth||340)/(bx.clientHeight||340),p===1?4.5:0);TOR.cam.ds=q.ds;TOR.cam.ty=q.ty;if(G)$('#tor-cx').appendChild(G.cv);else $('#tor-cx').innerHTML='<p class="msg">Este aparelho não abriu o desenho em 3D. Atualize o navegador e tente de novo.</p>';torPainel();torAnda()}
+
+/* ---- ações ---- */
+A.torno=function(){var o=torRascLe();if(!o)return A.torNova();if(o.d.id){delete o.d.id;delete o.d.autor;delete o.d.em;o.d.nome='';o.d.na=false}return torAbre({d:o.d,passo:o.p,pronto:o.p===4})};
+A.torNova=function(){return torAbre({d:torNova(),passo:1})};
+A.torPasso=function(id){if(!TOR||TOR.anim)return;var p=+id,a=TOR.passo,er=a===2&&p!==2?torMuda(TOR.d):'';if(p===a)return;if(er){torErro(er);toast('Confira as medidas do molde antes.');return}TOR.er='';TOR.passo=p;TOR.guia=null;
+  if((p===1)!==(a===1))torVira(p===1?500:900);
+  if(p===4){TOR.elA=Math.min(TOR.elA,0.5);if(torParado()||!TORG||!TORG.ok){TOR.fogo=1;TOR.esc=1}else{TOR.fogo=0;TOR.vira=null;TOR.sj=true;TOR.anim={t:0,d:3600}}}else TOR.fogo=0;
+  TOR.sc=true;torRasc();torPainel();torAnda();$('#sheet').scrollTop=0};
+A.torArg=function(id){var a=by('argilas',id);if(!a)return;torHist();torPoeArg(TOR.d,a);torMuda(TOR.d);torMexeu(true);torRasc();torPainel()};
+/* trocar de molde: o torno começa pela peça redonda que estava na tela */
+A.torTipo=function(id){var d=TOR.d,v;if(id===d.tipo)return;torHist();if(id==='torno'){if(d.sec.t==='red'&&!d.tampa&&d.tipo!=='esfera'&&d.H<=TOR_LIM.h1&&torMeia(d)<=TOR_LIM.r1){d.tipo='torno';d.forma='';torMuda(d);torAcerta(d,0.5)}else torForma(d,'caneca')}
+  else{v=TOR.mvs&&TOR.mvs[id];(TOR.mvs=TOR.mvs||{})[d.tipo]=d.mv;d.tipo=id;d.mv=v||clone(MO.v[id]||MO_PAD[id]);if(torMuda(d)){d.mv=clone(MO_PAD[id]);torMuda(d)}}TOR.er='';
+  if(!torTemAlca(d))d.alca=false;torVira(700);torRasc();torPainel()};
+A.torFerr=function(id){TOR.ferr=id;torPainel()};
+A.torForma=function(id){torHist();TOR.er='';torForma(TOR.d,id);torVira(600);torRasc();torPainel()};
+A.torVolta=function(){var j=TOR.hist.pop(),d=j&&torLe(j);if(!d)return;TOR.d=d;TOR.er='';torVira(300);torRasc();torPainel()};
+A.torCima=function(){TOR.elA=TOR.elA>0.6?0.31:1;TOR.solta=0;torAnda()};
+A.torVerQ=function(id){TOR.ver=id==='1';torMexeu(false);torPainel()};
+A.torOnde=function(id){TOR.onde=id;if(id==='fx'){TOR.nova=true;var u=TOR.d.fxs[TOR.d.fxs.length-1];if(!TOR.pinc&&u)TOR.pinc=u.k}torPainel()};
+A.torEsm=function(k){var d=TOR.d,o=TOR.onde,n;if(!torVz(torPoe(k),d.q))return;TOR.pinc=k;if(o==='fx'){TOR.nova=true;torPainel();return}torHist();
+  if(o==='tudo'||o==='fora'){n=torPoe(k,torBase(d));if(d.fora&&d.fora.k===k)n.cam=d.fora.cam;d.fora=n}if(o==='tudo'||o==='den'){n=torPoe(k);if(o==='tudo')n.cam=d.fora.cam;else if(d.den&&d.den.k===k)n.cam=d.den.cam;d.den=n}if(o==='tudo')d.fxs=[];
+  torMexeu(false);torRasc();torPainel()};
+function torRefs(id){return id.split(' ').map(function(r){return r.slice(0,2)==='fx'?TOR.d.fxs[+r.slice(2)]:TOR.d[r]}).filter(Boolean)}
+A.torCam=function(id,b){torHist();torRefs(id).forEach(function(e){e.cam=torTr(e.cam+num(b.dataset.d),1,6)});torMexeu(false);torRasc();torPainel()};
+A.torTiraE=function(id){torHist();id.split(' ').forEach(function(r){if(r.slice(0,2)==='fx')TOR.d.fxs.splice(+r.slice(2),1);else TOR.d[r]=null});torMexeu(false);torRasc();torPainel()};
+A.torQ=function(id){if(TOR.anim||TOR.d.q===id)return;TOR.d.q=id;TOR.passo=3;A.torPasso('4')};
+/* campos do molde (data-tm, os mesmos de Moldes) e os do torno (data-tor) */
+function torCampo(t){var d=TOR.d,k=t.dataset.tm,v=t.type==='checkbox'?t.checked:t.value,a,q;torHist();if(k.indexOf('v.')===0)d.mv[k.slice(2)]=v;else if(k.indexOf('pt.')===0){a=k.split('.');q=d.mv.pts[+a[1]];if(q)q[a[2]==='z'?0:1]=v}torRefaz(260)}
+/* depois de mexer nas medidas do molde: refaz a peça ou mostra o que falta (e aí ela fica como estava) */
+function torRefaz(ms,painel){var er=TOR.er=torMuda(TOR.d);if(!er){torVira(ms);torRasc()}if(painel)torPainel();torErro(er)}
+A.tmPreset=function(id){torHist();MO_PRESET.forEach(function(p){if(p[0]===id)TOR.d.mv.pts=clone(p[2])});torRefaz(500,1)};
+A.tmPtAdd=function(){var p=TOR.d.mv.pts,u=p[p.length-1]||[0,10];torHist();p.push([Math.round((num(u[0])+3)*10)/10,num(u[1])]);torRefaz(400,1)};
+A.tmPtRm=function(i){torHist();TOR.d.mv.pts.splice(+i,1);torRefaz(400,1)};
+document.addEventListener('input',function(e){var t=e.target,k,d,v,c,er;if(!TOR||!t||!t.dataset||t.tagName==='SELECT'||t.type==='checkbox')return;if(t.dataset.tm!=null){torCampo(t);return}k=t.dataset.tor;if(!k)return;d=TOR.d;v=num(t.value);
+  if(k==='nome'){d.nome=t.value.trim().slice(0,60);d.na=false;torRasc();return}
+  if(k==='esp'){if(!(v>=2&&v<=25)){torErro('A espessura precisa ficar entre 2 e 25 mm.');return}c=d.esp;d.esp=v;er=torMuda(d);torErro(er);if(er)d.esp=c;else{torMexeu(true);torRasc()}}
+  if(k==='h'&&v>=TOR_LIM.h0&&v<=TOR_LIM.h1){torHist();d.H=v;torAcerta(d,0);torVira(260);torRasc()}
+  if(k==='dm'&&v>=2*TOR_LIM.r0&&v<=2*TOR_LIM.r1){torHist();c=torConta(d).dm;d.r=d.r.map(function(r){return r*v/c});torAcerta(d,0.5);torVira(260);torRasc()}});
+document.addEventListener('change',function(e){var t=e.target,k,d;if(!TOR||!t||!t.dataset)return;d=TOR.d;if(t.dataset.tm!=null){if(t.tagName==='SELECT'||t.type==='checkbox'){torCampo(t);var er=TOR.er;torPainel();torErro(er)}return}k=t.dataset.tor;
+  if(k==='alca'){torHist();d.alca=t.checked;d.al=null;torMexeu(true);torRasc()}if(k==='sur'){d.surpresa=t.checked;torRasc()}if(k==='h'||k==='dm')torInfo()});
+
+/* ---- estante: no Lulux fica no banco, para todos; no ateliê com alunos, só neste aparelho ---- */
+var TOR_FT={};
+function torEstante(){var l;if(ESCOLA){try{l=JSON.parse(lsGet(LS+'torno-est')||'[]')}catch(e){l=[]}l=Array.isArray(l)?l:[]}else l=S.torno||[];return l.map(torLe).filter(function(d){return d&&d.id&&!(d.surpresa&&d.autor!==me)}).sort(function(a,b){return String(b.em||'').localeCompare(String(a.em||''))})}
+function torSalva(d){var o,l,i;d.em=new Date().toISOString();if(!d.autor)d.autor=me||'';torTodos(d).forEach(function(e){var v=torVz(e,d.q);if(v&&!v.sumiu){e.nome=v.nome;e.cor=torCorDe(e,d)}});o=torGrava(d);
+  if(!ESCOLA){delete o.id;return put('torno',d.id,o)}
+  l=torEstante().map(torGrava);i=d.id||'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.id=i;l=[o].concat(l.filter(function(x){return x.id!==i})).slice(0,40);try{localStorage.setItem(LS+'torno-est',JSON.stringify(l))}catch(e){toast('Este aparelho não deixou guardar.');return Promise.resolve(null)}return Promise.resolve(i)}
+A.torGuarda=function(){var d=TOR.d;d.na=!d.nome||!!d.na;d.nome=torNome(d);return torSalva(d).then(function(id){if(!id)return;d.id=id;toast('Guardada na estante, em Testes › Molde, verniz e fogo.');if(TOR)torPainel();render(true)})};
+A.torCopia=function(){var d=TOR.d,n=d.na?'':d.nome;delete d.id;delete d.autor;d.nome=n?(/ \(\d+\)$/.test(n)?n.replace(/\((\d+)\)$/,function(m,x){return '('+(+x+1)+')'}):n+' (2)').slice(0,60):'';return A.torGuarda()};
+A.torApaga=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar exclusão';return}var fim=function(){closeSheet();toast('Excluída da estante.');render(true)};
+  if(ESCOLA){lsSet(LS+'torno-est',JSON.stringify(torEstante().filter(function(d){return d.id!==id}).map(torGrava)));fim();return}
+  if(!db)return;return db.collection('torno').doc(id).delete().then(fim,function(){toast('Não foi possível excluir.')})};
+A.torVer=function(id){var d=torEstante().filter(function(x){return x.id===id})[0];if(d)return torAbre({d:d,passo:4,pronto:true,ver:true})};
+/* as fotos da estante são desenhadas na hora, com as cores de agora: quando um teste novo entra, elas acompanham */
+var TOR_CORV={};
+function torVersaoCor(){var c=TOR_CORV,a=[S.testes,S.esmaltes,S.argilas,S.materiais,S.simtestes,QM],t,h=0,i;if(c.a&&a.every(function(x,i){return x===c.a[i]}))return c.v;t=simC.sig+JSON.stringify([S.testes.map(function(x){return [x.argilaId,x.esmalteId,x.cor,x.fundo,x.camadas,x.temp]}),S.esmaltes.map(function(x){return [x.id,x.nome,x.cor,x.temp,(x.versoes||[]).length]}),S.argilas.map(function(x){return [x.id,x.nome,x.simCor,x.retracao,x.retFab]})]);for(i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;c.a=a;return c.v=h}
+function torFtCh(d){return JSON.stringify(torGrava(d))+torVersaoCor()}
+function torFotos(){var l=$$('img[data-tor-ft]');if(!l.length||TOR||!QM)return;var im=l[0],id=im.dataset.torFt,d=torEstante().filter(function(x){return x.id===id})[0],u='';im.removeAttribute('data-tor-ft');if(d){try{u=torFoto(d,360,360)}catch(e){}if(u){TOR_FT[id]={c:torFtCh(d),u:u};im.src=u}}setTimeout(torFotos,16)}
+function torHtml(){if(!QM){qmLoad().then(function(){render(true)},function(){QM={esmaltes:{}};render(true)});return '<div class="empty">Carregando as cores…</div>'}
+  simParams();var l=torEstante(),ras=torRascLe(),h='<p class="mut">Escolha a argila e o molde, passe os vernizes do ateliê e veja a peça sair do fogo, antes de pôr a mão no barro.</p><div class="acts"><button class="btn pri" data-act="'+(ras?'torno':'torNova')+'">'+(ras?'Continuar a última':'Começar')+'</button>'+(ras?'<button class="btn" data-act="torNova">Começar outra</button>':'')+'</div>';
+  if(!l.length)return h+'<div class="empty">A estante está vazia. Leve uma peça ao fogo e toque em Guardar na estante.</div>';setTimeout(torFotos,30);
+  return h+'<div class="sec"><h3>Estante</h3>'+(ESCOLA?'<p class="mut">Fica guardada só neste aparelho.</p>':'')+'<div class="grid">'+l.map(function(d){var f=TOR_FT[d.id],ok=f&&f.c===torFtCh(d),e=torTodos(d);
+    return '<button class="tile" data-act="torVer" data-id="'+esc(d.id)+'"><span class="ph"><img alt="" src="'+(ok?f.u:PX)+'"'+(ok?'':' data-tor-ft="'+esc(d.id)+'"')+'></span><span class="tb"><strong>'+esc(d.nome||'Peça')+'</strong><span class="mut">'+esc([simCurto(torArg(d).nome)].concat(e.map(function(x){return (torVz(x,d.q)||{}).nome||x.nome}).filter(function(x,i,a){return x&&a.indexOf(x)===i})).join(' · '))+'</span>'+(d.surpresa?'<span class="tag warn">Surpresa</span>':'')+'</span></button>'}).join('')+'</div></div>'}
+
+/* ---- daqui para o resto do app ---- */
+/* ficha nova já com argila, esmaltes e a foto prevista. O plano vai nas anotações: medida e peso de verdade só entram quando forem medidos. */
+A.torFazer=function(){var d=TOR.d,c=torConta(d),es=[],nt,ft='',lado={f:'Por fora',d:'Por dentro',t:'Dentro e fora'},n=torNome(d),a=torArg(d),to=d.tipo==='torno';
+  function p(e,l){var o={esmalteId:e.k==='m'?'__outro':e.k.slice(2),outro:'',camadas:e.cam,aplicacao:'Pincel'},v=torVz(e,d.q);if(e.k==='m'||!by('esmaltes',o.esmalteId)){o.esmalteId='__outro';o.outro=(v?v.nome:e.nome)||''}if(!ESCOLA)o.lado=lado[l];es.push(o)}
+  if(torIgual(d))p(d.fora,'t');else{if(d.fora)p(d.fora,'f');if(d.den)p(d.den,'d')}d.fxs.forEach(function(e){p(e,'f')});
+  nt='Plano: pronta com '+torMed(c)+'; '+(to?'tornear com ':'molde com ')+torMed(c,c.k)+', '+(to?'parede':'placa')+' de '+moN1(d.esp)+' mm; perto de '+fg(Math.round(c.barro/10)*10)+' de barro.'+(d.fxs.length?' '+d.fxs.map(function(e){return 'Faixa de '+((torVz(e,d.q)||{}).nome||e.nome||'esmalte')+' de '+torFxTxt(e,d)+' de altura.'}).join(' '):'')+(torTodos(d).length?' Queima a '+simGrau(d.q)+' °C.':'');
+  try{ft=torFoto(d,640,640)}catch(e){}torFecha();
+  pecaForm({num:nextNum(),nome:n,autor:me,data:today(),tecnica:to?'Torno':'Molde',argilaId:a.id||'',peso:'',etapa:'Modelada',surpresa:!ESCOLA&&!!d.surpresa,esmaltes:es,fotos:{},notas:nt,_ref:ft},'Nova peça')};
+/* a foto prevista só vai para o banco quando a peça é salva */
+function torRefSobe(d){var u=d._ref;delete d._ref;if(!u||!assets)return Promise.resolve();var b=atob(u.split(',')[1]),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return assets.upload(new Blob([a],{type:'image/jpeg'}),{type:'image/jpeg'}).then(function(r){d.refFoto=r.id;d.refDe='torno'}).catch(function(){})}
+function refTxt(d){return d.refDe==='torno'||d._ref?'É a previsão de Molde, verniz e fogo.':'Veio do álbum de inspiração.'}
+/* silhueta do torno em poucas medidas (de 2 a 8), para o molde de Tigela e vaso */
+function torPts(d){var n=40,P=[],i,ok=[0,n];for(i=0;i<=n;i++)P.push([d.H*i/n,2*torR(d,i/n)]);while(ok.length<8){var mx=0.22,im=-1;for(i=1;i<n;i++){if(ok.indexOf(i)>=0)continue;var a=ok.filter(function(x){return x<i}).pop(),b=ok.filter(function(x){return x>i})[0],e=Math.abs(P[i][1]-(P[a][1]+(P[b][1]-P[a][1])*(i-a)/(b-a)));if(e>mx){mx=e;im=i}}if(im<0)break;ok.push(im);ok.sort(function(x,y){return x-y})}
+  return ok.map(function(i){return [Math.round(P[i][0]*10)/10,Math.round(P[i][1]*10)/10]}).filter(function(q,i,l){return !i||q[0]>l[i-1][0]})}
+A.torMolde=function(){var d=TOR.d;if(d.tipo==='torno'){MO.tipo='perfil';MO.v.perfil.pts=torPts(d);MO.v.perfil.base=true}else{MO.tipo=d.tipo;MO.v[d.tipo]=clone(d.mv)}MO.esp=d.esp;if(torArg(d).id)MO.arg=torArg(d).id;moGuarda();closeSheet();A.tab('moldes');toast('As medidas e a argila foram para Moldes.')};
+/* da aba Moldes para cá: a argila e o molde já estão escolhidos, então abre no verniz */
+A.torMo=function(){var a=moRetAtual().arg,d=torNova(a),er=d.er;delete d.er;if(er){toast(er);return}return torAbre({d:d,passo:a?3:1})};
+/* "Ver numa peça", nos outros simuladores: a última forma usada, já com o esmalte escolhido e queimada */
+function torCom(k,arg,q,cam){var o=torRascLe(),d=o?o.d:torNova();delete d.id;delete d.autor;delete d.em;d.nome='';d.na=false;d.surpresa=false;if(arg&&by('argilas',arg)){d.arg=arg;torMuda(d)}d.q=q;d.fora=torPoe(k,torBase(d));d.den=torPoe(k);d.fora.cam=d.den.cam=cam;d.fxs=[];return torAbre({d:d,passo:4,pronto:true,ver:true})}
+A.torEp=function(id,b){return torCom('e:'+id,b.dataset.a,EP.q,EP.cam)};
+A.torSim=function(){return torCom('m',(simArgs()[0]||{}).id,SIM.q,SIM.cam)};
 
 /* ---------- FORNADAS ---------- */
 V.fornadas=function(){if(ESCOLA)return vQueimas();var h='<div class="vh"><h2>Fornadas</h2><button class="btn pri" data-act="novaFornada">Nova fornada</button></div>';
@@ -1967,6 +2515,7 @@ var AJ_IC={
   repete:"<path d='M4 12a8 8 0 0 1 14-5.3L20 9'/><path d='M20 4v5h-5'/><path d='M20 12a8 8 0 0 1-14 5.3L4 15'/><path d='M4 20v-5h5'/>",
   eu:"<circle cx='12' cy='8' r='4'/><path d='M4 21a8 8 0 0 1 16 0'/>",
   antiga:"<rect x='3.5' y='5' width='17' height='14' rx='2.5'/><circle cx='9' cy='10' r='2'/><path d='M3.5 17l5-4.5 4 3.5 3-2.5 5 4'/>",
+  torno:"<path d='M7.5 4.5c.2 1.6 1.7 2.2 1.7 3.4 0 1.5-2.7 1.9-2.7 4.4 0 1.7 1 3.2 2.3 3.2h6.4c1.3 0 2.3-1.5 2.3-3.2 0-2.5-2.7-2.9-2.7-4.4 0-1.2 1.5-1.8 1.7-3.4z'/><ellipse cx='12' cy='17.8' rx='9' ry='2.2'/><path d='M12 20v2'/>",
   pix:"<path d='M12 3l9 9-9 9-9-9z'/><path d='M8.5 12h7'/>"
 };
 function ajIco(k){var s=AJ_IC[k];if(!s){var b=document.querySelector('.tabs [data-id="'+k+'"] svg');return b?b.outerHTML:''}
@@ -2061,6 +2610,10 @@ A.ajuda=function(){
     'Um mostruário com as plaquinhas de teste: cada argila com cada esmalte.',
     ['Toque em '+bt('Testes')+' › '+bt('Novo teste')+'.','Escolha a argila e o esmalte.','Ponha a '+bt('Foto do resultado')+' e toque em '+bt('Salvar')+'.'],
     'Antes de esmaltar a caneca, veja nos testes como o verde fica na argila branca.'+(AT.simulador?' Em '+bt('Esmaltes prontos')+' dá para comparar os esmaltes do ateliê em cada argila, sem ter feito o teste.':''));
+  T.torno=AT.simulador?ajTop('torno','Molde, verniz e fogo','Ver a peça antes de fazer',
+    'Escolha a argila e o molde, passe os vernizes do ateliê e veja em 3D como a peça deve sair do forno.',
+    ['Toque em '+bt('Testes')+' › '+bt('Molde, verniz e fogo')+' › '+bt('Começar')+'.',bt('Argila')+': toque na que vai usar.',bt('Molde')+': escolha a forma e escreva as medidas da peça pronta. Em '+bt('Torno')+' você modela com o dedo.',bt('Verniz')+': escolha onde passar e toque no verniz. Em '+bt('Faixa')+', passe o dedo na peça.',bt('Fogo')+': escolha a temperatura e veja a cor prevista, com os avisos.',bt('Fazer esta peça')+' abre a ficha já com a argila e os esmaltes. '+bt('Imprimir ou riscar o molde')+' leva as medidas para Moldes.'],
+    'Caneca azul por fora e branca por dentro: '+bt('Por fora')+' › toque no azul › '+bt('Por dentro')+' › toque no branco › '+bt('Levar ao fogo')+'.','<p class="mut">Já está em Moldes? Toque em '+bt('Ver com verniz e fogo')+'.</p>'):'';
   T.forn=fam?ajTop('fornadas','Fornadas','O que vai ao forno',
     'Cada fornada guarda a data, a temperatura e as peças que foram ao forno.',
     ['Toque em '+bt('Fornadas')+' › '+bt('Nova fornada')+'.','Escreva a data e a temperatura.','Marque as peças que entram no forno e toque em '+bt('Salvar')+'.'],
@@ -2085,9 +2638,9 @@ A.ajuda=function(){
     IOS?['Abra no <strong>Safari</strong>.','Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).','Toque em <strong>Adicionar à Tela de Início</strong> › <strong>Adicionar</strong>.']
        :['Toque no menu do navegador: <strong>⋮</strong> no Chrome.','Escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.'],
     '','<div class="acts"><button class="btn sm" data-act="instalar">Como instalar</button></div>');
-  var ordem=prof?['oracao','pedidos','aulasP','queimas','contasP','planos','config','pecas','vis','etapas','colecao','peso','mat','testes','moldes','insp','eu','inst']
-    :aluno?['oracao','pecas','etapas','colecao','vis','avisos','aulasA','peso','contasA','antiga','repete','testes','moldes','insp','eu','inst']
-    :['oracao','pecas','etapas','colecao','antiga','repete','mat','testes','forn','moldes','insp','eu','inst'];
+  var ordem=prof?['oracao','pedidos','aulasP','queimas','contasP','planos','config','pecas','vis','etapas','colecao','peso','mat','testes','torno','moldes','insp','eu','inst']
+    :aluno?['oracao','pecas','etapas','colecao','vis','avisos','aulasA','peso','contasA','antiga','repete','testes','torno','moldes','insp','eu','inst']
+    :['oracao','pecas','etapas','colecao','antiga','repete','mat','testes','torno','forn','moldes','insp','eu','inst'];
   openSheet('Como usar','<p class="aj-intro">Toque num assunto para abrir. As palavras em caixinha, como '+bt(aluno||prof||fam?'Nova peça':'Salvar')+', são os botões que você toca na tela.</p><div class="aj-lista">'+ordem.map(function(k){return T[k]||''}).join('')+'</div>'
     +'<p class="mut aj-fim">Ficou alguma dúvida? '+(ESCOLA&&!prof?'Pergunte para '+esc(PR)+' na aula.':'Mande uma mensagem para quem cuida do app.')+'</p>')};
 /* ---------- MOLDES: moldes de papel em tamanho real (A4 a 100%), já aumentados pela retração de cada argila ----------
@@ -2369,7 +2922,7 @@ function moMontagem(tp){var h='';
   return h+moChk('tira',MO.tira,'Tira de teste da retração','Uma tira com duas marcas a 10 cm, para queimar junto e conferir quanto a argila encolheu.')}
 function moResHtml(){var md=moModelo();MO_ULT=null;
   if(md.er.length)return '<div class="msg mo-er"><strong>Confira as medidas</strong><br>'+md.er.map(esc).join('<br>')+'</div>';
-  var cab='<div class="sec"><h3>Molde</h3><p class="mo-resumo"><strong>'+esc(md.tit)+'</strong><br><span class="mut">Pronta: '+esc(md.fin)+'<br>No molde: '+esc(md.cru)+'</span></p>'+moModoHtml();
+  var cab='<div class="sec"><h3>Molde</h3><p class="mo-resumo"><strong>'+esc(md.tit)+'</strong><br><span class="mut">Pronta: '+esc(md.fin)+'<br>No molde: '+esc(md.cru)+'</span></p>'+(AT.simulador?'<div class="acts"><button class="btn" data-act="torMo">Ver com verniz e fogo</button></div>':'')+moModoHtml();
   if(MO.modo==='risca')return cab+rkResHtml()+'</div>';
   var pgs=moPaginas(md);MO_ULT={md:md,pgs:pgs};
   return cab+'<div class="mo-pgs">'+pgs.map(function(p,i){return '<button class="mo-pg" data-act="moVer" data-id="'+i+'" aria-label="Ver a folha '+(i+1)+'">'+moSvg(p)+'<span>Folha '+(i+1)+'</span></button>'}).join('')+'</div>'
@@ -2992,7 +3545,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=52;
+var VERSAO=53;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
