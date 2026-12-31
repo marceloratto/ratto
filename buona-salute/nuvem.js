@@ -5,6 +5,9 @@
   /* não abre dentro de outra página, para ninguém pôr uma camada por cima do login */
   if (window.top !== window.self) { document.documentElement.hidden = true; return; }
   const CFG = window.BUONA_CONFIG || {};
+  /* chegada pelo link do e-mail: lê antes de o Supabase limpar o endereço */
+  const VEIO = new URLSearchParams(location.hash.slice(1)), TROCAR = VEIO.get('type') === 'recovery', LINK_RUIM = VEIO.get('error_code') || VEIO.get('error');
+  if (LINK_RUIM) history.replaceState(null, '', location.pathname);
   const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
   const ready = CFG.supabaseUrl && CFG.supabaseKey;
   /* ---------- onde o login fica ----------
@@ -234,7 +237,7 @@
     const t = mostra('Entrar no Buona Salute', `<h1>${N[0]}</h1>
       ${modo !== 'nova' ? '<label>E-mail<input name="email" type="email" required autocomplete="username"></label>' : ''}
       ${modo !== 'esqueci' ? `<label>Senha<input name="senha" type="password" required ${modo === 'entrar' ? 'autocomplete="current-password"' : 'minlength="12" autocomplete="new-password" placeholder="12 caracteres ou mais"'}></label>` : ''}
-      ${CFG.recuperarNome && (modo === 'entrar' || modo === 'criar') ? `<p class="mut">${modo === 'entrar' ? `É a mesma conta do ${CFG.recuperarNome} e do Caderno do mesário.${CFG.cadastro === false ? '' : ' Se você nunca criou uma, toque em Primeiro acesso.'}` : `Só se você ainda não tem conta no ${CFG.recuperarNome} nem no Caderno do mesário.`}</p>` : ''}
+      ${CFG.contaNome && (modo === 'entrar' || modo === 'criar') ? `<p class="mut">${modo === 'entrar' ? `É a mesma conta do ${CFG.contaNome} e do Caderno do mesário.${CFG.cadastro === false ? '' : ' Se você nunca criou uma, toque em Primeiro acesso.'}` : `Só se você ainda não tem conta no ${CFG.contaNome} nem no Caderno do mesário.`}</p>` : ''}
       <p role="alert"></p>${instalar ? `<div class="row"><button type="button" data-sql>Copiar o comando</button><a href="https://supabase.com/dashboard/project/${REF}/sql/new" target="_blank" rel="noopener">Abrir o Supabase</a></div>` : ''}<button class="p">${N[1]}</button>
       ${modo === 'entrar' ? `<div class="row sp"><button type="button" class="l" data-m="esqueci">Esqueci a senha</button>${CFG.cadastro === false ? '' : '<button type="button" class="l" data-m="criar">Primeiro acesso</button>'}</div>${rosto()?.c ? `<button type="button" class="l" data-rosto>Usar ${BIO}</button>` : ''}` : modo !== 'nova' ? '<button type="button" class="l" data-m="entrar">Voltar</button>' : ''}`);
     const f = t.querySelector('form'), al = f.querySelector('[role=alert]'), bt = f.querySelector('button.p');
@@ -251,11 +254,11 @@
     f.onsubmit = async (e) => {
       e.preventDefault(); if (!f.checkValidity()) return void f.reportValidity();
       bt.disabled = true; al.textContent = '';
-      const email = f.email?.value.trim(), password = f.senha?.value, volta = CFG.recuperar || location.origin + location.pathname;
+      const email = f.email?.value.trim(), password = f.senha?.value, volta = location.origin + location.pathname;
       try {
         if (modo === 'entrar') { const { data, error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; await abre(data.session, { senha: true }); }
-        else if (modo === 'criar') { const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: volta } }); if (error) throw error; if (data.session) await abre(data.session, { senha: true }); else login('entrar', data.user?.identities?.length === 0 ? 'Essa conta já existe. Toque em Entrar, ou em Esqueci a senha.' : `Mandamos um e-mail de confirmação. Abra o link${CFG.recuperarNome ? ` (ele abre o ${CFG.recuperarNome}, é a mesma conta)` : ''}, volte aqui e toque em Entrar.`); }
-        else if (modo === 'esqueci') { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: volta }); if (error) throw error; login('entrar', 'Se o e-mail estiver cadastrado, o link chega em alguns minutos.' + (CFG.recuperarNome ? ` Ele abre o ${CFG.recuperarNome}, que usa a mesma conta: troque a senha lá e volte aqui.` : '')); }
+        else if (modo === 'criar') { const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: volta } }); if (error) throw error; if (data.session) await abre(data.session, { senha: true }); else login('entrar', data.user?.identities?.length === 0 ? 'Essa conta já existe. Toque em Entrar, ou em Esqueci a senha.' : `Mandamos um e-mail de confirmação. Abra o link, volte aqui e toque em Entrar.`); }
+        else if (modo === 'esqueci') { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: volta }); if (error) throw error; login('entrar', 'Se o e-mail estiver cadastrado, o link chega em alguns minutos. Use só o e-mail mais recente e clique uma vez.'); }
         else { const { error } = await sb.auth.updateUser({ password }); if (error) throw error; const { data } = await sb.auth.getSession(); await abre(data.session, { senha: true }); }
       } catch (x) { al.textContent = msg(x); }
       bt.disabled = false;
@@ -330,12 +333,14 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) fora = Date.now(); else { confere(); fora = 0; } });
   document.addEventListener('DOMContentLoaded', async () => {
     if (!sb) { document.body.append(el('<div class="nvt"><p>Falta preencher o arquivo config.js com o endereço e a chave pública do Supabase.</p></div>')); return; }
-    let rec = false;
+    let rec = TROCAR;
     sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') { rec = true; login('nova'); } else if (ev === 'SIGNED_OUT' && user) location.reload(); });
     const { data } = await sb.auth.getSession();
-    if (rec) return;
+    if (TROCAR && data.session) return login('nova', 'A senha nova vale também para os outros apps que usam esta conta.');
+    if (rec && !TROCAR) return;
     if (data.session) return abre(data.session);
     let aviso = ''; try { aviso = sessionStorage.getItem(AVISO) || ''; sessionStorage.removeItem(AVISO); } catch { /* idem */ }
-    if (rosto()?.c) telaRosto(true); else login('entrar', aviso);
+    if (LINK_RUIM || TROCAR) aviso = 'Esse link venceu ou já foi usado. Toque em Esqueci a senha para receber outro.';
+    if (rosto()?.c && !aviso) telaRosto(true); else login('entrar', aviso);
   });
 })();
