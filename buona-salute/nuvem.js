@@ -230,7 +230,7 @@
         const { error } = await sb.from('buona_registros').upsert(l.slice(i, i + 50).map((r) => ({ user_id: user.id, id: r.id, data: r.data })));
         if (error) throw error;
       }
-      await carrega(); avisa(); diz(soma ? `Pronto. ${l.length} registros completados, sem trocar o que você já tinha preenchido.` : `${l.length} registros${orig.length ? ` e ${orig.length} originais` : ''} restaurados.`);
+      await carrega(); avisa(); diz(soma ? `Pronto. ${l.length === 1 ? '1 registro completado' : l.length + ' registros completados'}, sem trocar o que você já tinha preenchido.` : `${l.length} registros${orig.length ? ` e ${orig.length} originais` : ''} restaurados.`);
     } catch (e) { diz('A restauração parou no meio. Pode repetir com o mesmo arquivo. ' + msg(e)); }
   }
   const pergunta = (t) => new Promise((r) => {
