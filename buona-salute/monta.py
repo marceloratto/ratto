@@ -14,6 +14,7 @@ r('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','ve
 r('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','vendor/jspdf.umd.min.js')
 s=re.sub(r"A leitura pelo Claude não está disponível nesta visualização\. Abra o app dentro do claude\.ai, com sua conta\.","A leitura automática ainda não está ligada neste endereço. Digite os valores ou use Restaurar cópia, no fim da página.",s)
 r('Abra este app no claude.ai com a sua conta para ver e salvar registros.','Entre com a sua conta para ver e salvar registros.')
+r('Se um estiver com você, ainda dá para chamar o outro.','Se um estiver com você, ainda dá para chamar o outro. No celular, quem tem telefone preenchido aparece também na tela de entrada, sem senha. Para mudar, veja Conta e cópia de segurança, no fim da página.')
 s,n=re.subn(r"'https://claude\.ai/artifact/\w+'","''",s);assert n==1  # o endereço do app no Claude não vai para o site
 m=re.search(r'<img src="data:image/png;base64,([^"]+)"',s);im=Image.open(io.BytesIO(base64.b64decode(m[1]))).convert('RGB')
 for n in(180,192,512): im.resize((n,n),Image.LANCZOS).save(f'img/icone-{n}.png')

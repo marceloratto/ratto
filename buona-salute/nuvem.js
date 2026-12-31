@@ -92,7 +92,30 @@
 
   /* ---------- banco ---------- */
   const foto = () => ({ docs: [...docs].map(([id, d]) => ({ id, exists: true, data: () => d })), empty: !docs.size, metadata: { fromCache: false } });
-  const avisa = () => ouvintes.forEach((f) => f.ok(foto()));
+  const avisa = () => { guardaSos(); ouvintes.forEach((f) => f.ok(foto())); };
+  /* ---------- contatos de emergência na tela de entrada ----------
+     A tela de entrada não tem login, então só pode mostrar o que ficou gravado no próprio aparelho: o nome da pessoa e
+     os contatos que têm telefone, nada mais. No celular aparece; no computador, só se a pessoa ligar. Sair apaga. */
+  const SOS = 'buona-salute-emergencia', SOSQ = 'buona-salute-emergencia-mostra';
+  const sosQuer = () => { const v = guardado.le(SOSQ); return v ? v === 'sim' : celular; };
+  function sosLista() {
+    const p = docs.get('perfil')?.people?.[0], l = (Array.isArray(p?.emerg) ? p.emerg : []).filter((c) => c?.n && c.t).slice(0, 2).map((c) => ({ n: String(c.n), r: String(c.r || ''), t: String(c.t) }));
+    const nome = String(p?.nome || '').trim().split(/\s+/); /* primeiro e último, como no resto do app */
+    return l.length ? { p: nome[0] === 'Eu' ? '' : [...new Set([nome[0], nome.at(-1)])].join(' '), l } : null;
+  }
+  function guardaSos() { if (!user) return; const x = sosQuer() && sosLista(); if (x) guardado.poe(SOS, JSON.stringify(x)); else guardado.tira(SOS); }
+  function sosTela() {
+    let x = null; try { x = JSON.parse(guardado.le(SOS)); } catch { /* gravação estragada: não mostra */ }
+    if (!sosQuer() || !Array.isArray(x?.l) || !x.l.length) return null;
+    const c = el('<section class="nvs" aria-label="Contatos de emergência"><h2>Contatos de emergência</h2><p class="mut"></p></section>'), p = c.querySelector('p');
+    if (x.p) p.textContent = 'De ' + x.p; else p.remove();
+    for (const k of x.l) {
+      const t = String(k.t), n = (/^\(\d\d\) /.test(t) ? '+55' : '') + t.replace(/[^\d+]/g, ''), d = el('<div class="row sp"><span><b></b><br><span></span></span><a>Ligar</a></div>');
+      d.querySelector('b').textContent = k.n; d.querySelector('span span').textContent = [k.r, t].filter(Boolean).join(', ');
+      const a = d.querySelector('a'); a.href = 'tel:' + n; a.setAttribute('aria-label', 'Ligar para ' + k.n); c.append(d);
+    }
+    return c;
+  }
   async function carrega() {
     const m = new Map();
     for (let i = 0; ; i += 500) {
@@ -219,17 +242,19 @@
   /* ---------- telas ---------- */
   document.head.append(el(`<style>
     .nvt{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:var(--bg);color:var(--ink,inherit);padding:20px;overflow:auto}
-    .nvt[open]{display:grid;place-items:center}.nvt::backdrop{background:var(--bg)}
+    .nvt[open]{display:grid;place-items:center;align-content:safe center;gap:24px}.nvt::backdrop{background:var(--bg)}
     .nvt form{display:grid;gap:14px;width:min(380px,100%)}.nvt a{color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}.nvt img{width:130px;height:130px;border-radius:18px;justify-self:center}
     .nvt h1{text-align:center;font-size:26px;color:inherit}.nvt label{display:grid;gap:6px}.nvt [role=alert]:empty{display:none}
+    .nvs{width:min(380px,100%);border:1px solid var(--line);border-radius:12px;padding:14px 16px 6px}.nvs h2{font-size:18px}.nvs p{margin-top:2px}.nvs .row{flex-wrap:nowrap;border-top:1px solid var(--line);margin-top:10px;padding-block:10px 4px}.nvs span{min-width:0;overflow-wrap:anywhere}.nvs a{flex:none;border:1px solid var(--line);border-radius:8px;padding:0 16px;text-decoration:none}
     .nvc{border-top:1px solid var(--line);margin:40px auto 0;padding:18px 20px 40px;max-width:1040px}
   </style>`));
   let tela = null;
   /* tela cheia por cima de tudo, inclusive de janelas abertas; só sai quando o login termina */
-  function mostra(rotulo, miolo) {
+  function mostra(rotulo, miolo, sos) {
     esconde();
     const t = tela = el('<dialog class="nvt"><form novalidate><img src="img/icone-512.png" alt="Buona Salute"></form></dialog>');
     t.setAttribute('aria-label', rotulo); t.querySelector('form').append(...el(`<div>${miolo}</div>`).childNodes);
+    const em = sos && sosTela(); if (em) t.append(em);
     t.oncancel = (e) => e.preventDefault(); t.onclose = () => { if (tela === t) t.showModal(); };
     document.body.append(t); t.showModal(); return t;
   }
@@ -243,7 +268,7 @@
       ${modo !== 'esqueci' ? `<label>Senha<input name="senha" type="password" required ${modo === 'entrar' ? 'autocomplete="current-password"' : 'minlength="12" autocomplete="new-password" placeholder="12 caracteres ou mais"'}></label>` : ''}
       ${CFG.contaNome && (modo === 'entrar' || modo === 'criar') ? `<p class="mut">${modo === 'entrar' ? `É a mesma conta do ${CFG.contaNome} e do Caderno do mesário.${CFG.cadastro === false ? '' : ' Se você nunca criou uma, toque em Primeiro acesso.'}` : `Só se você ainda não tem conta no ${CFG.contaNome} nem no Caderno do mesário.`}</p>` : ''}
       <p role="alert"></p>${instalar ? `<div class="row"><button type="button" data-sql>Copiar o comando</button><a href="https://supabase.com/dashboard/project/${REF}/sql/new" target="_blank" rel="noopener">Abrir o Supabase</a></div>` : ''}<button class="p">${N[1]}</button>
-      ${modo === 'entrar' ? `<div class="row sp"><button type="button" class="l" data-m="esqueci">Esqueci a senha</button>${CFG.cadastro === false ? '' : '<button type="button" class="l" data-m="criar">Primeiro acesso</button>'}</div>${rosto()?.c ? `<button type="button" class="l" data-rosto>Usar ${BIO}</button>` : ''}` : modo !== 'nova' ? '<button type="button" class="l" data-m="entrar">Voltar</button>' : ''}`);
+      ${modo === 'entrar' ? `<div class="row sp"><button type="button" class="l" data-m="esqueci">Esqueci a senha</button>${CFG.cadastro === false ? '' : '<button type="button" class="l" data-m="criar">Primeiro acesso</button>'}</div>${rosto()?.c ? `<button type="button" class="l" data-rosto>Usar ${BIO}</button>` : ''}` : modo !== 'nova' ? '<button type="button" class="l" data-m="entrar">Voltar</button>' : ''}`, modo === 'entrar');
     const f = t.querySelector('form'), al = f.querySelector('[role=alert]'), bt = f.querySelector('button.p');
     al.textContent = aviso; if (f.email) f.email.value = antes.email; if (f.senha) f.senha.value = antes.senha;
     let sql = null; if (instalar) fetch('supabase.sql').then((x) => x.ok ? x.text() : null).then((x) => { sql = x; }).catch(() => {});
@@ -270,7 +295,7 @@
     (antes.email && f.senha ? f.senha : f.querySelector('input')).focus();
   }
   function telaRosto(sozinho = false) {
-    const t = mostra('Destravar o Buona Salute', `<h1>Buona Salute</h1><p role="alert"></p><button type="button" class="p" data-r>Destravar com ${BIO}</button><button type="button" class="l" data-s>Entrar com a senha</button>`);
+    const t = mostra('Destravar o Buona Salute', `<h1>Buona Salute</h1><p role="alert"></p><button type="button" class="p" data-r>Destravar com ${BIO}</button><button type="button" class="l" data-s>Entrar com a senha</button>`, true);
     const al = t.querySelector('[role=alert]'), bt = t.querySelector('[data-r]');
     const tenta = async (auto) => {
       bt.disabled = true; al.textContent = '';
@@ -310,17 +335,21 @@
     user = s.user; uso = Date.now(); esconde(); entrou();
     if (senha) oferece();
     if (document.querySelector('.nvc')) return botoes();
-    const c = el(`<section class="nvc"><h2 style="margin-bottom:8px">Conta e cópia de segurança</h2><p class="mut" style="margin-bottom:12px"></p><div class="row"><button data-a="copia">Baixar cópia dos dados</button><button data-a="copiao">Baixar cópia com os originais</button><button data-a="rest">Restaurar cópia</button><button data-a="rosto" hidden></button><button data-a="sair">Sair</button></div><p class="mut" role="status" style="margin-top:10px">A cópia tem todos os seus dados de saúde. Guarde num lugar seguro.</p><input type="file" accept=".json,application/json" hidden></section>`);
+    const c = el(`<section class="nvc"><h2 style="margin-bottom:8px">Conta e cópia de segurança</h2><p class="mut" style="margin-bottom:12px"></p><div class="row"><button data-a="copia">Baixar cópia dos dados</button><button data-a="copiao">Baixar cópia com os originais</button><button data-a="rest">Restaurar cópia</button><button data-a="rosto" hidden></button><button data-a="sos"></button><button data-a="sair">Sair</button></div><p class="mut" role="status" style="margin-top:10px">A cópia tem todos os seus dados de saúde. Guarde num lugar seguro.</p><input type="file" accept=".json,application/json" hidden></section>`);
     c.querySelector('p').textContent = 'Conectado como ' + user.email;
     const inp = c.querySelector('input'), diz = (t) => { c.querySelector('[role=status]').textContent = t; };
-    botoes = async () => { const b = c.querySelector('[data-a=rosto]'); b.textContent = rosto()?.c ? `Desligar ${BIO} neste aparelho` : `Ligar ${BIO} neste aparelho`; b.hidden = !await temRosto(); };
+    botoes = async () => { const b = c.querySelector('[data-a=rosto]'); b.textContent = rosto()?.c ? `Desligar ${BIO} neste aparelho` : `Ligar ${BIO} neste aparelho`; c.querySelector('[data-a=sos]').textContent = sosQuer() ? 'Tirar contatos da tela de entrada' : 'Mostrar contatos na tela de entrada'; b.hidden = !await temRosto(); };
     botoes();
     inp.onchange = () => { const f = inp.files[0]; inp.value = ''; if (f) restaura(f, diz); };
     c.onclick = async (e) => {
       const a = e.target.dataset.a;
       if (a === 'copia') copia(false, diz); else if (a === 'copiao') copia(true, diz); else if (a === 'rest') inp.click();
       else if (a === 'rosto') { e.target.disabled = true; try { if (rosto()?.c) { desligaRosto(); diz('Desligado. Neste aparelho, o app volta a pedir a senha.'); } else { await ligaRosto(); diz('Ligado. Da próxima vez, é só olhar para o celular.'); } } catch (x) { if (!rosto()?.c) desligaRosto(); diz(erroRosto(x)); } e.target.disabled = false; botoes(); }
-      else if (a === 'sair') { guardado.tira(ROSTO); chave = null; await sb.auth.signOut({ scope: 'local' }); location.reload(); }
+      else if (a === 'sos') {
+        const sim = !sosQuer(); guardado.poe(SOSQ, sim ? 'sim' : 'nao'); guardaSos(); botoes();
+        diz(!sim ? 'Tirados. Neste aparelho, só aparecem depois de entrar.' : guardado.le(SOS) ? 'Pronto. Neste aparelho, aparecem na tela de entrada, sem senha.' : 'Ligado. Falta pôr o telefone em Contatos de emergência, no resumo.');
+      }
+      else if (a === 'sair') { guardado.tira(ROSTO); guardado.tira(SOS); chave = null; await sb.auth.signOut({ scope: 'local' }); location.reload(); }
     };
     document.querySelector('main').after(c);
   }

@@ -16,6 +16,11 @@ O endereço mostra só a tela de login. **Os dados ficam no Supabase, nunca nest
 - **No computador**, senha digitada. O login vale para a aba aberta e acaba depois de 30 minutos sem uso.
 - **No celular**, Face ID, oferecido depois da primeira entrada com senha. O login fica cifrado no aparelho, e a chave que decifra só existe depois do Face ID (WebAuthn com a extensão PRF; no iPhone, iOS 18 ou mais novo e Senhas do iCloud ligadas). Trava de novo depois de 5 minutos fora do app ou 15 sem toque.
 
+## Contatos de emergência na tela de entrada
+
+No celular, a tela de entrada mostra os contatos de emergência que têm telefone, para alguém ligar sem senha. No computador vem desligado; o botão fica em **Conta e cópia de segurança**.
+Eles ficam gravados só no aparelho onde a pessoa entrou: quem abre o endereço em outro lugar não vê nada. **Sair** apaga.
+
 ## Balança Lartec
 
 Em **Adicionar > Trazer peso e treinos do iPhone**, toque em **Criar código de ligação** e cole o código no programa da balança (Pythonista, versão 1.4 ou mais nova).
