@@ -15,7 +15,10 @@ r('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','vendor/pd
 r('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','vendor/pdf.worker.min.js')
 r('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','vendor/jspdf.umd.min.js')
 r('Abra este app no claude.ai com a sua conta para ver e salvar registros.','Entre com a sua conta para ver e salvar registros.')
-r('Se um estiver com você, ainda dá para chamar o outro.','Se um estiver com você, ainda dá para chamar o outro. No celular, quem tem telefone preenchido aparece também na tela de entrada, sem senha. Para mudar, veja Conta e cópia de segurança, no fim da página.')
+r('Se um estiver com você, ainda dá para chamar o outro.','Se um estiver com você, ainda dá para chamar o outro. No celular, quem tem telefone preenchido aparece também na tela de entrada, sem senha. Para mudar, toque na sua foto e em Conta e cópia de segurança.')
+# no site ninguém lê o arquivo sozinho: o texto da tela de envio diz o que acontece aqui
+r('O Claude lê o arquivo e você confere tudo antes de salvar. O arquivo original fica guardado junto com o registro, para abrir quando precisar.','O original fica guardado aqui. Para os valores entrarem também, mande o mesmo arquivo para o Claude na conversa: ele devolve um arquivo para abrir no app.')
+r('Ou cole um texto: uma lista de vacinas, ou as pesagens copiadas no iPhone','Ou cole as pesagens copiadas no iPhone')
 s,n=re.subn(r"'https://claude\.ai/artifact/\w+'","''",s);assert n==1  # o endereço do app no Claude não vai para o site
 m=re.search(r'<img src="data:image/png;base64,([^"]+)"',s);im=Image.open(io.BytesIO(base64.b64decode(m[1]))).convert('RGB')
 for n in(180,192,512): im.resize((n,n),Image.LANCZOS).save(f'img/icone-{n}.png')

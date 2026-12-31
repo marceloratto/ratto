@@ -220,6 +220,12 @@
       if (o.k === 'tr' && m) r.data.m = { ...o.m, ...m }; /* tradução: junta, e a do arquivo vale */
       /* listas que o arquivo aumenta: entra só o que ainda não está, reconhecido pela chave (mais: no fim da lista; antes: no começo) */
       for (const [onde, primeiro] of [[r.mais, false], [r.antes, true]]) for (const [k, ch] of Object.entries(onde || {})) { const tem = Array.isArray(o[k]) ? o[k] : [], nov = (r.novos?.[k] || []).filter((n) => !tem.some((t) => t[ch] === n[ch])); r.data[k] = primeiro ? [...nov, ...tem] : [...tem, ...nov]; } }
+    /* exame guardado só com o original: quando os valores chegam no arquivo, os dois viram um registro só */
+    const juntos = [], exs = l.filter((r) => r.data.k === 'ex');
+    if (soma) for (const r of exs) {
+      const g = docs.has(r.id) || exs.filter((x) => x.data.date === r.data.date).length > 1 ? [] : [...docs].filter(([, d]) => d.k === 'ex' && d.src === 'Original guardado sem leitura' && d.date === r.data.date && d.p === r.data.p && !d.items?.length);
+      if (g.length === 1) { const [id, o] = g[0]; r.data = { ...r.data, arq: o.arq?.length ? o.arq : r.data.arq, med: r.data.med || o.med }; juntos.push(id); }
+    }
     const iguais = soma ? 0 : l.filter((r) => docs.has(r.id)).length;
     if (iguais && !await pergunta(`Restaurar ${l.length} registros? ${iguais > 1 ? `${iguais} já existem aqui e serão trocados pelos da cópia.` : '1 já existe aqui e será trocado pelo da cópia.'} Nada mais é apagado.`)) return;
     try {
@@ -233,6 +239,7 @@
         const { error } = await sb.from('buona_registros').upsert(l.slice(i, i + 50).map((r) => ({ user_id: user.id, id: r.id, data: r.data })));
         if (error) throw error;
       }
+      for (const id of juntos) await col.doc(id).delete();
       await carrega(); avisa(); diz(soma ? `Pronto. ${l.length === 1 ? '1 registro completado' : l.length + ' registros completados'}, sem trocar o que você já tinha preenchido.` : `${l.length} registros${orig.length ? ` e ${orig.length} originais` : ''} restaurados.`);
     } catch (e) { diz('A restauração parou no meio. Pode repetir com o mesmo arquivo. ' + msg(e)); }
   }
@@ -249,7 +256,7 @@
     .nvt form{display:grid;gap:14px;width:min(380px,100%)}.nvt a{color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}.nvt img{width:130px;height:130px;border-radius:18px;justify-self:center}
     .nvt h1{text-align:center;font-size:26px;color:inherit}.nvt label{display:grid;gap:6px}.nvt [role=alert]:empty{display:none}
     .nvs{width:min(380px,100%);border:1px solid var(--line);border-radius:12px;padding:14px 16px 6px}.nvs h2{font-size:18px}.nvs p{margin-top:2px}.nvs .row{flex-wrap:nowrap;border-top:1px solid var(--line);margin-top:10px;padding-block:10px 4px}.nvs span{min-width:0;overflow-wrap:anywhere}.nvs a{flex:none;border:1px solid var(--line);border-radius:8px;padding:0 16px;text-decoration:none}
-    .nvc{border-top:1px solid var(--line);margin:40px auto 0;padding:18px 20px 40px;max-width:1040px}
+    .nvc{display:grid;gap:22px;margin:0 0 26px}.nvc h3{margin-bottom:6px}.nvc .mut{margin-bottom:10px;max-width:68ch}.nvc [role=status]{margin:0;font-weight:600;max-width:68ch}.nvc [role=status]:empty{display:none}
   </style>`));
   let tela = null;
   /* tela cheia por cima de tudo, inclusive de janelas abertas; só sai quando o login termina */
@@ -338,8 +345,11 @@
     user = s.user; uso = Date.now(); esconde(); entrou();
     if (senha) oferece();
     if (document.querySelector('.nvc')) return botoes();
-    const c = el(`<section class="nvc"><h2 style="margin-bottom:8px">Conta e cópia de segurança</h2><p class="mut" style="margin-bottom:12px"></p><div class="row"><button data-a="copia">Baixar cópia dos dados</button><button data-a="copiao">Baixar cópia com os originais</button><button data-a="rest">Restaurar cópia</button><button data-a="rosto" hidden></button><button data-a="sos"></button><button data-a="sair">Sair</button></div><p class="mut" role="status" style="margin-top:10px">A cópia tem todos os seus dados de saúde. Guarde num lugar seguro.</p><input type="file" accept=".json,application/json" hidden></section>`);
-    c.querySelector('p').textContent = 'Conectado como ' + user.email;
+    const c = el(`<div class="nvc"><p role="status"></p>
+      <div><h3>Arquivo do Claude ou cópia</h3><p class="mut">Quando o Claude mandar um arquivo com novidades, abra aqui. Serve também para trazer de volta uma cópia de segurança.</p><button class="p" data-a="rest">Abrir arquivo do Claude ou cópia</button><input type="file" accept=".json,application/json" hidden></div>
+      <div><h3>Cópia de segurança</h3><p class="mut">A cópia tem todos os seus dados de saúde. Guarde num lugar seguro.</p><div class="row"><button data-a="copia">Baixar cópia dos dados</button><button data-a="copiao">Baixar cópia com os originais</button></div></div>
+      <div><h3>Conta e aparelho</h3><p class="mut" data-conta></p><div class="row"><button data-a="rosto" hidden></button><button data-a="sos"></button><button data-a="sair">Sair</button></div></div></div>`);
+    c.querySelector('[data-conta]').textContent = 'Conectado como ' + user.email;
     const inp = c.querySelector('input'), diz = (t) => { c.querySelector('[role=status]').textContent = t; };
     botoes = async () => { const b = c.querySelector('[data-a=rosto]'); b.textContent = rosto()?.c ? `Desligar ${BIO} neste aparelho` : `Ligar ${BIO} neste aparelho`; c.querySelector('[data-a=sos]').textContent = sosQuer() ? 'Tirar contatos da tela de entrada' : 'Mostrar contatos na tela de entrada'; b.hidden = !await temRosto(); };
     botoes();
@@ -350,11 +360,12 @@
       else if (a === 'rosto') { e.target.disabled = true; try { if (rosto()?.c) { desligaRosto(); diz('Desligado. Neste aparelho, o app volta a pedir a senha.'); } else { await ligaRosto(); diz('Ligado. Da próxima vez, é só olhar para o celular.'); } } catch (x) { if (!rosto()?.c) desligaRosto(); diz(erroRosto(x)); } e.target.disabled = false; botoes(); }
       else if (a === 'sos') {
         const sim = !sosQuer(); guardado.poe(SOSQ, sim ? 'sim' : 'nao'); guardaSos(); botoes();
-        diz(!sim ? 'Tirados. Neste aparelho, só aparecem depois de entrar.' : guardado.le(SOS) ? 'Pronto. Neste aparelho, aparecem na tela de entrada, sem senha.' : 'Ligado. Falta pôr o telefone em Contatos de emergência, no resumo.');
+        diz(!sim ? 'Tirados. Neste aparelho, só aparecem depois de entrar.' : guardado.le(SOS) ? 'Pronto. Neste aparelho, aparecem na tela de entrada, sem senha.' : 'Ligado. Falta pôr o telefone em Contatos de emergência, no menu da sua foto.');
       }
       else if (a === 'sair') { guardado.tira(ROSTO); guardado.tira(SOS); chave = null; await sb.auth.signOut({ scope: 'local' }); location.reload(); }
     };
-    document.querySelector('main').after(c);
+    /* fica na página Conta e cópia, logo abaixo do título */
+    document.querySelector('#v-ct h2').after(c);
   }
   /* trava sozinho: no celular com Face ID, depois de 5 minutos fora do app ou 15 sem toque; com senha, depois de 30 sem uso */
   let uso = Date.now(), fora = 0;

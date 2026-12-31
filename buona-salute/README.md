@@ -7,7 +7,7 @@ O endereço mostra só a tela de login. **Os dados ficam no Supabase, nunca nest
 
 1. Abra o app e entre com a sua conta. Ele avisa que falta instalar o banco e mostra dois botões: **Copiar o comando** (o arquivo `supabase.sql`) e **Abrir o Supabase**. Cole no SQL Editor e toque em **Run**.
 2. Volte ao app e entre em até 30 minutos. A primeira conta que entra vira a dona, e nenhuma outra entra depois. Rodar o arquivo de novo renova o prazo e não apaga nada.
-3. No fim da página, **Restaurar cópia** traz os dados de uma cópia de segurança.
+3. Toque na foto, em **Conta e cópia de segurança** e em **Abrir arquivo do Claude ou cópia** para trazer os dados de uma cópia de segurança.
 
 `config.js` tem só o endereço e a chave pública do projeto. Nunca ponha ali a chave secreta (`secret` ou `service_role`).
 
@@ -18,12 +18,12 @@ O endereço mostra só a tela de login. **Os dados ficam no Supabase, nunca nest
 
 ## Contatos de emergência na tela de entrada
 
-No celular, a tela de entrada mostra os contatos de emergência que têm telefone, para alguém ligar sem senha. No computador vem desligado; o botão fica em **Conta e cópia de segurança**.
+No celular, a tela de entrada mostra os contatos de emergência que têm telefone, para alguém ligar sem senha. No computador vem desligado; o botão fica no menu da foto, em **Conta e cópia de segurança**.
 Eles ficam gravados só no aparelho onde a pessoa entrou: quem abre o endereço em outro lugar não vê nada. **Sair** apaga.
 
 ## Balança Lartec
 
-Em **Adicionar > Trazer peso e treinos do iPhone**, toque em **Criar código de ligação** e cole o código no programa da balança (Pythonista, versão 1.4 ou mais nova).
+Em **+ > Peso > Trazer peso e treinos do iPhone**, toque em **Criar código de ligação** e cole o código no programa da balança (Pythonista, versão 1.4 ou mais nova).
 O código só acrescenta pesagens: não lê, não troca e não apaga nada. O banco guarda só o resumo dele, e **Desligar** o invalida na hora.
 
 ## Segurança
