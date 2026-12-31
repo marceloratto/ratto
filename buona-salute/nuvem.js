@@ -83,7 +83,7 @@
     'Invalid login credentials': 'E-mail ou senha incorretos.',
     'Email not confirmed': 'Confirme o seu e-mail antes de entrar.',
     'User already registered': 'Esta conta já existe. Use Entrar.',
-    'Signups not allowed for this instance': 'O cadastro de contas novas está desligado.'
+    'Signups not allowed for this instance': 'O cadastro está desligado neste projeto. Entre com a conta que você já tem, ou toque em Esqueci a senha.'
   };
   const msg = (e) => T[e?.message] || (/rate limit/i.test(e?.message) ? 'Muitas tentativas. Espere alguns minutos.' : /fetch|network/i.test(e?.message) ? 'Sem conexão com o servidor. Tente de novo.' : /password/i.test(e?.message) ? 'Use uma senha com pelo menos 12 caracteres.' : 'Não foi possível concluir. Tente de novo.');
 
@@ -234,8 +234,9 @@
     const t = mostra('Entrar no Buona Salute', `<h1>${N[0]}</h1>
       ${modo !== 'nova' ? '<label>E-mail<input name="email" type="email" required autocomplete="username"></label>' : ''}
       ${modo !== 'esqueci' ? `<label>Senha<input name="senha" type="password" required ${modo === 'entrar' ? 'autocomplete="current-password"' : 'minlength="12" autocomplete="new-password" placeholder="12 caracteres ou mais"'}></label>` : ''}
+      ${CFG.recuperarNome && (modo === 'entrar' || modo === 'criar') ? `<p class="mut">${modo === 'entrar' ? `É a mesma conta do ${CFG.recuperarNome} e do Caderno do mesário.${CFG.cadastro === false ? '' : ' Se você nunca criou uma, toque em Primeiro acesso.'}` : `Só se você ainda não tem conta no ${CFG.recuperarNome} nem no Caderno do mesário.`}</p>` : ''}
       <p role="alert"></p>${instalar ? `<div class="row"><button type="button" data-sql>Copiar o comando</button><a href="https://supabase.com/dashboard/project/${REF}/sql/new" target="_blank" rel="noopener">Abrir o Supabase</a></div>` : ''}<button class="p">${N[1]}</button>
-      ${modo === 'entrar' ? `<div class="row sp"><button type="button" class="l" data-m="esqueci">Esqueci a senha</button><button type="button" class="l" data-m="criar">Primeiro acesso</button></div>${rosto()?.c ? `<button type="button" class="l" data-rosto>Usar ${BIO}</button>` : ''}` : modo !== 'nova' ? '<button type="button" class="l" data-m="entrar">Voltar</button>' : ''}`);
+      ${modo === 'entrar' ? `<div class="row sp"><button type="button" class="l" data-m="esqueci">Esqueci a senha</button>${CFG.cadastro === false ? '' : '<button type="button" class="l" data-m="criar">Primeiro acesso</button>'}</div>${rosto()?.c ? `<button type="button" class="l" data-rosto>Usar ${BIO}</button>` : ''}` : modo !== 'nova' ? '<button type="button" class="l" data-m="entrar">Voltar</button>' : ''}`);
     const f = t.querySelector('form'), al = f.querySelector('[role=alert]'), bt = f.querySelector('button.p');
     al.textContent = aviso; if (f.email) f.email.value = antes.email; if (f.senha) f.senha.value = antes.senha;
     let sql = null; if (instalar) fetch('supabase.sql').then((x) => x.ok ? x.text() : null).then((x) => { sql = x; }).catch(() => {});
@@ -253,7 +254,7 @@
       const email = f.email?.value.trim(), password = f.senha?.value, volta = CFG.recuperar || location.origin + location.pathname;
       try {
         if (modo === 'entrar') { const { data, error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; await abre(data.session, { senha: true }); }
-        else if (modo === 'criar') { const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: volta } }); if (error) throw error; if (data.session) await abre(data.session, { senha: true }); else login('entrar', 'Conta criada. Abra o e-mail de confirmação e depois entre.'); }
+        else if (modo === 'criar') { const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: volta } }); if (error) throw error; if (data.session) await abre(data.session, { senha: true }); else login('entrar', data.user?.identities?.length === 0 ? 'Essa conta já existe. Toque em Entrar, ou em Esqueci a senha.' : `Mandamos um e-mail de confirmação. Abra o link${CFG.recuperarNome ? ` (ele abre o ${CFG.recuperarNome}, é a mesma conta)` : ''}, volte aqui e toque em Entrar.`); }
         else if (modo === 'esqueci') { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: volta }); if (error) throw error; login('entrar', 'Se o e-mail estiver cadastrado, o link chega em alguns minutos.' + (CFG.recuperarNome ? ` Ele abre o ${CFG.recuperarNome}, que usa a mesma conta: troque a senha lá e volte aqui.` : '')); }
         else { const { error } = await sb.auth.updateUser({ password }); if (error) throw error; const { data } = await sb.auth.getSession(); await abre(data.session, { senha: true }); }
       } catch (x) { al.textContent = msg(x); }
