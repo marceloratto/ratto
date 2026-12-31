@@ -191,7 +191,7 @@
     if (!l.length) return diz('Esse arquivo não é uma cópia do Buona Salute.');
     const orig = Array.isArray(j.originais) ? j.originais.filter((o) => /^[\w-]{8,64}$/.test(o?.id || '') && typeof o.b64 === 'string') : [];
     const iguais = l.filter((r) => docs.has(r.id)).length;
-    if (iguais && !await pergunta(`Restaurar ${l.length} registros? ${iguais} já existem aqui e serão trocados pelos da cópia. Nada mais é apagado.`)) return;
+    if (iguais && !await pergunta(`Restaurar ${l.length} registros? ${iguais > 1 ? `${iguais} já existem aqui e serão trocados pelos da cópia.` : '1 já existe aqui e será trocado pelo da cópia.'} Nada mais é apagado.`)) return;
     try {
       for (const [i, o] of orig.entries()) {
         diz(`Gravando os originais, ${i + 1} de ${orig.length}…`);
