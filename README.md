@@ -7,3 +7,4 @@
 - `partenza/`: cartões de embarque
 - `caderno-mesario/`: caderno do mesário (convocações, devoluções, boletins de urna e mapas); banco em `supabase.sql`
 - `caderneta/`: caderneta de vacinação da família (em preparação)
+- `buona-salute/`: app pessoal de saúde, só para a conta dona; dados no Supabase, banco em `supabase.sql`
