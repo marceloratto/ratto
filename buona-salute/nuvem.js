@@ -193,7 +193,7 @@
     /* completa: só preenche o que está vazio aqui. O que a pessoa já escreveu fica como está */
     const soma = j.modo === 'completa', cheio = (v) => v !== '' && v != null && !(Array.isArray(v) && !v.length);
     /* era: o texto antigo que o arquivo corrige. Só troca se ainda estiver igual, isto é, se a pessoa não mexeu */
-    if (soma) for (const r of l) if (docs.has(r.id)) { const o = docs.get(r.id); r.data = { ...o, ...Object.fromEntries(Object.entries(r.data).filter(([k, v]) => cheio(v) && (!cheio(o[k]) || (r.era && r.era[k] === o[k])))) }; }
+    if (soma) for (const r of l) if (docs.has(r.id)) { const o = docs.get(r.id); r.data = { ...o, ...Object.fromEntries(Object.entries(r.data).filter(([k, v]) => cheio(v) && (!cheio(o[k]) || (r.era && [].concat(r.era[k] ?? []).includes(o[k]))))) }; }
     const iguais = soma ? 0 : l.filter((r) => docs.has(r.id)).length;
     if (iguais && !await pergunta(`Restaurar ${l.length} registros? ${iguais > 1 ? `${iguais} já existem aqui e serão trocados pelos da cópia.` : '1 já existe aqui e será trocado pelo da cópia.'} Nada mais é apagado.`)) return;
     try {
