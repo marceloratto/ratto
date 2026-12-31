@@ -190,7 +190,10 @@
     const l = j?.app === 'buona-salute' && Array.isArray(j.registros) ? j.registros.filter((r) => typeof r?.id === 'string' && r.data && typeof r.data === 'object') : [];
     if (!l.length) return diz('Esse arquivo não é uma cópia do Buona Salute.');
     const orig = Array.isArray(j.originais) ? j.originais.filter((o) => /^[\w-]{8,64}$/.test(o?.id || '') && typeof o.b64 === 'string') : [];
-    const iguais = l.filter((r) => docs.has(r.id)).length;
+    /* completa: só preenche o que está vazio aqui. O que a pessoa já escreveu fica como está */
+    const soma = j.modo === 'completa', cheio = (v) => v !== '' && v != null && !(Array.isArray(v) && !v.length);
+    if (soma) for (const r of l) if (docs.has(r.id)) { const o = docs.get(r.id); r.data = { ...o, ...Object.fromEntries(Object.entries(r.data).filter(([k, v]) => cheio(v) && !cheio(o[k]))) }; }
+    const iguais = soma ? 0 : l.filter((r) => docs.has(r.id)).length;
     if (iguais && !await pergunta(`Restaurar ${l.length} registros? ${iguais > 1 ? `${iguais} já existem aqui e serão trocados pelos da cópia.` : '1 já existe aqui e será trocado pelo da cópia.'} Nada mais é apagado.`)) return;
     try {
       for (const [i, o] of orig.entries()) {
@@ -203,7 +206,7 @@
         const { error } = await sb.from('buona_registros').upsert(l.slice(i, i + 50).map((r) => ({ user_id: user.id, id: r.id, data: r.data })));
         if (error) throw error;
       }
-      await carrega(); avisa(); diz(`${l.length} registros${orig.length ? ` e ${orig.length} originais` : ''} restaurados.`);
+      await carrega(); avisa(); diz(soma ? `Pronto. ${l.length} registros completados, sem trocar o que você já tinha preenchido.` : `${l.length} registros${orig.length ? ` e ${orig.length} originais` : ''} restaurados.`);
     } catch (e) { diz('A restauração parou no meio. Pode repetir com o mesmo arquivo. ' + msg(e)); }
   }
   const pergunta = (t) => new Promise((r) => {
