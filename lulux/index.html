@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=53"></script>
+<script src="ateliers.js?v=54"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -558,6 +558,36 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 .tor-args .tor-of{width:auto}
 .tor-args .simsplit{aspect-ratio:auto;height:58px;border:1px solid var(--line);border-radius:12px 16px 11px 15px/15px 11px 16px 12px;overflow:hidden}
 .tor-li .simn small{font-family:var(--body);font-size:10.5px;font-weight:600;color:var(--muted);display:block;line-height:1;margin-top:-1px}
+/* ---------- como ficou: a foto da peça queimada ---------- */
+#fic-corpo{display:flex;flex-direction:column;gap:14px}#fic-corpo p{margin:0}#fic-corpo h3{margin:0}
+#fic-passos{flex-wrap:nowrap}#fic-passos button:disabled{opacity:.45}
+.fic-dica{display:flex;flex-direction:column;gap:6px;background:var(--soft);border-radius:18px 24px 16px 22px/22px 16px 24px 18px;padding:10px 14px 12px}
+.fic-des{width:min(240px,100%);height:auto;align-self:center;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fic-des .pp{fill:#fff;stroke:#8d8378}.fic-des .pc{fill:#5f86a8;stroke:#3c5a75}.fic-des .al{stroke:#3c5a75;stroke-width:6}.fic-des .bo{fill:#7ea3c2;stroke:#3c5a75}.fic-des .so{stroke:#d9912f}.fic-des circle.so{fill:#f4c15c}
+.fic-fts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fic-ft{border:0;padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.fic-ft img{width:100%;height:100%;object-fit:cover;display:block}
+.fic-diz{min-height:44px;line-height:1.35}
+.fic-cx{position:relative;border-radius:20px 26px 18px 24px/24px 18px 26px 20px;overflow:hidden;background:#211914;box-shadow:0 2px 0 var(--line)}
+#fic-cv{display:block;width:100%;height:300px;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fic-zm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px}
+.fic-zm .chip{width:42px;height:40px;padding:0;font-size:21px;line-height:1}
+#fic-fita .tor-of{width:98px}#fic-fita .tor-sw{font-size:20px}
+.tor-sw.ok::before{content:"";position:absolute;right:5px;bottom:5px;width:19px;height:19px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e6b3a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 1px 3px rgba(40,24,12,.5)}
+.fic-det{display:flex;flex-direction:column;gap:8px}.fic-det .slot .col span,.fic-r{font-size:14.5px;line-height:1.3}
+.fic-det select{padding-inline:8px 22px;font-size:15px}
+#fic-enc .ale{color:var(--warn)}
+.simpar.fic-3{width:102px}
+.fic-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fic-tri figure{margin:0;display:flex;flex-direction:column;gap:5px}
+.fic-tri .ph{aspect-ratio:3/4;border-radius:14px 18px 12px 16px/16px 12px 18px 14px;overflow:hidden;background:var(--soft);display:block}.fic-tri img{width:100%;height:100%;object-fit:cover;display:block}
+.fic-tri figcaption{text-align:center;font-weight:600;font-size:13px}
+.fic-li{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.fic-cha{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fic-rs{display:flex;flex-direction:column;gap:8px}.fic-r{display:flex;gap:10px;align-items:center}.fic-r .simpar{width:58px;height:38px}
+.slot.fic-q{align-items:flex-start}.fic-q .th{width:84px;height:84px}
+.fic-duo{position:relative}.fic-duo img{position:absolute;top:0;height:100%;width:50%;object-fit:cover}.fic-duo img:first-child{left:0}.fic-duo img+img{left:50%;box-shadow:-2px 0 0 var(--surface)}
+.ph.fic-so{position:relative}.ph.fic-so::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 30% 22%,rgba(255,255,255,.35),transparent)}
+.fic-p{width:104px}.fic-p .th{width:100%;height:92px;border-radius:12px 16px 11px 15px/15px 11px 16px 12px}
 </style>
 <script>
 /* Escolhe o ateliê pelo endereço (?atelie=juliana). Sem parâmetro, é o Lulux. */
@@ -818,7 +848,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-act]
 function openSheet(title,html){$('#stitle').textContent=title;if(html!=null)$('#sbody').innerHTML=html;$('#sheet').hidden=false;$('#sheet').scrollTop=0;document.body.classList.add('lock')}
 function closeSheet(){rkSolta();torFecha();quemOpen=false;$('#sheet').hidden=true;document.body.classList.remove('lock');F=null}
 /* foto posta e ainda não salva: o primeiro toque em Fechar só avisa */
-A.fechar=function(){if(F&&F.fotoNova&&!F.sair){F.sair=true;toast('A foto ainda não foi salva. Toque em Salvar, no fim da ficha. Para sair sem ela, toque em Fechar de novo.',6500);return}closeSheet()};
+A.fechar=function(){if(F&&F.fotoNova&&!F.sair){F.sair=true;toast(F.sairTxt||'A foto ainda não foi salva. Toque em Salvar, no fim da ficha. Para sair sem ela, toque em Fechar de novo.',6500);return}closeSheet()};
 A.entrar=function(){var s=$('#splash');if(s){s.classList.add('out');setTimeout(function(){s.hidden=true},400)}};
 A.tab=function(id){tab=id;lsSet(LS+'tab',id);window.scrollTo(0,0);render(true)};
 A.sub=function(id,b){sub[b.dataset.g]=id;render(true)};
@@ -984,7 +1014,7 @@ A.verPeca=function(id){var p=by('pecas',id);if(!p)return;var f=p.fotos||{},a=by(
   +(outro?'':'<div class="sec"><h3>Etapa</h3><div class="steps">'+ETAPAS.map(function(e){return podeEtapa(p)?'<button class="chip'+(p.etapa===e?' on':'')+'" data-act="etapa" data-id="'+esc(p.id)+'" data-e="'+esc(e)+'">'+esc(etq(e))+'</button>':'<span class="chip'+(p.etapa===e?' on':'')+'">'+esc(etq(e))+'</span>'}).join('')+'</div></div>')
   +'<dl>'+(colDe(p)?'<dt>Coleção</dt><dd><button class="mo-lnk" data-act="verCol" data-id="'+esc(p.colecaoId)+'">'+esc(colDe(p).nome)+'</button></dd>':'')+'<dt>Quem fez</dt><dd>'+avNome(p.autor)+esc(p.autor)+'</dd>'+(ESCOLA&&minha(p)?'<dt>Quem vê</dt><dd>'+esc(nivelTxt(p))+'</dd>':'')+(outro?'':'<dt>Data</dt><dd>'+esc(fdate(p.data))+'</dd><dt>Técnica</dt><dd>'+esc(p.tecnica)+'</dd>')+(rec?'<dt>Argila</dt><dd>'+esc(a?a.nome:argNome(p))+(a&&a.fora?' (de fora)':'')+(a&&a.temp?' · queima a '+esc(a.temp)+' °C':'')+(a&&a.cone?' (cone '+esc(a.cone)+')':'')+'</dd>':'')+(ESCOLA?'':fichaExtraVer(p))
   +(forn.length?'<dt>Fornadas</dt><dd>'+forn.map(function(x){return esc(x.tipo+' em '+fdate(x.data||x.envio)+(x.temp?' · '+x.temp+' °C':''))}).join('<br>')+'</dd>':'')+queimaDt(p)+'</dl>'+pesosHtml(p)
-  +(rec?'<div class="sec"><h3>Esmaltes</h3>'+((p.esmaltes||[]).length?'<ol class="plain">'+p.esmaltes.map(function(e){return '<li>'+esc(esmNome(e))+(e.camadas?' · '+esc(e.camadas)+(num(e.camadas)===1?' camada':' camadas'):'')+(e.aplicacao?' · '+esc((e.aplicacao==='Spray'?'Compressor':e.aplicacao).toLowerCase()):'')+(!ESCOLA&&e.lado&&e.lado!=='Dentro e fora'?' · '+esc(e.lado.toLowerCase()):'')+'</li>'}).join('')+'</ol>':'<span class="mut">Nenhum registrado.</span>')+'</div>':'')
+  +(rec?'<div class="sec"><h3>Esmaltes</h3>'+((p.esmaltes||[]).length?'<ol class="plain">'+p.esmaltes.map(function(e){return '<li>'+esc(esmNome(e))+(e.camadas?' · '+esc(e.camadas)+(num(e.camadas)===1?' camada':' camadas'):'')+(e.aplicacao?' · '+esc((e.aplicacao==='Spray'?'Compressor':e.aplicacao).toLowerCase()):'')+(!ESCOLA&&e.lado&&e.lado!=='Dentro e fora'?' · '+esc(e.lado.toLowerCase()):'')+'</li>'}).join('')+'</ol>':'<span class="mut">Nenhum registrado.</span>')+'</div>':'')+ficNaPeca(p)
   +(p.notas&&!outro?'<div class="sec"><h3>Anotações</h3><div>'+esc(p.notas).replace(/\n/g,'<br>')+'</div></div>':'')
   +(!p.argilaId&&minha(p)?'<div class="msg">Ficha incompleta. Toque em Editar para completar quando souber a argila e os esmaltes.</div>':'')
   +'<div class="acts">'+(minha(p)?'<button class="btn pri" data-act="editaPeca" data-id="'+esc(p.id)+'">Editar</button>':'')+(rec?'<button class="btn" data-act="repetePeca" data-id="'+esc(p.id)+'">Repetir esta peça</button>':'')+(p.surpresa&&p.autor===me?'<button class="btn" data-act="revela" data-id="'+esc(p.id)+'">Revelar a surpresa</button>':'')+'</div>';
@@ -1186,18 +1216,18 @@ V.testes=function(){var sm=AT.simulador?seg('tes',[['most','Mostruário'],['ep',
   h+='<div class="filters"><select data-f="ta" id="f-ta" aria-label="Filtrar por argila">'+opts(S.argilas.map(function(a){return [a.id,a.nome]}),filt.ta,'Todas as argilas')+'</select><select data-f="te" id="f-te" aria-label="Filtrar por esmalte">'+opts(S.esmaltes.map(function(e){return [e.id,e.nome]}),filt.te,'Todos os esmaltes')+'</select></div>';
   var l=S.testes.filter(function(t){return (!filt.ta||t.argilaId===filt.ta)&&(!filt.te||t.esmalteId===filt.te)});
   if(!l.length)return h+'<div class="empty">Nenhum teste com essa combinação ainda.</div>';
-  return h+'<div class="grid">'+l.map(function(t){return '<button class="tile" data-act="editaTeste" data-id="'+esc(t.id)+'"><span class="ph">'+img(t.foto)+'</span><span class="tb"><strong>'+esc(nm('esmaltes',t.esmalteId))+'</strong><span class="mut">'+esc(nm('argilas',t.argilaId))+(t.temp?' · '+esc(t.temp)+' °C':'')+'</span></span></button>'}).join('')+'</div>'};
+  return h+'<div class="grid">'+l.map(function(t){return '<button class="tile" data-act="editaTeste" data-id="'+esc(t.id)+'">'+(!okId(t.foto)&&hexOk(t.cor)?'<span class="ph fic-so" style="background-color:'+t.cor+'"></span>':'<span class="ph">'+img(t.foto)+'</span>')+'<span class="tb"><strong>'+esc(nm('esmaltes',t.esmalteId))+'</strong><span class="mut">'+esc(nm('argilas',t.argilaId))+(t.temp?' · '+esc(t.temp)+' °C':'')+'</span></span></button>'}).join('')+'</div>'};
 function testeForm(d){F={d:d,pkModos:[['ref','Papel branco'],['cor','Esmalte'],['fundo','Argila sem esmalte']],pkModo:hexOk(d.ref)?'cor':'ref'};
   F.pinta=function(){if(!$('#sw-cor'))return;simPintaCores(['cor','fundo']);$('#lb-cor').textContent=hexOk(F.d.cor)?'Esmalte: '+corNome(F.d.cor):'Cor do esmalte: falta escolher';$('#lb-fundo').textContent=hexOk(F.d.fundo)?'Argila: '+corNome(F.d.fundo):'Argila sem esmalte (se aparecer)'};
   F.collect=function(){var x=F.d;x.argilaId=$('#t-arg').value;x.esmalteId=$('#t-esm').value;x.camadas=$('#t-cam').value;x.temp=$('#t-temp').value;x.data=$('#t-data').value;x.notas=$('#t-notas').value};
   F.draw=function(){var x=F.d;$('#sbody').innerHTML=fld('Argila','<select id="t-arg">'+opts(S.argilas.map(function(a){return [a.id,a.nome]}),x.argilaId,'Escolher')+'</select>')+fld('Esmalte','<select id="t-esm">'+opts(S.esmaltes.map(function(e){return [e.id,e.nome]}),x.esmalteId,'Escolher')+'</select>')
     +'<div class="row2">'+fld('Camadas',dec('t-cam',x.camadas))+fld('Queima (°C)',dec('t-temp',x.temp))+'</div>'+fld('Data',inp('t-data','date',x.data))+slot('Foto do resultado','foto')
-    +(AT.simulador&&x.foto?'<details class="cx"'+(hexOk(x.cor)||x.ensina?' open':'')+'><summary>Ensinar o simulador com esta foto</summary><p class="mut">Toque na foto: primeiro num papel branco ao lado da peça (corrige a luz), depois no esmalte e, se aparecer, na argila sem esmalte. O simulador passa a usar esta cor.</p>'+pkHtml()+corCampo('cor','Cor do esmalte','',1)+corCampo('fundo','Argila sem esmalte','',1)+'</details>':'')
+    +(x.sobre?'<p class="mut">Nesta peça, este esmalte está por cima de '+esc(x.sobre)+': a cor de baixo é a dele, não a da argila.</p>':'')+(AT.simulador&&x.foto?'<details class="cx"'+(hexOk(x.cor)||x.ensina?' open':'')+'><summary>Ensinar o simulador com esta foto</summary><p class="mut">Toque na foto: primeiro num papel branco ao lado da peça (corrige a luz), depois no esmalte e, se aparecer, na argila sem esmalte. O simulador passa a usar esta cor.</p>'+pkHtml()+corCampo('cor','Cor do esmalte','',1)+corCampo('fundo','Argila sem esmalte','',1)+'</details>':'')
     +fld('Anotações','<textarea id="t-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaTeste','testes',x.id);if(AT.simulador&&x.foto){pkAbre(x.foto);F.pinta()}};
   openSheet(d.id?'Editar teste':'Novo teste');F.draw()}
 A.novoTeste=function(){testeForm({argilaId:filt.ta||'',esmalteId:filt.te||'',camadas:'',temp:'',data:today(),notas:''})};
 A.editaTeste=function(id){var t=by('testes',id);if(t)testeForm(clone(t))};
-A.salvaTeste=function(){F.collect();var d=F.d;delete d.ensina;if(!d.argilaId||!d.esmalteId){toast('Escolha a argila e o esmalte.');return}return put('testes',d.id,d).then(function(id){if(id){closeSheet();toast('Teste salvo.')}})};
+A.salvaTeste=function(){F.collect();var d=F.d,t0=d.id&&by('testes',d.id);delete d.ensina;if(t0&&t0.cor!==d.cor)['fino','grosso','man'].forEach(function(k){delete d[k]});if(!d.argilaId||!d.esmalteId){toast('Escolha a argila e o esmalte.');return}return put('testes',d.id,d).then(function(id){if(id){closeSheet();toast('Teste salvo.')}})};
 
 /* ---------- SIMULADOR DE VERNIZ (nos ateliês com simulador: true em ateliers.js) ----------
    A conta: a camada de verniz é tratada como uma tinta transparente sobre a argila. Cada corante absorve (K) e
@@ -1245,7 +1275,7 @@ function simFit(P,tests){var ps=[],used={},err0=simErro(P,tests);
   if(tests.some(function(t){return t.q!=='baixa'}))ps.push({o:P,k:'bA',w:0.001,lim:1.2});
   if(tests.some(function(t){return t.q==='baixa'}))ps.push({o:P,k:'bB',w:0.001,lim:1.2});
   ps.forEach(function(p){p.v0=Math.log(Math.max(1e-6,p.o[p.k]));p.v=p.v0});
-  function loss(){var e=0,i,c,t,r,d;for(i=0;i<tests.length;i++){t=tests[i];r=simPred(P,t.itens,t.rg,t.cam,t.q);for(c=0;c<3;c++){d=simG(r[c])-simG(t.obs[c]);e+=d*d/3}}
+  function loss(){var e=0,i,c,t,r,d;for(i=0;i<tests.length;i++){t=tests[i];r=simPred(P,t.itens,t.rg,t.cam,t.q);for(c=0;c<3;c++){d=simG(r[c])-simG(t.obs[c]);e+=(t.w||1)*d*d/3}}
     for(i=0;i<ps.length;i++){d=ps[i].v-ps[i].v0;e+=ps[i].w*d*d}return e}
   var cur=loss(),d=0.6,it=0;
   while(d>0.02&&it<120){var imp=false;
@@ -1322,7 +1352,7 @@ function simArgsOu(){var as=simArgs();return as.length?as:[{id:'',nome:'Argila c
 function simItens(){var r=[];simMats().forEach(function(x){var p=Math.min(x.c.max,num(SIM.pct[x.m.id]));if(p>0)r.push({m:x.m.id,p:p})});return r}
 function simTestes(){var r=[];(S.simtestes||[]).forEach(function(t){var a=by('argilas',t.argilaId),obs=hexLin(t.cor);if(!a||!obs)return;var q=t.queima==='baixa'?'baixa':'alta',ok=true,it=[];
     (t.itens||[]).forEach(function(i){var m=by('materiais',i.m),p=num(i.p);if(p<=0)return;if(!m||!simCfg(m).on){ok=false;return}it.push({m:i.m,p:p})});
-    if(ok)r.push({id:t.id,itens:it,rg:hexLin(t.fundo)||hexLin(simArgCor(a,q).cor),cam:Math.max(1,num(t.camadas)||2),q:q,obs:obs})});return r}
+    if(ok)r.push({id:t.id,itens:it,rg:hexLin(t.fundo)||hexLin(simArgCor(a,q).cor),cam:Math.max(1,num(t.camadas)||2),q:q,obs:obs,w:t.semRef?0.4:1})});return r}
 function linLab(a){var X=(0.4124*a[0]+0.3576*a[1]+0.1805*a[2])/0.9505,Y=simLum(a),Z=(0.0193*a[0]+0.1192*a[1]+0.9505*a[2])/1.089;
   function f(t){return t>0.008856?Math.pow(t,1/3):7.787*t+16/116}return [116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))]}
 /* diferença de cor (ΔE no espaço CIELAB): abaixo de 3 quase não se vê; acima de 10 é outra cor */
@@ -1357,6 +1387,7 @@ function corNome(hex){if(!hexOk(hex))return '';var n=parseInt(hex.slice(1),16),r
   if(d>1e-6){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
   if(L<0.09)return 'preto';
   if(L>0.85)return d<0.05?'branco':h>=15&&h<75?'creme':h>=75&&h<170?'branco esverdeado':h>=170&&h<265?'branco azulado':'branco rosado';
+  if(L>0.75&&d<0.065)return 'branco acinzentado';   /* quase sem cor: o tom não conta */
   if(Sa<0.07)return L>0.68?'cinza-claro':L>0.33?'cinza':'cinza-escuro';
   if(Sa<0.16){t=L>0.66?'cinza-claro':L>0.33?'cinza':'cinza-escuro';
     return t+(h<20||h>=340?' rosado':h<75?(L>0.6?' amarelado':' amarronzado'):h<170?' esverdeado':h<265?' azulado':' arroxeado')}
@@ -1594,7 +1625,7 @@ A.simPlanoNovo=function(k){var p=simPlano()[+k];if(p)simTesteNovo(p.arg,clone(p.
 A.simEdita=function(id){var t=by('simtestes',id);if(t){var d=clone(t);d.itens=d.itens||[];simTesteForm(d)}};
 A.simSalva=function(){F.collect();var d=F.d;if(!d.argilaId){toast('Escolha a argila.');return}if(!hexOk(d.cor)){toast('Falta a cor do verniz: toque na foto ou escolha à mão.');return}
   var soma={},it=[];(d.itens||[]).forEach(function(i){var p=num(i.p);if(i.m&&p>0)soma[i.m]=(soma[i.m]||0)+p});Object.keys(soma).forEach(function(m){it.push({m:m,p:Math.round(soma[m]*100)/100})});
-  var q=d.queima==='baixa'?'baixa':'alta',o={argilaId:d.argilaId,queima:q,camadas:d.camadas,data:d.data||'',itens:it,cor:d.cor,fundo:hexOk(d.fundo)?d.fundo:'',ref:hexOk(d.ref)?d.ref:'',foto:d.foto||'',notas:d.notas||'',por:me||''};
+  var q=d.queima==='baixa'?'baixa':'alta',o={argilaId:d.argilaId,queima:q,camadas:d.camadas,data:d.data||'',itens:it,cor:d.cor,fundo:hexOk(d.fundo)?d.fundo:'',ref:hexOk(d.ref)?d.ref:'',foto:d.foto||'',notas:d.notas||'',por:me||''};['man','br','esc','de','parte','sobre','semRef'].forEach(function(k){if(d[k]!=null)o[k]=d[k]});
   var a=by('argilas',d.argilaId),sc=null,k;if(a&&o.fundo&&simPode()&&simArgCor(a,q).palpite){sc={};for(k in (a.simCor||{}))sc[k]=a.simCor[k];sc[q]=o.fundo}
   return put('simtestes',d.id,o).then(function(id){if(!id)return;if(sc){a.simCor=sc;upd('argilas',a.id,{simCor:sc})}simSujo();closeSheet();sub.tes='sim';sub.sim='real';toast(sc?'Guardado. A cor da argila queimada também foi acertada.':'Guardado. O simulador já aprendeu com este teste.');render(true)})};
 
@@ -1646,17 +1677,24 @@ var EP_COR=[[/transparente/i,'#c9b79a',0.15],[/rubi|vinho|bord[oô]/i,'#7d2633',
 function epCods(e){return (((e.nome||'')+' '+(e.notas||'')).toUpperCase().match(/\b(?:EAB[ABF]?|AT) ?\d{3,4}\b/g)||[]).map(function(c){return c.replace(' ','')})}
 function epDados(e){if(!QM)return null;var c=epCods(e),k;for(k in QM.esmaltes)if(QM.esmaltes[k].cods.some(function(x){return c.indexOf(x)>=0}))return QM.esmaltes[k];return null}
 function epAditivo(e){return /aditivo|sobreposi/i.test((e.nome||'')+' '+(e.notas||''))}
-function epTestes(e,q){return S.testes.filter(function(t){return t.esmalteId===e.id&&hexOk(t.cor)&&((num(t.temp)>0&&num(t.temp)<1100)?'baixa':'alta')===q}).map(function(t){var a=by('argilas',t.argilaId);return {n:a?a.nome:'',f:hexLin(t.fundo)||(a?hexLin(simArgCor(a,q).cor):SIMW),c:hexLin(t.cor),X:Math.max(1,num(t.camadas)||3)/3,w:3,meu:true}})}
+function epTestes(e,q){return S.testes.filter(function(t){return t.esmalteId===e.id&&hexOk(t.cor)&&((num(t.temp)>0&&num(t.temp)<1100)?'baixa':'alta')===q}).map(function(t){var a=by('argilas',t.argilaId);return {n:a?a.nome:'',f:hexLin(t.fundo)||(a?hexLin(simArgCor(a,q).cor):SIMW),c:hexLin(t.cor),X:Math.max(1,num(t.camadas)||3)/3,w:t.semRef?1.2:3,meu:true,h:hexOk(t.fino)&&hexOk(t.grosso)?[[t.man===1?0.88:0.78,hexLin(t.fino)],[t.man===1?1.12:1.22,hexLin(t.grosso)]]:[],man:t.man,br:t.br,esc:t.esc,data:t.data}})}
 function epDeCor(h,S){return {K:hexLin(h).map(function(c){var R=Math.min(0.96,Math.max(0.004,c/((1-SIMK1)*(1-SIMK2)+SIMK2*c)));return S*(1-R)*(1-R)/(2*R)}),S:S}}
 /* tudo o que se sabe de um esmalte numa queima. fonte: 'fab' (fotos do fabricante), 'meu' (só testes do ateliê), 'nome' (palpite pela cor do nome) */
 function epCfg(e,q){var d=epDados(e),ts=epTestes(e,q),b=d&&(d[q]||d.alta||d.baixa),i,r;
   if(b)r={K:b.K,S:b.S,fonte:'fab',outra:!d[q],pts:b.pts.map(function(p){return {n:p[0],f:hexLin(p[1]),c:hexLin(p[2]),X:1,w:1}})};
   else if(ts.length){var m=[0,0,0];ts.forEach(function(t){t.c.forEach(function(v,k){m[k]+=v/ts.length})});r=epDeCor(linHex(m),1.4);r.fonte='meu';r.pts=[]}
   else{var tx=(e.nome||'')+' '+(e.cor||'');for(i=0;i<EP_COR.length;i++)if(EP_COR[i][0].test(tx)){r=epDeCor(EP_COR[i][1],EP_COR[i][2]);r.fonte='nome';r.pts=[];break}if(!r)return null}
-  r.pts=r.pts.concat(ts);r.meus=ts.length;r.ef=d?d.ef:/reativo/i.test(e.notas||'')?'reativo':'liso';r.br=d?d.br:/mate|fosco/i.test(e.nome||'')?'mate':'brilhante';r.t=d?d.t:'';r.u=e.loja||(d&&d.u)||'';r.pintas=(d&&d.pintas)||[];return r}
+  r.pts=r.pts.concat(ts);r.meus=ts.length;r.ef=d?d.ef:/reativo/i.test(e.notas||'')?'reativo':'liso';r.br=d?d.br:/mate|fosco/i.test(e.nome||'')?'mate':'brilhante';r.t=d?d.t:'';r.u=e.loja||(d&&d.u)||'';r.pintas=(d&&d.pintas)||[];var u=ficUlt(ts);if(u.br)r.br=u.br;r.man=u.man;r.esc=u.esc;return r}
 function epKM(c,X,rg){return [0,1,2].map(function(k){return simSaun(simKM(c.K[k],c.S,X,Math.min(0.97,Math.max(0.01,rg[k]))))})}
-function epPred(c,argHex,cam){var rg=hexLin(argHex)||SIMW,X=cam/3,p=epKM(c,X,rg).map(simG),a=[0,0,0],w=0.35;
-  c.pts.forEach(function(t){var d=simDE(t.f,rg),g=t.w*Math.exp(-d*d/512),m=epKM(c,t.X,t.f);w+=g;for(var k=0;k<3;k++)a[k]+=g*(simG(t.c[k])-simG(m[k]))});
+/* conta de K e S mais a correção pelas fotos do fabricante em argila parecida (valores já com gama) */
+function epFab(c,X,rg){var p=epKM(c,X,rg).map(simG),a=[0,0,0],w=0.35;
+  c.pts.forEach(function(t){if(t.meu)return;var d=simDE(t.f,rg),g=t.w*Math.exp(-d*d/512),m=epKM(c,t.X,t.f);w+=g;for(var k=0;k<3;k++)a[k]+=g*(simG(t.c[k])-simG(m[k]))});return p.map(function(v,k){return v+a[k]/w})}
+/* quanto um teste daqui saiu diferente da conta. f: espessura em relação à dele; com a cor da parte fina e da grossa, o acerto muda com a espessura (e segue um pouco além delas) */
+function epResto(c,t,f){if(!t.rs)t.rs=[[1,t.c]].concat(t.h||[]).map(function(h){var p=epFab(c,t.X*h[0],t.f);return [Math.log(h[0]),p.map(function(v,k){return simG(h[1][k])-Math.max(0,Math.min(1,v))})]}).sort(function(a,b){return a[0]-b[0]});
+  var l=t.rs,n=l.length,x=Math.log(Math.max(0.05,f)),i=1,u;if(n<2)return l[0][1];while(i<n-1&&x>l[i][0])i++;u=(x-l[i-1][0])/(l[i][0]-l[i-1][0]);u=Math.max(-1.2,Math.min(2.2,u));return l[i-1][1].map(function(v,k){return v+(l[i][1][k]-v)*u})}
+/* os testes do ateliê entram por último e mandam mais do que as fotos do fabricante: são do forno daqui */
+function epPred(c,argHex,cam){var rg=hexLin(argHex)||SIMW,X=cam/3,p=epFab(c,X,rg),a=[0,0,0],w=0.2;
+  c.pts.forEach(function(t){if(!t.meu)return;var d=simDE(t.f,rg),g=t.w*Math.exp(-d*d/512),r=epResto(c,t,X/t.X);w+=g;for(var k=0;k<3;k++)a[k]+=g*r[k]});
   return linHex(p.map(function(v,k){return Math.pow(Math.max(0,Math.min(1,v+a[k]/w)),2.2)}))}
 /* por que essa combinação não serve nesta queima ('' = serve) */
 function epNao(e,a,q,c){var et=num(e.temp),at=a?num(a.temp):0;
@@ -1762,11 +1800,11 @@ function torLe(o){try{if(typeof o==='string')o=JSON.parse(o);if(!o||typeof o!=='
     if(torMuda(d))return null;
     var e1=function(e,fx){if(!e||typeof e.k!=='string'||!/^(e:.+|m)$/.test(e.k))return null;var x={k:e.k,cam:torTr(Math.round(num(e.cam))||2,1,6),nome:String(e.nome||'').slice(0,80)};if(hexOk(e.cor))x.cor=e.cor;if(e.k==='m')x.mix=(Array.isArray(e.mix)?e.mix:[]).map(function(i){return {m:String(i.m||''),p:num(i.p)}}).filter(function(i){return i.m&&i.p>0});
       if(fx){x.fx=(Array.isArray(e.fx)?e.fx:[]).map(function(f){f=Array.isArray(f)?f:[f&&f.a,f&&f.b];return [torTr(num(f[0]),0,1),torTr(num(f[1]),0,1)]}).filter(function(f){return f[1]>f[0]});if(!x.fx.length)return null}return x};
-    d.fora=e1(o.fora,1);d.den=e1(o.den);d.fxs=(Array.isArray(o.fxs)?o.fxs:[]).map(function(e){return e1(e,1)}).filter(Boolean).slice(0,10);if(o.id)d.id=String(o.id);if(o.autor)d.autor=String(o.autor);if(o.em)d.em=String(o.em);return d}catch(e){return null}}
+    d.fora=e1(o.fora,1);d.den=e1(o.den);d.fxs=(Array.isArray(o.fxs)?o.fxs:[]).map(function(e){return e1(e,1)}).filter(Boolean).slice(0,10);if(o.id)d.id=String(o.id);if(o.autor)d.autor=String(o.autor);if(o.em)d.em=String(o.em);d.real=ficLeReal(o.real);return d}catch(e){return null}}
 /* só o que não dá para refazer. O Firestore não aceita lista dentro de lista: medidas e faixas vão como objetos */
 function torGrava(d){var o={v:2,nome:d.nome||'',tipo:d.tipo,forma:d.forma||'',esp:d.esp,alca:!!d.alca,arg:d.arg||'',q:d.q,fora:null,den:null,fxs:[]},f=function(e){if(!e)return null;var x=clone(e);if(x.fx)x.fx=x.fx.map(function(y){return {a:Math.round(y[0]*1e4)/1e4,b:Math.round(y[1]*1e4)/1e4}});return x};
   if(d.al)o.al=clone(d.al);if(d.tipo==='torno'){o.H=Math.round(d.H*100)/100;o.r=d.r.map(function(v){return Math.round(v*1000)/1000});o.ris=d.ris.map(function(v){return Math.round(v*1e4)/1e4})}else{o.mv=clone(d.mv);for(var j in o.mv)if(typeof (MO_PAD[d.tipo]||{})[j]==='number')o.mv[j]=num(o.mv[j]);if(o.mv.pts)o.mv.pts=o.mv.pts.map(function(q){return {z:num(q[0]),d:num(q[1])}})}
-  o.fora=f(d.fora);o.den=f(d.den);o.fxs=d.fxs.map(f);['id','autor','em'].forEach(function(k){if(d[k])o[k]=d[k]});if(d.surpresa)o.surpresa=true;if(d.na)o.na=true;return o}
+  o.fora=f(d.fora);o.den=f(d.den);o.fxs=d.fxs.map(f);['id','autor','em'].forEach(function(k){if(d[k])o[k]=d[k]});if(d.surpresa)o.surpresa=true;if(d.na)o.na=true;if(d.real)o.real=clone(d.real);return o}
 function torRasc(){if(TOR&&TOR.ras&&!TOR.er)lsSet(LS+'torno',JSON.stringify({p:TOR.passo,d:torGrava(TOR.d)}))}
 function torRascLe(){try{var o=JSON.parse(lsGet(LS+'torno')||'null'),d=o&&torLe(o.d);return d?{d:d,p:torTr(Math.round(num(o.p))||1,1,4)}:null}catch(e){return null}}
 
@@ -1817,13 +1855,13 @@ var TOR_C={v:{}};
 /* esmalte apagado do cadastro: vale a última cor que a peça tinha */
 function torSo(e){return hexOk(e.cor)?{nome:e.nome||'Esmalte que saiu do estoque',cor:function(){return e.cor},cru:torMist(e.cor,'#efe8dd',0.5),ef:'liso',br:1,pal:[],sumiu:true}:null}
 function torVz0(e,q){var es=null,it,c,ds;if(e.k!=='m'){es=by('esmaltes',e.k.slice(2));if(!es)return null;
-    if(es.tipo!=='receita'){c=epCfg(es,q);if(!c)return null;return {nome:epNome(es),es:es,pronto:true,cor:function(bg,cam){return epPred(c,bg,cam)},cru:torMist(epPred(c,'#f3efe6',3),'#efe8dd',0.52),ef:TOR_EF[c.ef]?c.ef:'liso',br:c.br==='brilhante'?1:c.br==='acetinado'?0.55:0.22,pal:c.pintas||[],c:c,palpite:c.fonte==='nome'&&!c.meus}}
+    if(es.tipo!=='receita'){c=epCfg(es,q);if(!c)return null;return {nome:epNome(es),es:es,pronto:true,cor:function(bg,cam){return epPred(c,bg,cam)},cru:torMist(epPred(c,'#f3efe6',3),'#efe8dd',0.52),ef:TOR_EF[c.ef]?c.ef:'liso',br:c.br==='brilhante'?1:c.br==='acetinado'?0.55:0.22,pal:c.pintas||[],c:c,man:c.man,esc:c.esc,palpite:c.fonte==='nome'&&!c.meus}}
     it=torReceita(es);if(!it)return null}
   else it=(e.mix||simItens()).filter(function(i){var m=by('materiais',i.m);return m&&simCfg(m).on});
   var P=simParams(q),fe=0,cr=[0,0,0],w=0;it.forEach(function(i){var x=simCfg(by('materiais',i.m)),h=hexLin(x.cru),f=Math.min(0.8,i.p*0.09);if(x.chave==='ferro')fe+=i.p;w+=f;h.forEach(function(v,k){cr[k]+=v*f})});
-  ds=simDesc(it,SIMW,2,q);
+  ds=simDesc(it,SIMW,2,q);var u=ficMist(it,q);
   return {nome:es?es.nome:it.length?it.map(function(i){return simCurto(nm('materiais',i.m))+' '+fp(i.p)}).join(' + '):'Só o transparente',es:es,mix:it,cor:function(bg,cam){return linHex(simPred(P,it,hexLin(bg)||SIMW,cam,q))},
-    cru:w>0?torMist('#f1ece3',linHex(cr.map(function(v){return v/w})),Math.min(0.75,w)):'#f1ece3',ef:/^opaco|· opaco/.test(ds.linha)?'liso':it.length?'translucido':'transp',br:ds.g==='vz'?1:ds.g==='vza'?0.55:0.22,pal:[],fe:fe,palpite:!simC.n}}
+    cru:w>0?torMist('#f1ece3',linHex(cr.map(function(v){return v/w})),Math.min(0.75,w)):'#f1ece3',ef:/^opaco|· opaco/.test(ds.linha)?'liso':it.length?'translucido':'transp',br:u.br?(u.br==='brilhante'?1:u.br==='acetinado'?0.55:0.22):ds.g==='vz'?1:ds.g==='vza'?0.55:0.22,pal:[],fe:fe,man:u.man,esc:u.esc,palpite:!simC.n}}
 /* por que não combina com esta queima ou esta argila: [curto, longo] ou null */
 function torNao(e,d){var v=torVz(e,d.q),b;if(!v||v.sumiu)return null;if(v.pronto)return epNao(v.es,null,d.q,v.c);b=simBase();if(d.q==='alta'&&b.t&&b.t<1150)return ['pó de '+b.t+' °C','O pó transparente é de '+b.t+' °C. A 1240 °C ele fica muito mais líquido e pode escorrer: teste antes numa plaquinha deitada.'];
   if(d.q==='baixa'&&b.t>=1150)return ['pó de '+b.t+' °C','O pó transparente é de '+b.t+' °C. A 1000 °C ele não derrete por completo.'];return null}
@@ -1845,7 +1883,7 @@ function torCores(d,est){var N=512,W=16,cor=new Uint8Array(N*W*4),aux=new Uint8A
     if(est!=='barro'){if(fo){[d.fora].concat(d.fxs).forEach(function(e){if(e&&torVz(e,d.q)&&e.fx.some(function(f){return t>=f[0]&&t<=f[1]}))p.push(e)})}else if(d.den&&torVz(d.den,d.q))p.push(d.den)}
     if(p.length){var e0=p[p.length-1],fx=e0.fx,E;vz=torVz(e0,d.q);E=TOR_EF[vz.ef];
       if(fo){var dst=9;fx.forEach(function(f){if(t>=f[0]&&t<=f[1])dst=Math.min(f[0]<=0?9:(t-f[0])*H,f[1]>=0.999?9:(f[1]-t)*H)});e1*=0.4+0.6*Math.min(1,dst/0.22);if((1-t)*H<0.45)e1*=0.55+0.45*(1-t)*H/0.45;d.ris.forEach(function(g){var x=(t-g)/rl;e1*=1+0.7*Math.exp(-x*x)})}
-      if(fg){gl=vz.br;vr=E[0];cr=E[2];rn=E[1]*torTr(e0.cam/3,0.6,1.8)*(vz.fe>4?2.2:1);var na=torNao(e0,d);if(na&&d.q==='alta'&&/de (9|10)\d\d/.test(na[0]))rn=3.4;if(vz.pal.length){var kp=vz.pal.join();ip=pals.indexOf(kp)+1;if(!ip&&pals.length<8){pals.push(kp);ip=pals.length;for(i=0;i<4;i++){var q3=rgb(vz.pal[i%vz.pal.length]);pal.set([q3[0],q3[1],q3[2],255],((ip-1)*4+i)*4)}}tp=vz.ef==='cometa'?1:0}}
+      if(fg){gl=vz.br;vr=vz.man!=null?[0.1,0.45,0.85][vz.man]:E[0];cr=E[2];rn=(vz.esc!=null?[0.05,0.4,1.1][vz.esc]:E[1]*(vz.fe>4?2.2:1))*torTr(e0.cam/3,0.6,1.8);var na=vz.esc==null&&torNao(e0,d);if(na&&d.q==='alta'&&/de (9|10)\d\d/.test(na[0]))rn=3.4;if(vz.pal.length){var kp=vz.pal.join();ip=pals.indexOf(kp)+1;if(!ip&&pals.length<8){pals.push(kp);ip=pals.length;for(i=0;i<4;i++){var q3=rgb(vz.pal[i%vz.pal.length]);pal.set([q3[0],q3[1],q3[2],255],((ip-1)*4+i)*4)}}tp=vz.ef==='cometa'?1:0}}
       else vr=0.12;if(fo)baixo=Math.min(baixo,t)}
     var L=lutDe(p);for(i=0;i<W;i++){var o=(j*W+i)*4;cor[o]=L[i][0];cor[o+1]=L[i][1];cor[o+2]=L[i][2];cor[o+3]=255}
     run.push(fo?rn/H:0);o=j*8;aux[o]=torTr(e1/2,0,1)*255;aux[o+1]=gl*255;aux[o+2]=vr*255;aux[o+3]=p.length?255:0;aux[o+4]=ip*25;aux[o+5]=cr*255;aux[o+7]=tp*255}
@@ -2094,6 +2132,7 @@ function torAvisos(d){var r=[],a=torArg(d),at=num(a.temp),vis={},tds=torTodos(d)
   if(d.q==='alta'&&at&&at<1100)r.push('Esta argila é indicada para '+at+' °C. A 1240 °C ela pode deformar.');if(d.q==='baixa'&&at>=1150)r.push('A 1000 °C esta argila fica porosa: serve para peça decorativa, não para louça de uso.');
   if(pe)r.push('O esmalte chega até o pé e gruda na placa do forno. Volte ao verniz e passe a esponja embaixo.');
   else if(tds.some(function(e){var v=torVz(e,d.q);return e.fx&&v&&v.ef==='reativo'}))r.push('Tem esmalte reativo, que escorre. Deixe uma faixa limpa no pé.');
+  tds.forEach(function(e){var v=torVz(e,d.q);if(v&&v.esc===2&&!vis['esc'+e.k]){vis['esc'+e.k]=1;r.push('Na última foto daqui, '+v.nome+' escorreu muito. Deixe uma faixa limpa no pé.')}});
   if(tds.some(function(e){var v=torVz(e,d.q);return v&&v.palpite}))r.push('Tem cor que ainda é palpite. Um teste registrado em Testes acerta.');
   return r.length?'<div class="msg"><strong>Atenção</strong><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':''}
 function torCor(e,d,t){var h=e?torCorDe(e,d):simArgCor(torArg(d),d.q).cor;return '<div class="slot tor-li">'+(e?torSw(e):'<i class="tor-sw" style="background-color:'+h+'"></i>')+'<div class="col"><strong>'+esc(h?corNome(h):'sem cor')+'</strong><span class="mut">'+esc(t+': '+(e?(torVz(e,d.q)||{}).nome||e.nome||'esmalte':'sem verniz'))+'</span></div></div>'}
@@ -2101,10 +2140,10 @@ function torCor(e,d,t){var h=e?torCorDe(e,d):simArgCor(torArg(d),d.q).cor;return
 function torP4(){var d=TOR.d,c=torConta(d),h='<div class="tor-q fld"><span>Queima</span><div class="seg">'+[['baixa','1000 °C'],['alta','1240 °C']].map(function(x){return '<button type="button" data-act="torQ" data-id="'+x[0]+'"'+(d.q===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>';
   if(TOR.anim)return h+'<p class="mut">No fogo…</p>';
   h+='<div class="sec"><h3>Como deve sair do forno</h3>'+(torIgual(d)?torCor(d.fora,d,'Peça toda'):torCor(d.fora,d,'Por fora')+torCor(d.den,d,'Por dentro'))+d.fxs.map(function(e){return torCor(e,d,'Faixa')}).join('')
-    +'<p class="mut">Pronta: '+torMed(c)+'. '+(d.tipo==='torno'?'No torno, faça com':'No molde, corte com')+' <strong>'+torMed(c,c.k)+'</strong>: esta argila encolhe '+torEnc(torArg(d))+'.</p></div>'+torAvisos(d);
+    +'<p class="mut">Pronta: '+torMed(c)+'. '+(d.tipo==='torno'?'No torno, faça com':'No molde, corte com')+' <strong>'+torMed(c,c.k)+'</strong>: esta argila encolhe '+torEnc(torArg(d))+'.</p></div>'+torAvisos(d)+(d.id?ficNoFogo(d):'');
   h+='<div class="sec">'+fld('Nome',inp('tor-nome','text',d.na?'':d.nome,'maxlength="60" data-tor="nome" placeholder="'+esc(torNomeAuto(d))+'"'))+(ESCOLA?'':'<label class="chk"><input type="checkbox" id="tor-sur" data-tor="sur"'+(d.surpresa?' checked':'')+'><span><strong>Peça surpresa</strong><br><span class="mut">Na estante, só você vê.</span></span></label>')
     +'<div class="acts"><button type="button" class="btn pri" data-act="torGuarda">'+(d.id?'Guardar de novo':'Guardar na estante')+'</button><button type="button" class="btn" data-act="torFazer">Fazer esta peça</button><button type="button" class="btn" data-act="torMolde">Imprimir ou riscar o molde</button>'+(d.id?'<button type="button" class="btn" data-act="torCopia">Guardar como outra</button><button type="button" class="btn dan" data-act="torApaga" data-id="'+esc(d.id)+'">Excluir da estante</button>':'')+'</div></div>';
-  return h+'<p class="mut">É uma previsão, com as mesmas contas dos simuladores. O forno, a espessura e a mão mudam o resultado.</p>'}
+  return h+'<p class="mut">É uma previsão, com as mesmas contas dos simuladores. O forno, a espessura e a mão mudam o resultado.'+(d.id?'':' Guarde na estante: depois de queimar, você mostra a foto de como ficou e o programa acerta os detalhes.')+'</p>'}
 function torNomeAuto(d){var f=TOR_FORMAS.filter(function(x){return x[0]===d.forma})[0],e=d.fora||d.den,h=e?torCorDe(e,d):'',n=d.tipo==='torno'?(f?f[1]:'Peça'):d.tipo==='cil'||d.tipo==='cone'?(d.alca?'Caneca':d.H>14||torMeia(d)>6.5?'Vaso':'Copo'):d.tipo==='perfil'?(d.H>torR(d,1)*2?'Vaso':'Tigela'):d.tipo==='esfera'?'Esfera':d.tipo==='caixa'?'Caixa':d.mv.f==='red'||d.mv.f==='flor'?'Prato':'Travessa',c=h?corNome(h):'';if(/a$/.test(n))c=c.replace(/(vermelh|amarel|branc|pret|rox|clar|escur|[a-z]+ad)o(?!-ouro)\b/g,'$1a');return n+(c?' '+c:'')}
 /* nome escrito pela pessoa; sem ele, um nome automático que acompanha as mudanças */
 function torNome(d){return d.nome&&!d.na?d.nome:torNomeAuto(d)}
@@ -2119,7 +2158,7 @@ function torAbre(o){if(!QM){toast('Abrindo…');return qmLoad().catch(function()
   var bx=$('#tor-palco'),q=torEnq(p===1?torBola(d):d,k,0.31,(bx.clientWidth||340)/(bx.clientHeight||340),p===1?4.5:0);TOR.cam.ds=q.ds;TOR.cam.ty=q.ty;if(G)$('#tor-cx').appendChild(G.cv);else $('#tor-cx').innerHTML='<p class="msg">Este aparelho não abriu o desenho em 3D. Atualize o navegador e tente de novo.</p>';torPainel();torAnda()}
 
 /* ---- ações ---- */
-A.torno=function(){var o=torRascLe();if(!o)return A.torNova();if(o.d.id){delete o.d.id;delete o.d.autor;delete o.d.em;o.d.nome='';o.d.na=false}return torAbre({d:o.d,passo:o.p,pronto:o.p===4})};
+A.torno=function(){var o=torRascLe();if(!o)return A.torNova();if(o.d.id){delete o.d.id;delete o.d.autor;delete o.d.em;o.d.real=null;o.d.nome='';o.d.na=false}return torAbre({d:o.d,passo:o.p,pronto:o.p===4})};
 A.torNova=function(){return torAbre({d:torNova(),passo:1})};
 A.torPasso=function(id){if(!TOR||TOR.anim)return;var p=+id,a=TOR.passo,er=a===2&&p!==2?torMuda(TOR.d):'';if(p===a)return;if(er){torErro(er);toast('Confira as medidas do molde antes.');return}TOR.er='';TOR.passo=p;TOR.guia=null;
   if((p===1)!==(a===1))torVira(p===1?500:900);
@@ -2165,21 +2204,21 @@ function torSalva(d){var o,l,i;d.em=new Date().toISOString();if(!d.autor)d.autor
   if(!ESCOLA){delete o.id;return put('torno',d.id,o)}
   l=torEstante().map(torGrava);i=d.id||'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.id=i;l=[o].concat(l.filter(function(x){return x.id!==i})).slice(0,40);try{localStorage.setItem(LS+'torno-est',JSON.stringify(l))}catch(e){toast('Este aparelho não deixou guardar.');return Promise.resolve(null)}return Promise.resolve(i)}
 A.torGuarda=function(){var d=TOR.d;d.na=!d.nome||!!d.na;d.nome=torNome(d);return torSalva(d).then(function(id){if(!id)return;d.id=id;toast('Guardada na estante, em Testes › Molde, verniz e fogo.');if(TOR)torPainel();render(true)})};
-A.torCopia=function(){var d=TOR.d,n=d.na?'':d.nome;delete d.id;delete d.autor;d.nome=n?(/ \(\d+\)$/.test(n)?n.replace(/\((\d+)\)$/,function(m,x){return '('+(+x+1)+')'}):n+' (2)').slice(0,60):'';return A.torGuarda()};
+A.torCopia=function(){var d=TOR.d,n=d.na?'':d.nome;delete d.id;delete d.autor;d.real=null;d.nome=n?(/ \(\d+\)$/.test(n)?n.replace(/\((\d+)\)$/,function(m,x){return '('+(+x+1)+')'}):n+' (2)').slice(0,60):'';return A.torGuarda()};
 A.torApaga=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar exclusão';return}var fim=function(){closeSheet();toast('Excluída da estante.');render(true)};
   if(ESCOLA){lsSet(LS+'torno-est',JSON.stringify(torEstante().filter(function(d){return d.id!==id}).map(torGrava)));fim();return}
   if(!db)return;return db.collection('torno').doc(id).delete().then(fim,function(){toast('Não foi possível excluir.')})};
 A.torVer=function(id){var d=torEstante().filter(function(x){return x.id===id})[0];if(d)return torAbre({d:d,passo:4,pronto:true,ver:true})};
 /* as fotos da estante são desenhadas na hora, com as cores de agora: quando um teste novo entra, elas acompanham */
 var TOR_CORV={};
-function torVersaoCor(){var c=TOR_CORV,a=[S.testes,S.esmaltes,S.argilas,S.materiais,S.simtestes,QM],t,h=0,i;if(c.a&&a.every(function(x,i){return x===c.a[i]}))return c.v;t=simC.sig+JSON.stringify([S.testes.map(function(x){return [x.argilaId,x.esmalteId,x.cor,x.fundo,x.camadas,x.temp]}),S.esmaltes.map(function(x){return [x.id,x.nome,x.cor,x.temp,(x.versoes||[]).length]}),S.argilas.map(function(x){return [x.id,x.nome,x.simCor,x.retracao,x.retFab]})]);for(i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;c.a=a;return c.v=h}
+function torVersaoCor(){var c=TOR_CORV,a=[S.testes,S.esmaltes,S.argilas,S.materiais,S.simtestes,QM],t,h=0,i;if(c.a&&a.every(function(x,i){return x===c.a[i]}))return c.v;t=simC.sig+JSON.stringify([S.testes.map(function(x){return [x.argilaId,x.esmalteId,x.cor,x.fundo,x.camadas,x.temp,x.fino,x.grosso,x.man,x.br,x.esc,x.semRef]}),(S.simtestes||[]).map(function(x){return [x.itens,x.queima,x.man,x.br,x.esc]}),S.esmaltes.map(function(x){return [x.id,x.nome,x.cor,x.temp,(x.versoes||[]).length]}),S.argilas.map(function(x){return [x.id,x.nome,x.simCor,x.retracao,x.retFab]})]);for(i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;c.a=a;return c.v=h}
 function torFtCh(d){return JSON.stringify(torGrava(d))+torVersaoCor()}
 function torFotos(){var l=$$('img[data-tor-ft]');if(!l.length||TOR||!QM)return;var im=l[0],id=im.dataset.torFt,d=torEstante().filter(function(x){return x.id===id})[0],u='';im.removeAttribute('data-tor-ft');if(d){try{u=torFoto(d,360,360)}catch(e){}if(u){TOR_FT[id]={c:torFtCh(d),u:u};im.src=u}}setTimeout(torFotos,16)}
 function torHtml(){if(!QM){qmLoad().then(function(){render(true)},function(){QM={esmaltes:{}};render(true)});return '<div class="empty">Carregando as cores…</div>'}
-  simParams();var l=torEstante(),ras=torRascLe(),h='<p class="mut">Escolha a argila e o molde, passe os vernizes do ateliê e veja a peça sair do fogo, antes de pôr a mão no barro.</p><div class="acts"><button class="btn pri" data-act="'+(ras?'torno':'torNova')+'">'+(ras?'Continuar a última':'Começar')+'</button>'+(ras?'<button class="btn" data-act="torNova">Começar outra</button>':'')+'</div>';
-  if(!l.length)return h+'<div class="empty">A estante está vazia. Leve uma peça ao fogo e toque em Guardar na estante.</div>';setTimeout(torFotos,30);
+  simParams();var l=torEstante(),ras=torRascLe(),h='<p class="mut">Escolha a argila e o molde, passe os vernizes do ateliê e veja a peça sair do fogo, antes de pôr a mão no barro. Depois de queimar de verdade, abra a peça na estante e toque em <strong>Mostrar como ficou</strong>: com a foto, o programa acerta os detalhes.</p><div class="acts"><button class="btn pri" data-act="'+(ras?'torno':'torNova')+'">'+(ras?'Continuar a última':'Começar')+'</button>'+(ras?'<button class="btn" data-act="torNova">Começar outra</button>':'')+'</div>';
+  if(!l.length)return h+'<div class="empty">A estante está vazia. Leve uma peça ao fogo e toque em Guardar na estante.</div>'+ficFila();setTimeout(torFotos,30);
   return h+'<div class="sec"><h3>Estante</h3>'+(ESCOLA?'<p class="mut">Fica guardada só neste aparelho.</p>':'')+'<div class="grid">'+l.map(function(d){var f=TOR_FT[d.id],ok=f&&f.c===torFtCh(d),e=torTodos(d);
-    return '<button class="tile" data-act="torVer" data-id="'+esc(d.id)+'"><span class="ph"><img alt="" src="'+(ok?f.u:PX)+'"'+(ok?'':' data-tor-ft="'+esc(d.id)+'"')+'></span><span class="tb"><strong>'+esc(d.nome||'Peça')+'</strong><span class="mut">'+esc([simCurto(torArg(d).nome)].concat(e.map(function(x){return (torVz(x,d.q)||{}).nome||x.nome}).filter(function(x,i,a){return x&&a.indexOf(x)===i})).join(' · '))+'</span>'+(d.surpresa?'<span class="tag warn">Surpresa</span>':'')+'</span></button>'}).join('')+'</div></div>'}
+    return '<button class="tile" data-act="torVer" data-id="'+esc(d.id)+'"><span class="ph'+(d.real&&d.real.foto?' fic-duo':'')+'"><img alt="" src="'+(ok?f.u:PX)+'"'+(ok?'':' data-tor-ft="'+esc(d.id)+'"')+'>'+(d.real&&d.real.foto?img(d.real.foto).replace('<img','<img style="object-position:'+d.real.fx+'% '+d.real.fy+'%"'):'')+'</span><span class="tb"><strong>'+esc(d.nome||'Peça')+'</strong><span class="mut">'+esc([simCurto(torArg(d).nome)].concat(e.map(function(x){return (torVz(x,d.q)||{}).nome||x.nome}).filter(function(x,i,a){return x&&a.indexOf(x)===i})).join(' · '))+'</span>'+(d.surpresa?'<span class="tag warn">Surpresa</span>':'')+(d.real?'<span class="tag ok">previsto e real</span>':'')+'</span></button>'}).join('')+'</div></div>'+ficFila()}
 
 /* ---- daqui para o resto do app ---- */
 /* ficha nova já com argila, esmaltes e a foto prevista. O plano vai nas anotações: medida e peso de verdade só entram quando forem medidos. */
@@ -2188,7 +2227,7 @@ A.torFazer=function(){var d=TOR.d,c=torConta(d),es=[],nt,ft='',lado={f:'Por fora
   if(torIgual(d))p(d.fora,'t');else{if(d.fora)p(d.fora,'f');if(d.den)p(d.den,'d')}d.fxs.forEach(function(e){p(e,'f')});
   nt='Plano: pronta com '+torMed(c)+'; '+(to?'tornear com ':'molde com ')+torMed(c,c.k)+', '+(to?'parede':'placa')+' de '+moN1(d.esp)+' mm; perto de '+fg(Math.round(c.barro/10)*10)+' de barro.'+(d.fxs.length?' '+d.fxs.map(function(e){return 'Faixa de '+((torVz(e,d.q)||{}).nome||e.nome||'esmalte')+' de '+torFxTxt(e,d)+' de altura.'}).join(' '):'')+(torTodos(d).length?' Queima a '+simGrau(d.q)+' °C.':'');
   try{ft=torFoto(d,640,640)}catch(e){}torFecha();
-  pecaForm({num:nextNum(),nome:n,autor:me,data:today(),tecnica:to?'Torno':'Molde',argilaId:a.id||'',peso:'',etapa:'Modelada',surpresa:!ESCOLA&&!!d.surpresa,esmaltes:es,fotos:{},notas:nt,_ref:ft},'Nova peça')};
+  pecaForm({num:nextNum(),nome:n,autor:me,data:today(),tecnica:to?'Torno':'Molde',argilaId:a.id||'',peso:'',etapa:'Modelada',surpresa:!ESCOLA&&!!d.surpresa,esmaltes:es,fotos:{},notas:nt,torno:(function(){var g=torGrava(d);delete g.real;return g})(),_ref:ft},'Nova peça')};
 /* a foto prevista só vai para o banco quando a peça é salva */
 function torRefSobe(d){var u=d._ref;delete d._ref;if(!u||!assets)return Promise.resolve();var b=atob(u.split(',')[1]),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return assets.upload(new Blob([a],{type:'image/jpeg'}),{type:'image/jpeg'}).then(function(r){d.refFoto=r.id;d.refDe='torno'}).catch(function(){})}
 function refTxt(d){return d.refDe==='torno'||d._ref?'É a previsão de Molde, verniz e fogo.':'Veio do álbum de inspiração.'}
@@ -2199,9 +2238,247 @@ A.torMolde=function(){var d=TOR.d;if(d.tipo==='torno'){MO.tipo='perfil';MO.v.per
 /* da aba Moldes para cá: a argila e o molde já estão escolhidos, então abre no verniz */
 A.torMo=function(){var a=moRetAtual().arg,d=torNova(a),er=d.er;delete d.er;if(er){toast(er);return}return torAbre({d:d,passo:a?3:1})};
 /* "Ver numa peça", nos outros simuladores: a última forma usada, já com o esmalte escolhido e queimada */
-function torCom(k,arg,q,cam){var o=torRascLe(),d=o?o.d:torNova();delete d.id;delete d.autor;delete d.em;d.nome='';d.na=false;d.surpresa=false;if(arg&&by('argilas',arg)){d.arg=arg;torMuda(d)}d.q=q;d.fora=torPoe(k,torBase(d));d.den=torPoe(k);d.fora.cam=d.den.cam=cam;d.fxs=[];return torAbre({d:d,passo:4,pronto:true,ver:true})}
+function torCom(k,arg,q,cam){var o=torRascLe(),d=o?o.d:torNova();delete d.id;delete d.autor;delete d.em;d.real=null;d.nome='';d.na=false;d.surpresa=false;if(arg&&by('argilas',arg)){d.arg=arg;torMuda(d)}d.q=q;d.fora=torPoe(k,torBase(d));d.den=torPoe(k);d.fora.cam=d.den.cam=cam;d.fxs=[];return torAbre({d:d,passo:4,pronto:true,ver:true})}
 A.torEp=function(id,b){return torCom('e:'+id,b.dataset.a,EP.q,EP.cam)};
 A.torSim=function(){return torCom('m',(simArgs()[0]||{}).id,SIM.q,SIM.cam)};
+
+/* ---------- COMO FICOU: a foto da peça queimada acerta a previsão (nos ateliês com simulador: true) ----------
+   Sem IA, só conta. A pessoa toca num papel branco (a cor da luz) e passa o dedo em cada verniz e na argila sem verniz.
+   De cada traço sai a cor do meio, sem o reflexo, e, quando o tom muda bastante de um ponto para outro, a da parte fina e a da grossa.
+   Esmalte pronto vira um teste do Mostruário (testes) e receita ou mistura, um teste do simulador (simtestes): epPred e simFit já aprendem com eles.
+   A argila lida acerta a cor dela queimada, e as medidas da peça pronta entram nas conferências de retração (retConf).
+   Serve para a peça em 3D (d) e para a do caderno (p). O resumo fica na própria peça, em real: {foto, em, ref, zs: [{z, t, n, p: previsto, c: real}], arg, ts: testes}. */
+var FIC_BR=[['brilhante','Brilhante'],['acetinado','Acetinado'],['mate','Fosco']],FIC_MAN=[['0','Sem'],['1','Poucas'],['2','Muitas']],FIC_ESC=[['0','Não'],['1','Pouco'],['2','Muito']];
+var FIC_LIN=(function(){var l=new Float32Array(256),i;for(i=0;i<256;i++)l[i]=sLin(i);return l})();
+/* volta do linLab para luz linear */
+function labLin(l){var y=(l[0]+16)/116,g=function(t){return t>0.2069?t*t*t:(t-16/116)/7.787},X=g(y+l[1]/500)*0.9505,Y=g(y),Z=g(y-l[2]/200)*1.089;
+  return [3.2406*X-1.5372*Y-0.4986*Z,-0.9689*X+1.8758*Y+0.0415*Z,0.0557*X-0.2040*Y+1.0570*Z]}
+
+/* ---- ler a cor ---- */
+/* cores (luz linear) num traço da foto: quadradinhos numa faixa de raio r em volta dos pontos. im: {w, h, d: pixels} */
+function ficAmostra(im,pts,r){var q=Math.max(1,Math.round(r/6)),n=2*q+1,o=[],vis={},i,j,k,a,b,t,x,y,d=im.d;
+  function bloco(cx,cy){var c=cx+','+cy,s=[0,0,0],m=0,X=cx*n,Y=cy*n,i,j,p;if(vis[c])return;vis[c]=1;for(j=-q;j<=q;j++)for(i=-q;i<=q;i++){if(X+i<0||Y+j<0||X+i>=im.w||Y+j>=im.h)continue;p=((Y+j)*im.w+X+i)*4;s[0]+=FIC_LIN[d[p]];s[1]+=FIC_LIN[d[p+1]];s[2]+=FIC_LIN[d[p+2]];m++}if(m)o.push([s[0]/m,s[1]/m,s[2]/m,X,Y])}
+  for(k=0;k<pts.length;k++){a=pts[Math.max(0,k-1)];b=pts[k];t=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/n));
+    for(i=k?1:t;i<=t;i++){x=a[0]+(b[0]-a[0])*i/t;y=a[1]+(b[1]-a[1])*i/t;for(j=-Math.ceil(r/n);j<=r/n;j++)for(var l=-Math.ceil(r/n);l<=r/n;l++)if((j*j+l*l)*n*n<=r*r)bloco(Math.round(x/n)+l,Math.round(y/n)+j)}}
+  while(o.length>1600)o=o.filter(function(v,i){return i%2});return o}
+function ficMeio(l){return [0,1,2].map(function(k){var v=l.map(function(c){return c[k]}).sort(function(a,b){return a-b});return v[v.length>>1]})}
+/* a luz clareia e escurece a peça devagar, de ponta a ponta; a mancha do esmalte muda de um ponto para o vizinho. Tira do claro-escuro a parte lenta (um plano curvo); o tom fica inteiro, porque a sombra quase não mexe nele */
+function ficMancha(Q){var n=Q.length,m=6,M=[],mt=[0,0],i,j,k,c,cx=0,cy=0,e=1,f=function(p){var x=(p[3]-cx)/e,y=(p[4]-cy)/e;return [1,x,y,x*x,x*y,y*y]};Q.forEach(function(p){cx+=p[3]/n;cy+=p[4]/n;mt[0]+=p[1]/n;mt[1]+=p[2]/n});Q.forEach(function(p){e=Math.max(e,Math.abs(p[3]-cx),Math.abs(p[4]-cy))});
+  for(i=0;i<m;i++){M.push([]);for(j=0;j<=m;j++)M[i].push(i===j?n*1e-4:0)}Q.forEach(function(p){var b=f(p);for(i=0;i<m;i++){for(j=0;j<m;j++)M[i][j]+=b[i]*b[j];M[i][m]+=b[i]*p[0]}});
+  for(i=0;i<m;i++)for(j=0;j<m;j++)if(j!==i){k=M[j][i]/M[i][i];for(c=i;c<=m;c++)M[j][c]-=k*M[i][c]}
+  return Q.map(function(p){var b=f(p),r=0;for(i=0;i<m;i++)r+=b[i]*M[i][m]/M[i][i];return [p[0]-r,p[1]-mt[0],p[2]-mt[1],(p[4]-cy)/e]})}
+/* l: amostras; ref: o papel branco (reflete perto de 90%). Devolve cor (do meio), lab, e (os dois extremos das manchas, com a altura média de cada um na foto) e sp (quanto a cor muda de um para o outro) */
+function ficLe(l,ref){var P=l.map(function(v){return linLab(ref?[0,1,2].map(function(k){return Math.min(1,v[k]/Math.max(0.05,ref[k])*0.9)}):v).concat([v[3],v[4]])}).sort(function(a,b){return a[0]-b[0]}),n=P.length,cr=function(p){return Math.hypot(p[1],p[2])},cm=P.map(cr).sort(function(a,b){return a-b})[n>>1],lm=P[n>>1][0],
+    Q=P.filter(function(p){return !(p[0]>lm+14&&cr(p)<cm*0.8+1.5)}),m=[0,0,0],A,r,i;   /* reflexo: bem mais claro que o resto e quase sem cor */
+  if(Q.length<n*0.3)Q=P;n=Q.length;i=Math.floor(n*0.3);A=Q.slice(i,Math.max(i+1,Math.ceil(n*0.7)));A.forEach(function(p){for(var k=0;k<3;k++)m[k]+=p[k]/A.length});
+  r={cor:linHex(labLin(m)),lab:m,n:l.length,sp:0};
+  if(n>=60){var R=ficMancha(Q),C=[[0,0,0],[0,0,0],[0,0,0]],u=[1,0.3,0.3],w,t,g,med=function(a,b){var s=R.slice(Math.floor(n*a),Math.ceil(n*b)),o=[0,0,0,0];s.forEach(function(p){for(var k=0;k<4;k++)o[k]+=p[k]/s.length});return o};
+    R.forEach(function(p){for(var a=0;a<3;a++)for(var b=0;b<3;b++)C[a][b]+=p[a]*p[b]/n});for(t=0;t<24;t++){w=C.map(function(c){return c[0]*u[0]+c[1]*u[1]+c[2]*u[2]});g=Math.hypot(w[0],w[1],w[2])||1;u=w.map(function(x){return x/g})}
+    R.sort(function(a,b){return (a[0]-b[0])*u[0]+(a[1]-b[1])*u[1]+(a[2]-b[2])*u[2]});r.e=[med(0.08,0.24),med(0.76,0.92)];r.sp=Math.hypot(r.e[0][0]-r.e[1][0],r.e[0][1]-r.e[1][1],r.e[0][2]-r.e[1][2])}
+  return r}
+/* a cor onde o esmalte está fino e onde está grosso: os dois extremos das manchas. O esmalte escorre, então o fino é o que aparece mais em cima;
+   se os dois estão na mesma altura, vale o que puxa para o lado que a conta diz ou, sem isso, para a cor de baixo */
+function ficPontas(x,z,r){delete r.fino;delete r.grosso;if(!(r.sp>=8))return;var v=torVz(z.e,x.q),bg=ficFundo(x,z),b=linLab(hexLin(bg)||SIMW),L=function(u){return linLab(hexLin(v.cor(bg,z.e.cam*u))||SIMW)},a=v&&L(0.6),h=v&&L(1.5),d=a?a.map(function(t,k){return t-h[k]}):[0,0,0],s=r.e[1][3]-r.e[0][3],p=function(e){return linHex(labLin([torTr(r.lab[0]+e[0],2,99),r.lab[1]+e[1],r.lab[2]+e[2]]))};
+  if(Math.abs(s)<0.12){if(Math.hypot(d[0],d[1],d[2])<6)d=b.map(function(t,k){return t-r.lab[k]});s=d.reduce(function(o,t,k){return o+(r.e[0][k]-r.e[1][k])*t},0)}r.fino=p(r.e[s>=0?0:1]);r.grosso=p(r.e[s>=0?1:0])}
+/* manchas vistas na foto: 0 nenhuma, 1 poucas, 2 muitas; só dá para dizer com um traço comprido */
+function ficMan(r){return r.n<60?null:r.sp<8?0:r.sp<16?1:2}
+/* o que a previsão diz dos detalhes de um esmalte hoje */
+function ficJeito(v){var E=v&&TOR_EF[v.ef]||TOR_EF.liso;return {man:v&&v.man!=null?v.man:E[0]<0.31?0:E[0]<0.6?1:2,br:v&&v.br<0.4?'mate':v&&v.br<0.8?'acetinado':'brilhante',esc:v&&v.esc!=null?v.esc:E[1]<0.2?0:E[1]<0.5?1:2}}
+/* previsto e real, em palavras: as duas mudanças maiores entre claridade, força e tom da cor */
+function ficDif(p,c){var a=linLab(hexLin(p)),b=linLab(hexLin(c)),d=simDE(hexLin(p),hexLin(c)),dl=b[0]-a[0],ca=Math.hypot(a[1],a[2]),cb=Math.hypot(b[1],b[2]),k=ca>0.1?cb/ca:0,x=b[1]-a[1]*k,y=b[2]-a[2]*k,w=[],tom=function(u,v){return Math.abs(u)>Math.abs(v)?(u>0?'mais avermelhado':'mais esverdeado'):(v>0?'mais amarelado':'mais azulado')};if(d<5)return 'quase igual ao previsto';
+  if(Math.abs(dl)>4)w.push([Math.abs(dl),dl>0?'mais claro':'mais escuro']);
+  if(ca<7&&cb>ca+4)w.push([cb-ca,tom(b[1],b[2])]);else{if(Math.abs(cb-ca)>5)w.push([Math.abs(cb-ca),cb>ca?'mais vivo':'mais apagado']);if(cb>=7&&Math.hypot(x,y)>5)w.push([Math.hypot(x,y),tom(x,y)])}
+  w=w.sort(function(x,y){return y[0]-x[0]}).slice(0,2);return (d<10?'um pouco ':d<22?'':'bem ')+(w.length?w.map(function(x){return x[1]}).join(' e '):'diferente')}
+function ficPerto(p,c){var d=simDE(hexLin(p),hexLin(c));return d<5?'quase igual':d<10?'perto':d<22?'diferente':'bem diferente'}
+
+/* ---- as partes da peça que dá para ler ---- */
+/* {k, t: onde, e: esmalte como no 3D, n: nome, sob: parte que está por baixo} */
+function ficPartes(o){var r=[],vis={},d=o.d,poe=function(k,t,e,sob){var es=e.k==='m'?null:by('esmaltes',e.k.slice(2)),c=e.k+'|'+t+'|'+(sob||''),v;if((e.k!=='m'&&!es)||vis[c]||(es&&(es.tipo==='receita'?!torReceita(es):epAditivo(es))))return;vis[c]=1;v=torVz(e,o.q);r.push({k:k,t:t,e:e,n:v?v.nome:es?epNome(es):'Mistura',sob:sob||''})};
+  if(o.p){(o.p.esmaltes||[]).forEach(function(x,i){if(x.esmalteId&&x.esmalteId!=='__outro')poe('e'+i,x.lado==='Por dentro'?'por dentro':x.lado==='Por fora'?'por fora':'',{k:'e:'+x.esmalteId,cam:torTr(Math.round(num(x.camadas))||3,1,6)})});return r}
+  if(torIgual(d))poe('tudo','',d.fora);else{if(d.fora)poe('fora','por fora',d.fora);if(d.den)poe('den','por dentro',d.den)}
+  d.fxs.forEach(function(e,i){var b=d.fora,s=b&&e.fx.some(function(f){return b.fx.some(function(g){return Math.min(f[1],g[1])-Math.max(f[0],g[0])>0.5*(f[1]-f[0])})});poe('fx'+i,'na faixa',e,s?(torIgual(d)?'tudo':'fora'):'')});return r}
+function ficZona(x,k){return x.zs.filter(function(z){return z.k===k})[0]}
+function ficR(x,k){var l=x.L[k];return l&&l.r}
+function ficArg(x){return simArgCor(by('argilas',x.arg)||{},x.q).cor}
+/* a argila lida na foto. O pé costuma estar na sombra: se saiu mais escura que o previsto, metade da diferença fica por conta da sombra; o tom vale inteiro */
+function ficBarro(x){var r=ficR(x,'arg'),a;if(!r)return '';a=linLab(hexLin(x.pa||ficArg(x))||SIMW);return linHex(labLin([r.lab[0]<a[0]?(r.lab[0]+a[0])/2:r.lab[0],r.lab[1],r.lab[2]]))}
+/* o que está por baixo do esmalte: a argila ou, na faixa por cima de outro, o esmalte de base. lido: usa o que já foi tocado na foto */
+function ficFundo(x,z,hoje){var b=z.sob&&ficZona(x,z.sob),r=!hoje&&b&&ficR(x,z.sob),bg=!hoje&&ficBarro(x)||ficArg(x),v;if(r)return r.cor;if(!b)return bg;v=torVz(b.e,x.q);return v?v.cor(bg,b.e.cam):bg}
+/* cor prevista hoje, sem nada da foto */
+function ficPrev(x,z){var v=torVz(z.e,x.q);return v?v.cor(ficFundo(x,z,true),z.e.cam):''}
+function ficRefaz(x){var ref=x.L.ref&&x.L.ref.m;['arg'].concat(x.zs.map(function(z){return z.k})).forEach(function(k){var l=x.L[k];if(l&&l.l)l.r=ficLe(l.l,ref)});x.zs.forEach(function(z){var l=x.L[z.k];if(l&&l.l)ficPontas(x,z,l.r)})}
+function ficLidas(x){return x.zs.filter(function(z){return ficR(x,z.k)})}
+
+/* ---- a ligação com a previsão ---- */
+/* peças do caderno feitas a partir de uma peça da estante, e o contrário. A estante do Lulux é de todos: peça surpresa não se liga a uma que os outros veem */
+function ficCaderno(d){return d&&d.id?vis().filter(function(p){return p.torno&&p.torno.id===d.id&&minha(p)&&(ESCOLA||!p.surpresa||d.surpresa)}):[]}
+function ficEst(p){var t=p&&p.torno&&p.torno.id;return t?torEstante().filter(function(d){return d.id===t&&(ESCOLA||!p.surpresa||d.surpresa)})[0]||null:null}
+/* o mesmo ensino, visto da estante e do caderno */
+function ficMesmo(a,b){var c=function(r){return r.ts.map(function(t){return t.i}).sort().join()};return !!a&&!!b&&c(a)===c(b)&&a.foto===b.foto}
+function ficLeReal(r){if(!r||typeof r!=='object')return null;var t=function(v,n){return String(v==null?'':v).slice(0,n)},h=function(v){return hexOk(v)?v:''},zs=(Array.isArray(r.zs)?r.zs:[]).slice(0,14).map(function(z){return z&&hexOk(z.c)?{z:t(z.z,8),t:t(z.t,20),n:t(z.n,80),p:h(z.p),c:z.c}:null}).filter(Boolean);
+  if(!zs.length&&!okId(r.foto))return null;return {foto:okId(r.foto)?r.foto:'',em:t(r.em,30),ref:!!r.ref,fx:torTr(num(r.fx)||50,0,100),fy:torTr(num(r.fy)||50,0,100),zs:zs,ts:(Array.isArray(r.ts)?r.ts:[]).slice(0,14).map(function(x){return x&&(x.c==='testes'||x.c==='simtestes')&&okId(x.i)?{c:x.c,i:x.i,z:t(x.z,8)}:null}).filter(Boolean)}}
+/* jeito (manchas, brilho, escorrido) que os testes daqui mostraram: vale o mais novo que disse alguma coisa */
+function ficUlt(ts){var o={};ts.slice().sort(function(a,b){return String(b.data||'').localeCompare(String(a.data||''))}).forEach(function(t){['man','br','esc'].forEach(function(k){if(o[k]==null&&t[k]!=null&&t[k]!=='')o[k]=t[k]})});return o}
+/* mistura parecida: os mesmos corantes, em quantidades próximas */
+function ficMist(it,q){var ch=function(l){return l.map(function(i){return i.m}).sort().join()},a=ch(it);return ficUlt((S.simtestes||[]).filter(function(t){var l=(t.itens||[]).filter(function(i){return num(i.p)>0});return (t.queima==='baixa'?'baixa':'alta')===q&&ch(l)===a&&l.every(function(i){var j=it.filter(function(x){return x.m===i.m})[0];return Math.abs(num(i.p)-j.p)<=0.25*Math.max(num(i.p),j.p)})}))}
+
+/* ---- a folha: Foto, Cores e Detalhes ---- */
+/* o: {d: peça em 3D} ou {p: peça do caderno} */
+function ficAbre(o){if(!QM){toast('Abrindo…');return qmLoad().catch(function(){QM={esmaltes:{}}}).then(function(){ficAbre(o)})}
+  var d=o.d||null,p=o.p||null,x={p:p,d:d,arg:'',q:'alta',zs:[],L:{},J:{},foto:'',most:true,passo:1,data:today(),mdm:'',mh:''},pl,f,t;
+  if(p){pl=p.torno?torLe(p.torno):null;x.arg=by('argilas',p.argilaId)?p.argilaId:'';f=S.fornadas.filter(function(y){return y.tipo==='Esmalte'&&(y.pecaIds||[]).indexOf(p.id)>=0&&num(y.temp)>0})[0];
+    t=f?num(f.temp):pl?num(simGrau(pl.q)):num(((p.esmaltes||[]).map(function(e){return by('esmaltes',e.esmalteId)}).filter(function(e){return e&&num(e.temp)>0})[0]||by('argilas',p.argilaId)||{}).temp);x.q=t>0&&t<1100?'baixa':'alta';
+    if(pl&&ficPlano(p,pl)){pl.q=x.q;x.d=pl;x.zs=ficPartes({d:pl,q:x.q})}else x.zs=ficPartes({p:p,q:x.q});
+    x.nome=p.nome||'Peça';x.priv=ESCOLA?p.vis!=='todos':!!p.surpresa;x.de='p:'+p.id;x.ant=ficLeReal(p.real);if(p.medidas){x.mdm=p.medidas.diam||'';x.mh=p.medidas.alt||''}}
+  else{t=torArg(d);x.arg=t.id||'';x.q=d.q;x.zs=ficPartes(x);x.nome=torNome(d);x.priv=!!d.surpresa;x.de=d.id?'t:'+d.id:'';x.ant=d.real||null}
+  if(!x.arg){toast(p?'Diga na ficha qual é a argila desta peça, em Editar.':'Cadastre a argila em Materiais para o programa aprender com ela.');return}
+  x.ini=x.zs.map(function(z){return ficPrev(x,z)});x.zs.forEach(function(z,i){z.p=x.ini[i]});x.pa=ficArg(x);x.most=!x.priv;
+  F={d:x,px:null,blob:null,alvo:'ref',v:null,sairTxt:'Falta tocar em Ensinar o programa. Para sair sem ensinar, toque em Fechar de novo.',vis:function(){return x.priv||!x.most?'prof':'todos'},collect:ficColhe,draw:ficDraw};openSheet('Como ficou','<div class="seg" id="fic-passos">'+['Foto','Cores','Detalhes'].map(function(t,i){return '<button type="button" data-act="ficPasso" data-id="'+(i+1)+'">'+t+'</button>'}).join('')+'</div><div id="fic-corpo"></div>');F.draw()}
+/* a ficha continua igual ao plano em 3D (mesma argila e mesmos esmaltes, na ordem)? Então valem o desenho e as partes dele, com as camadas da ficha */
+function ficPlano(p,d){var l=(torIgual(d)?[[d.fora,d.den]]:[[d.fora],[d.den]]).filter(function(x){return x[0]}).concat(d.fxs.map(function(e){return [e]})),es=p.esmaltes||[];if(!l.length||d.arg!==p.argilaId||l.length!==es.length||!l.every(function(x,i){return x[0].k===(es[i].esmalteId==='__outro'?'m':'e:'+es[i].esmalteId)}))return false;l.forEach(function(x,i){x.forEach(function(e){e.cam=torTr(Math.round(num(es[i].camadas))||e.cam,1,6)})});return true}
+/* fotos da peça pronta que já estão no caderno */
+function ficFotos(x){var l=[],ps=x.p?[x.p]:ficCaderno(x.d);ps.forEach(function(p){var f=p.fotos||{};['final','final2','final3'].forEach(function(k){if(okId(f[k])&&l.indexOf(f[k])<0)l.push(f[k])})});if(x.ant&&okId(x.ant.foto)&&l.indexOf(x.ant.foto)<0)l.push(x.ant.foto);return l}
+var FIC_DES='<svg class="fic-des" viewBox="0 0 240 104" aria-hidden="true"><path class="ch" d="M8 88h224"/><path class="pp" d="M128 30l62-4 5 58-64 4z"/><path class="pc" d="M52 34h54v42a12 12 0 0 1-12 12H64a12 12 0 0 1-12-12z"/><path class="al" d="M52 44H42a10 10 0 0 0-10 10v6a14 14 0 0 0 14 14h6"/><ellipse class="bo" cx="79" cy="34" rx="27" ry="6"/><circle class="so" cx="216" cy="20" r="9"/><path class="so" d="M216 3v4M216 33v4M199 20h4M229 20h4M204 8l3 3M225 29l3 3M228 8l-3 3M207 29l-3 3"/></svg>';
+function ficDraw(){var x=F.d,c=$('#fic-corpo');if(!c)return;c.innerHTML=[ficP1,ficP2,ficP3][x.passo-1](x);$$('#fic-passos button').forEach(function(b){var n=+b.dataset.id,on=n===x.passo;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'step':'false');b.disabled=(n>1&&!F.px)||(n===3&&!ficLidas(x).length&&!ficR(x,'arg'))});if(x.passo===2)ficTela();if(x.passo===3)ficMede()}
+function ficP1(x){var l=ficFotos(x);return '<p>Ponha a foto da peça pronta. O programa compara com a previsão e acerta a cor, as manchas, o brilho e o tamanho.</p><div class="fic-dica">'+FIC_DES+'<p class="mut">Na luz do dia, sem flash, com um <strong>papel branco</strong> encostado na peça. O papel mostra ao programa como estava a luz.</p></div>'
+  +'<div class="acts"><label class="btn pri ic-cam">Câmera<input type="file" accept="image/*" capture="environment" data-fic id="fic-cam" hidden></label><label class="btn ic-gal">Galeria<input type="file" accept="image/*" data-fic id="fic-gal" hidden></label></div>'
+  +(l.length?'<div class="sec"><h3>Ou use a foto que já está guardada</h3><div class="fic-fts">'+l.map(function(id){return '<button type="button" class="fic-ft" data-act="ficFoto" data-id="'+esc(id)+'" aria-label="Usar esta foto">'+img(id)+'</button>'}).join('')+'</div></div>':'')}
+/* põe a foto na memória para ler os pixels. url: endereço local ou texto da foto */
+function ficPoe(url,dono){return new Promise(function(ok,nao){var im=new Image();im.onload=function(){if(F!==dono){ok();return}var s=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas'),g;c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));g=c.getContext('2d',{willReadFrequently:true});
+    try{g.drawImage(im,0,0,c.width,c.height);F.px={c:c,w:c.width,h:c.height,d:g.getImageData(0,0,c.width,c.height).data}}catch(e){nao(e);return}F.v=null;F.d.L={};F.d.J={};F.alvo='ref';F.fotoNova=false;F.sair=false;F.d.passo=2;F.draw();$('#sheet').scrollTop=0;ok()};im.onerror=nao;im.src=url})}
+function ficFalhou(){toast('Não consegui abrir essa foto. Tente outra.')}
+A.ficFoto=function(id){var dono=F;return fotoGet(id).then(function(u){if(!u)throw 0;dono.blob=null;dono.d.foto=id;return ficPoe(u,dono)}).catch(ficFalhou)};
+document.addEventListener('change',function(e){var t=e.target,f,dono;if(!t||!t.matches||!t.matches('input[data-fic]')||!F)return;f=t.files&&t.files[0];t.value='';if(!f)return;dono=F;toast('Abrindo a foto…');
+  shrink(f).then(function(b){var u=URL.createObjectURL(b);dono.blob=b;dono.d.foto='';return ficPoe(u,dono).then(function(){URL.revokeObjectURL(u);$('#toast').hidden=true})}).catch(ficFalhou)});
+A.ficPasso=function(id){F.collect();F.d.passo=+id;F.draw();$('#sheet').scrollTop=0};
+
+/* ---- cores ---- */
+function ficAlvos(x){return [{k:'ref',t:'Papel branco'}].concat(x.zs.map(function(z){return {k:z.k,t:z.n,s:z.t,z:z}})).concat([{k:'arg',t:'Argila',s:'sem verniz'}])}
+function ficAlvo(x){var l=ficAlvos(x);return l.filter(function(a){return a.k===F.alvo})[0]||l[0]}
+function ficDiz(a){return a.k==='ref'?'<strong>Toque no papel branco.</strong> Sem papel, toque em outra coisa bem branca da foto, ou pule.':a.k==='arg'?'<strong>Toque na argila sem verniz</strong>, onde bate luz. Costuma aparecer no pé da peça. Não aparece? Pule.'
+  :'<strong>Passe o dedo em '+esc(a.t)+(a.s?', '+esc(a.s):'')+'.</strong> '+(a.z.sob?'Só onde ele está por cima do outro.':'Em zigue-zague, da borda até embaixo, sem pegar o reflexo nem sair da peça.')}
+function ficCarta(x,a){var r=a.k==='ref'?x.L.ref&&{cor:linHex(x.L.ref.m)}:ficR(x,a.k),pv=a.z?a.z.p:a.k==='arg'?x.pa:'',on=a.k===F.alvo;
+  return '<button type="button" class="tor-of'+(on?' on':'')+'" data-act="ficAlvo" data-id="'+a.k+'" aria-pressed="'+on+'"><i class="tor-sw'+(r?' ok':'')+'"'+(r||pv?' style="background-color:'+(r?r.cor:hexA(pv,0.35))+'"':'')+'>'+(r?'':'?')+'</i><b>'+esc(a.t)+'</b><small>'+esc(r?(a.k==='ref'?'luz acertada':corNome(r.cor)):a.s||(a.k==='ref'?'para acertar a luz':''))+'</small></button>'}
+function ficP2(x){var a=ficAlvo(x),lido=x.L[a.k],pode=ficLidas(x).length||ficR(x,'arg');
+  return '<p class="fic-diz" id="fic-diz">'+ficDiz(a)+'</p><div class="fic-cx"><canvas id="fic-cv" role="img" aria-label="Foto da peça pronta. Toque para ler a cor."></canvas><div class="fic-zm"><button type="button" class="chip" data-act="ficZoom" data-id="1" aria-label="Aproximar">+</button><button type="button" class="chip" data-act="ficZoom" data-id="-1" aria-label="Afastar">−</button></div></div>'
+    +'<div class="tor-fita" id="fic-fita">'+ficAlvos(x).map(function(y){return ficCarta(x,y)}).join('')+'</div>'
+    +'<div class="acts">'+(pode?'<button type="button" class="btn pri" data-act="ficPasso" data-id="3">Ver previsto e real</button>':'')+(lido?'':'<button type="button" class="btn" data-act="ficPula">Pular</button>')+'</div>'
+    +'<p class="mut">Errou? Toque na cor de novo na lista e refaça. Com dois dedos, ou no +, a foto aumenta.</p>'}
+/* próxima parte que ainda falta */
+function ficProx(x){var l=ficAlvos(x),i=l.map(function(a){return a.k}).indexOf(F.alvo),n,j;for(j=1;j<l.length;j++){n=l[(i+j)%l.length];if(!x.L[n.k]&&!(F.pulou||{})[n.k])return n.k}return F.alvo}
+A.ficAlvo=function(k){F.alvo=k;if(F.pulou)delete F.pulou[k];ficSo()};
+A.ficPula=function(){(F.pulou=F.pulou||{})[F.alvo]=1;F.alvo=ficProx(F.d);ficSo()};
+A.ficZoom=function(id){var v=F.v||{s:1,x:0.5,y:0.5};v.s=torTr(v.s*(+id>0?1.6:1/1.6),1,8);F.v=v;ficAnda()};
+/* refaz o texto e a lista sem trocar a tela da foto */
+function ficSo(){var x=F.d,cx=$('.fic-cx'),c=$('#fic-corpo'),t,ft=$('#fic-fita'),sl=ft?ft.scrollLeft:0,on;if(!cx||x.passo!==2){F.draw();return}t=document.createElement('div');t.innerHTML=ficP2(x);t.replaceChild(cx,t.querySelector('.fic-cx'));while(c.firstChild)c.removeChild(c.firstChild);while(t.firstChild)c.appendChild(t.firstChild);
+  ft=$('#fic-fita');on=ft&&ft.querySelector('.on');if(ft){ft.scrollLeft=sl;if(on&&(on.offsetLeft<sl||on.offsetLeft+on.offsetWidth>sl+ft.clientWidth))ft.scrollLeft=on.offsetLeft-ft.clientWidth/2+on.offsetWidth/2}
+  $$('#fic-passos button').forEach(function(b){if(b.dataset.id==='3')b.disabled=!ficLidas(x).length&&!ficR(x,'arg')});ficAnda()}
+/* onde a foto está na tela: k = px de tela por px de foto; ox, oy = canto. F.v = {s: aumento, x, y: ponto da foto no centro (0 a 1)} */
+function ficVista(){var cv=$('#fic-cv'),im=F.px,W=cv.clientWidth||300,H=cv.clientHeight||300,v=F.v||(F.v={s:1,x:0.5,y:0.5}),k=Math.min(W/im.w,H/im.h)*v.s,mx=W/(2*k*im.w),my=H/(2*k*im.h);v.x=mx>=0.5?0.5:torTr(v.x,mx,1-mx);v.y=my>=0.5?0.5:torTr(v.y,my,1-my);return {W:W,H:H,k:k,ox:W/2-v.x*im.w*k,oy:H/2-v.y*im.h*k}}
+function ficAnda(){if(F&&F.px&&!F.rq)F.rq=requestAnimationFrame(ficPinta)}
+function ficRaio(k){return (F.alvo==='ref'||F.alvo==='arg'?6:8)/ficVista().k}
+function ficPinta(){if(!F)return;F.rq=0;var cv=$('#fic-cv');if(!cv||!F.px)return;var V=ficVista(),pr=Math.min(2,window.devicePixelRatio||1),w=Math.round(V.W*pr),h=Math.round(V.H*pr),g=cv.getContext('2d'),x=F.d,im=F.px,tela=function(p){return [V.ox+p[0]*V.k,V.oy+p[1]*V.k]};if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#211914';g.fillRect(0,0,w,h);g.setTransform(pr,0,0,pr,0,0);g.imageSmoothingQuality='high';g.lineCap=g.lineJoin='round';g.drawImage(im.c,V.ox,V.oy,im.w*V.k,im.h*V.k);
+  function traco(pts,cor,forte){var l=pts.map(tela),u=l[l.length-1];[[forte?9:7,'rgba(20,12,8,.75)'],[forte?6:4.5,'#fff'],[forte?3:2,cor]].forEach(function(s,i){g.lineWidth=s[0];g.strokeStyle=s[1];if(l.length>1){g.beginPath();l.forEach(function(p,j){g[j?'lineTo':'moveTo'](p[0],p[1])});g.stroke()}g.beginPath();g.arc(u[0],u[1],forte?8:6.5,0,7);if(i===2){g.fillStyle=cor;g.fill()}else g.stroke()})}
+  Object.keys(x.L).forEach(function(k){var l=x.L[k];if(l&&l.p&&!(F.tr&&k===F.alvo))traco(l.p,k==='ref'?linHex(l.m):l.r?l.r.cor:'#888888',k===F.alvo)});
+  /* lupa: mostra o que está embaixo do dedo, com a cor lida na borda */
+  if(F.tr){var u=F.tr.p[F.tr.p.length-1],t=tela(u),R=Math.min(54,V.W*0.17),z=Math.max(V.k*2.6,0.9),lx=t[0]<V.W/2&&t[1]<2*R+50?V.W-R-12:R+12,ly=R+12,r=ficRaio(),a=ficAmostra(im,[u],r),m=a.length?ficMeio(a):[0.5,0.5,0.5],ref=F.alvo!=='ref'&&x.L.ref&&x.L.ref.m,cor=linHex(ref?m.map(function(v,i){return Math.min(1,v/Math.max(0.05,ref[i])*0.9)}):m);
+    if(F.tr.p.length>1)traco(F.tr.p,cor,true);g.save();g.beginPath();g.arc(lx,ly,R,0,7);g.clip();g.fillStyle='#211914';g.fillRect(lx-R,ly-R,2*R,2*R);g.drawImage(im.c,lx-u[0]*z,ly-u[1]*z,im.w*z,im.h*z);g.restore();
+    [[9,'rgba(20,12,8,.55)'],[7,'#fff'],[4.5,cor]].forEach(function(s){g.lineWidth=s[0];g.strokeStyle=s[1];g.beginPath();g.arc(lx,ly,R,0,7);g.stroke()});[[3.5,'rgba(20,12,8,.7)'],[1.6,'#fff']].forEach(function(s){g.lineWidth=s[0];g.strokeStyle=s[1];g.beginPath();g.arc(lx,ly,Math.max(3,r*z),0,7);g.stroke()})}}
+/* um dedo lê; dois dedos aproximam e arrastam */
+function ficTela(){var cv=$('#fic-cv'),im=F.px,W=cv.parentNode.clientWidth||340,pt={},b=null;cv.style.height=Math.round(torTr(W*im.h/im.w,200,Math.max(260,window.innerHeight*0.5)))+'px';
+  function ids(){return Object.keys(pt)}
+  function foto(c){var r=cv.getBoundingClientRect(),V=ficVista();return [(c[0]-r.left-V.ox)/V.k,(c[1]-r.top-V.oy)/V.k]}
+  function par(){var i=ids(),p=pt[i[0]],q=pt[i[1]];return {d:Math.max(20,Math.hypot(p[0]-q[0],p[1]-q[1])),m:[(p[0]+q[0])/2,(p[1]+q[1])/2]}}
+  cv.addEventListener('pointerdown',function(e){if(!F||!F.px||e.button>0||ids().length>1)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(y){}pt[e.pointerId]=[e.clientX,e.clientY];
+    if(ids().length===1){F.tr={p:[foto(pt[e.pointerId])],a:pt[e.pointerId],l:0}}else{F.tr=null;b=par();b.f=foto(b.m);b.s=F.v.s}ficAnda()});
+  cv.addEventListener('pointermove',function(e){if(!F||!F.px||!pt[e.pointerId])return;pt[e.pointerId]=[e.clientX,e.clientY];
+    if(ids().length>1){var q=par(),v=F.v,r=cv.getBoundingClientRect(),V;v.s=torTr(b.s*q.d/b.d,1,8);V=ficVista();v.x=(b.f[0]*V.k-(q.m[0]-r.left-V.W/2))/V.k/im.w;v.y=(b.f[1]*V.k-(q.m[1]-r.top-V.H/2))/V.k/im.h;ficAnda();return}
+    if(F.tr){var a=F.tr.a,c=pt[e.pointerId],d=Math.hypot(c[0]-a[0],c[1]-a[1]);if(d<2)return;F.tr.l+=d;F.tr.a=c;F.tr.p.push(foto(c));ficAnda()}});
+  function fim(e,vale){if(!pt[e.pointerId])return;delete pt[e.pointerId];if(!F)return;var t=F.tr;F.tr=null;if(vale&&t&&!ids().length)ficToma(t);ficAnda()}
+  cv.addEventListener('pointerup',function(e){fim(e,true)});cv.addEventListener('pointercancel',function(e){fim(e,false)});ficAnda()}
+/* fim do traço: papel e argila valem onde o dedo parou; verniz vale o traço inteiro */
+function ficToma(t){var x=F.d,k=F.alvo,u=t.p[t.p.length-1],so=k==='ref'||k==='arg'||t.l<10,pts=so?[u]:t.p,l=ficAmostra(F.px,pts,ficRaio()),m,mx;if(!l.length){toast('Toque em cima da foto.');return}
+  if(k==='ref'){m=ficMeio(l);mx=Math.max.apply(null,m);if(mx<0.12){toast('Aí está escuro demais para ser papel branco. Toque no papel, ou pule.');return}if(Math.min.apply(null,m)<mx*0.35){toast('Isso parece colorido. Toque no papel branco, ou pule.');return}x.L.ref={p:pts,m:m};if(mx>0.97)toast('O papel saiu estourado de luz nesta foto. Se puder, tire outra com a luz mais fraca.',5000)}
+  else x.L[k]={p:pts,l:l};ficRefaz(x);delete x.J[k];if(k!=='ref')F.fotoNova=true;F.sair=false;F.alvo=ficProx(x);ficSo()}
+
+/* ---- detalhes: previsto e real ---- */
+function ficPar(p,c){return '<span class="simpar"><i style="background-color:'+(p||'transparent')+'"></i><i style="background-color:'+(c||'transparent')+'"></i></span>'}
+/* a cor lida; com manchas, da parte fina (em cima) à grossa (embaixo) */
+function ficReal(r,man){return r.fino&&man!==0?r.cor+';background-image:linear-gradient('+r.fino+' 12%,'+r.cor+' 50%,'+r.grosso+' 88%)':r.cor}
+/* manchas, brilho e escorrido: o que a pessoa marcou; senão, as manchas vistas na foto; senão, a previsão */
+function ficJt(x,z){var j=x.J[z.k]||{},r=ficR(x,z.k),h=ficJeito(torVz(z.e,x.q)),m=r&&ficMan(r);return {man:j.man!=null?j.man:m!=null?m:h.man,br:j.br||h.br,esc:j.esc!=null?j.esc:h.esc,h:h,foto:m}}
+function ficP3(x){var h='<p class="mut">Em cada par, à esquerda o que o programa previa e à direita o que saiu do seu forno.</p>',c;
+  ficLidas(x).forEach(function(z){var i=x.zs.indexOf(z),r=ficR(x,z.k),j=ficJt(x,z);h+='<div class="fic-det"><div class="slot">'+ficPar(z.p,ficReal(r,j.man))+'<div class="col"><strong>'+esc(z.n)+(z.t?' <span class="mut">'+esc(z.t)+'</span>':'')+'</strong><span>'+(z.p?'Previa '+esc(corNome(z.p))+' e saiu '+esc(corNome(r.cor))+': '+esc(ficDif(z.p,r.cor))+'.':'Saiu '+esc(corNome(r.cor))+'. Até agora o programa não sabia a cor dele.')+'</span></div></div>'
+    +'<div class="row3">'+fld('Manchas','<select id="fic-man-'+i+'">'+opts(FIC_MAN,j.man)+'</select>')+fld('Brilho','<select id="fic-br-'+i+'">'+opts(FIC_BR,j.br)+'</select>')+fld('Escorreu','<select id="fic-esc-'+i+'">'+opts(FIC_ESC,j.esc)+'</select>')+'</div></div>'});
+  if(ficR(x,'arg'))h+='<div class="slot">'+ficPar(x.pa,ficR(x,'arg').cor)+'<div class="col"><strong>'+esc(simCurto(nm('argilas',x.arg)))+' <span class="mut">queimada</span></strong><span>Previa '+esc(corNome(x.pa))+' e saiu '+esc(corNome(ficR(x,'arg').cor))+': '+esc(ficDif(x.pa,ficR(x,'arg').cor))+'.</span></div></div>';
+  if(!x.L.ref)h+='<div class="msg">Sem o papel branco, a luz pode ter puxado a cor. O programa aprende com esta foto, mas com menos força.</div>';
+  if(x.d&&moPodeRet()){c=torConta(x.d);h+='<div class="sec"><h3>Tamanho da peça pronta</h3><p class="mut">Se ela foi cortada com a medida do plano ('+torMed(c,c.k)+' de barro cru), meça e o programa acerta quanto a argila encolhe. Pode deixar em branco.</p><div class="row2">'+fld(c.red?'Ø maior (cm)':'Comprimento (cm)',dec('fic-dm',x.mdm,moN1(c.red?c.dm:c.c)))+fld('Altura (cm)',dec('fic-h',x.mh,moN1(c.H)))+'</div><p id="fic-enc" class="mut"></p></div>'}
+  h+=fld('Queima','<select id="fic-q" data-fic-q>'+opts([['alta','1240 °C'],['baixa','1000 °C']],x.q)+'</select>');
+  h+=x.priv?'<p class="mut">'+(ESCOLA?'Esta peça não é aberta a todo o ateliê':'Esta peça é surpresa')+': a foto não vai para o Mostruário. O programa guarda só as cores.</p>':'<label class="chk"><input type="checkbox" id="fic-most"'+(x.most?' checked':'')+'><span><strong>Mostrar a foto no Mostruário</strong><br><span class="mut">Em Testes, para todos do ateliê consultarem.</span></span></label>';
+  return h+'<div class="acts"><button type="button" class="btn pri" data-act="ficEnsina">Ensinar o programa</button><button type="button" class="btn" data-act="ficPasso" data-id="2">Voltar às cores</button></div>'}
+function ficColhe(){var x=F.d;if(x.passo!==3||!$('#fic-q'))return;ficLidas(x).forEach(function(z){var i=x.zs.indexOf(z),a=ficJt(x,z),j=x.J[z.k]||(x.J[z.k]={}),m=num($('#fic-man-'+i).value),b=$('#fic-br-'+i).value,e=num($('#fic-esc-'+i).value);if(m!==a.man)j.man=m;if(b!==a.br)j.br=b;if(e!==a.esc)j.esc=e});
+  if($('#fic-dm')){x.mdm=$('#fic-dm').value;x.mh=$('#fic-h').value}if($('#fic-most'))x.most=$('#fic-most').checked}
+/* quanto a argila encolheu, pelas medidas da peça pronta e do plano */
+function ficEnc(x){var c=x.d&&moPodeRet()?torConta(x.d):null,o={l:[],er:''};if(c)[[x.mdm,c.red?c.dm:c.c,c.red?'diâmetro':'comprimento'],[x.mh,c.H,'altura']].forEach(function(m){var v=num(m[0]),cru=m[1]*c.k,p;if(!(v>0))return;p=Math.round((1-v/cru)*1000)/10;if(p<1||p>30)o.er='Com '+moN1(v)+' cm de '+m[2]+', '+(p<1?'a argila não teria encolhido':'ela teria encolhido '+fp(p))+'. Confira a medida ou deixe em branco.';else o.l.push({cru:Math.round(cru*100)/100,q:v,pct:p,oque:m[2]})});return o}
+function ficMede(){var e=$('#fic-enc'),o,s=0;if(!e)return;F.collect();o=ficEnc(F.d);o.l.forEach(function(m){s+=m.pct/o.l.length});e.innerHTML=o.er?'<strong class="ale">'+esc(o.er)+'</strong>':o.l.length?'Encolheu <strong>'+fp(Math.round(s*10)/10)+'</strong>. O programa usava '+fp(moRetArg(by('argilas',F.d.arg)).pct)+'.':''}
+document.addEventListener('input',function(e){if(F&&e.target&&/^fic-(dm|h)$/.test(e.target.id||''))ficMede()});
+document.addEventListener('change',function(e){var t=e.target,x;if(!F||!t||!t.matches||!t.matches('[data-fic-q]'))return;F.collect();x=F.d;x.q=t.value==='baixa'?'baixa':'alta';if(x.d)x.d.q=x.q;x.zs.forEach(function(z){z.p=ficPrev(x,z)});x.pa=ficArg(x);ficRefaz(x);F.draw()});
+
+/* ---- ensinar ---- */
+/* o que o programa prevê agora: serve para o antes e o depois */
+function ficRetrato(x){var o={zs:x.zs.map(function(z){return ficPrev(x,z)}),a:ficArg(x),ret:moRetArg(by('argilas',x.arg)||{}).pct,im:''};if(x.d)try{o.im=torFoto(x.d,420,420)}catch(e){}return o}
+/* o teste que uma parte da peça vira: [coleção, ficha] */
+function ficTeste(x,z,foto){var r=ficR(x,z.k),j=ficJt(x,z),es=z.e.k==='m'?null:by('esmaltes',z.e.k.slice(2)),rec=!es||es.tipo==='receita',b=z.sob&&ficZona(x,z.sob),o={argilaId:x.arg,camadas:z.e.cam,data:x.data,foto:x.priv||!x.most?'':foto,cor:r.cor,fundo:z.sob||ficR(x,'arg')?ficFundo(x,z):'',ref:x.L.ref?linHex(x.L.ref.m):'',notas:'Da peça '+(x.priv?'pronta':x.nome)+(z.t?', '+z.t:'')+'.',de:x.de,parte:z.k};
+  if(r.fino&&j.man){o.fino=r.fino;o.grosso=r.grosso}if(j.foto!=null||(x.J[z.k]||{}).man!=null)o.man=j.man;if(j.br!==j.h.br)o.br=j.br;if(j.esc!==j.h.esc)o.esc=j.esc;if(!x.L.ref)o.semRef=true;if(b)o.sobre=b.n;
+  if(rec){o.queima=x.q;o.itens=(z.e.mix||torReceita(es)||[]).map(function(i){return {m:i.m,p:i.p}});o.por=me||''}else{o.esmalteId=es.id;o.temp=simGrau(x.q)}return [rec?'simtestes':'testes',o]}
+function ficApagaT(l){return Promise.all(l.map(function(t){return db.collection(t.c).doc(t.i).delete().catch(function(){})}))}
+A.ficEnsina=function(){F.collect();var x=F.d,dono=F,enc=ficEnc(x),a=by('argilas',x.arg),lid=ficLidas(x),antes,foto='',est=ficEst(x.p),cad=x.p?[]:ficCaderno(x.d),velhos=(x.ant?x.ant.ts:[]).concat(est&&est.real?est.real.ts:[],cad.length===1&&ficLeReal(cad[0].real)?ficLeReal(cad[0].real).ts:[]).filter(function(t,i,l){return l.map(function(y){return y.i}).indexOf(t.i)===i}),fez=[];
+  if(!db){toast('Sem ligação com os dados agora.');return}if(enc.er){toast(enc.er,5000);return}if(!lid.length&&!ficR(x,'arg')&&!enc.l.length){toast('Falta passar o dedo em pelo menos uma cor.');return}
+  antes=ficRetrato(x);
+  function para(){throw {ja:1}}
+  return Promise.resolve(x.p||x.d.id?1:torSalva(x.d)).then(function(id){if(!id)para();if(!x.p&&!x.d.id){x.d.id=id;x.de='t:'+id}
+    return F===dono&&dono.blob&&assets?assets.upload(dono.blob,{type:'image/jpeg'}).then(function(r){return r.id}):x.foto}).then(function(id){foto=id||'';x.foto=foto;dono.blob=null;
+    /* um teste por parte; quem já ensinou com esta peça troca o teste antigo, em vez de somar outro */
+    return lid.reduce(function(pr,z){return pr.then(function(){var t=ficTeste(x,z,foto),v=velhos.filter(function(y){return y.c===t[0]&&y.z===z.k&&!y.uso})[0];if(v)v.uso=1;return put(t[0],v?v.i:null,t[1]).then(function(i){if(!i)para();fez.push({c:t[0],i:i,z:z.k})})})},Promise.resolve())}).then(function(){
+    var pt={},sc,h,l,s=0;if(!a||!simPode())return 1;
+    if(ficR(x,'arg')&&x.L.ref){h=ficBarro(x);sc=clone(a.simCor||{});if(!hexOk(sc[x.q])){sc[x.q]=h;pt.simCor=sc}else if(simDE(hexLin(sc[x.q]),hexLin(h))>4){l=linLab(hexLin(sc[x.q]));sc[x.q]=linHex(labLin(linLab(hexLin(h)).map(function(v,i){return (v+l[i])/2})));pt.simCor=sc}}
+    if(enc.l.length&&moPodeRet()){l=(a.retConf||[]).filter(function(c){return !(c.de&&c.de===x.de)}).concat(enc.l.map(function(m){return {data:x.data,cru:m.cru,q:m.q,pct:m.pct,oque:(x.priv?'Peça pronta':x.nome).slice(0,60)+', '+m.oque,por:userEmail||'',de:x.de}}));l.forEach(function(c){s+=num(c.pct)});pt.retConf=l;pt.retracao=Math.round(s/l.length*10)/10}
+    if(!Object.keys(pt).length)return 1;return upd('argilas',a.id,pt).then(function(ok){if(!ok)para();S.argilas=S.argilas.map(function(y){return y.id===a.id?Object.assign(clone(y),pt):y});return 1})}).then(function(){
+    /* o resumo, na peça e, se houver, no par dela (estante e caderno) */
+    var m=[0,0],n=0,real,fo,k,j,sai=velhos.filter(function(t){return !t.uso});lid.forEach(function(z){x.L[z.k].p.forEach(function(q){m[0]+=q[0];m[1]+=q[1];n++})});
+    real={foto:foto,em:new Date().toISOString(),ref:!!x.L.ref,fx:n&&dono.px?Math.round(m[0]/n/dono.px.w*100):50,fy:n&&dono.px?Math.round(m[1]/n/dono.px.h*100):50,zs:lid.map(function(z){return {z:z.k,t:z.t,n:z.n,p:z.p,c:ficR(x,z.k).cor}}),ts:fez};
+    k=function(p){var q={real:real};if(foto){fo=clone(p.fotos||{});if(JSON.stringify(fo).indexOf('"'+foto+'"')<0){j=(ESCOLA?['final']:['final','final2','final3']).filter(function(c){return !okId(fo[c])})[0];if(j){fo[j]=foto;q.fotos=fo}}}return upd('pecas',p.id,q).then(function(ok){if(ok&&q.fotos)fotosVis({vis:p.vis,fotos:q.fotos});return ok})};
+    simSujo();x.ant=real;return ficApagaT(sai).then(function(){if(x.p){if(est){est.real=real;return k(x.p).then(function(ok){return torSalva(est).then(function(){return ok})})}return k(x.p)}x.d.real=real;return torSalva(x.d).then(function(ok){return ok&&cad.length===1?k(cad[0]):ok})})}).then(function(ok){if(!ok)para();
+    if(F!==dono)return;F.fotoNova=false;ficFim(x,antes,enc);render(true)}).catch(function(e){if(!(e&&e.ja))toast(e&&e.code==='too_large'?'A foto é grande demais.':'Não foi possível guardar. Tente de novo.')})};
+/* fim: antes, foto e agora */
+function ficFim(x,antes,enc){var ag=ficRetrato(x),foto=x.foto,li=[],ar=simCurto(nm('argilas',x.arg)),r=ficR(x,'arg'),h='';$('#fic-passos').hidden=true;
+  if(x.d&&antes.im&&ag.im)h+='<div class="fic-tri">'+[['Previa','<img alt="" src="'+antes.im+'">'],['Ficou',img(foto)],['Agora prevê','<img alt="" src="'+ag.im+'">']].map(function(f){return '<figure><span class="ph">'+f[1]+'</span><figcaption>'+f[0]+'</figcaption></figure>'}).join('')+'</div>';
+  ficLidas(x).forEach(function(z){var c=ficR(x,z.k).cor,p=z.p,n=ag.zs[x.zs.indexOf(z)];h+='<div class="slot"><span class="simpar fic-3"><i style="background-color:'+(p||'transparent')+'"></i><i style="background-color:'+c+'"></i><i style="background-color:'+n+'"></i></span><div class="col"><strong>'+esc(z.n)+(z.t?' <span class="mut">'+esc(z.t)+'</span>':'')+'</strong><span>Agora prevê '+esc(corNome(n))+'. '+(p?'Antes estava '+ficPerto(p,c)+' da foto; agora está '+ficPerto(n,c)+'.':'')+'</span></div></div>'});
+  if(ficLidas(x).length)h+='<p class="mut">Nos quadrinhos: o que previa, o que saiu do forno e o que prevê agora.</p>';
+  if(r&&ag.a!==antes.a)li.push('A cor da '+esc(ar)+' queimada foi acertada.');if(enc.l.length)li.push('A '+esc(ar)+' encolhe '+fp(ag.ret)+(ag.ret!==antes.ret?' (antes, '+fp(antes.ret)+')':'')+'. Moldes já usa esse número.');
+  if(x.foto&&!x.priv&&x.most&&ficLidas(x).some(function(z){return z.e.k!=='m'&&(by('esmaltes',z.e.k.slice(2))||{}).tipo!=='receita'}))li.push('A foto está no Mostruário de testes.');
+  $('#fic-corpo').innerHTML='<h3>Pronto, o programa aprendeu</h3>'+h+(li.length?'<ul class="fic-li">'+li.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')+'<p class="mut">Vale para as próximas peças com estes vernizes. Nas argilas parecidas a previsão também muda; nas bem diferentes, pouco. Cada foto nova deixa a conta mais certa.</p><div class="acts">'+(x.d?'<button type="button" class="btn pri" data-act="ficVer">Ver a peça em 3D</button>':'')+'<button type="button" class="btn'+(x.d?'':' pri')+'" data-act="fechar">Fechar</button></div>';$('#sheet').scrollTop=0}
+A.ficVer=function(){var x=F.d,d=torLe(torGrava(x.d));if(!d)return;if(x.p){d.real=ficLeReal(x.ant);if(!ficEst(x.p)){delete d.id;d.surpresa=!ESCOLA&&!!x.p.surpresa}}return torAbre({d:d,passo:4,pronto:true,ver:true})};
+A.torFicou=function(){var d;if(!TOR||TOR.anim)return;d=TOR.d;d.na=!d.nome||!!d.na;d.nome=torNome(d);d=torLe(torGrava(d));torFecha();return ficAbre({d:d})};
+A.ficPeca=function(id){var p=by('pecas',id);if(p&&minha(p))return ficAbre({p:clone(p)})};
+/* esquecer o que esta foto ensinou: apaga os testes dela; a cor da argila e a retração ficam (mudam em Cores e em Moldes) */
+A.ficEsquece=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar: esquecer';return}var p=b.dataset.p?by('pecas',b.dataset.p):null,d=p?ficEst(p):torLe(torGrava(TOR.d)),r=p?ficLeReal(p.real):d&&d.real,cad=p?[]:ficCaderno(d).filter(function(q){return ficMesmo(ficLeReal(q.real),r)});if(!r||!db)return;if(p&&d&&!ficMesmo(d.real,r))d=null;
+  return ficApagaT(r.ts).then(function(){simSujo();return Promise.all((p?[p]:cad).map(function(q){return upd('pecas',q.id,{real:null})}))}).then(function(){if(d&&d.id){d.real=null;return torSalva(d)}return 1}).then(function(ok){if(!ok)return;if(TOR){TOR.d.real=null;TOR.sc=true;torPainel();torAnda()}toast('Esquecido. A previsão voltou a ser a de antes desta foto.');render(true);if(p)A.verPeca(p.id)})};
+
+/* ---- onde aparece ---- */
+function ficLista(r){return '<div class="fic-rs">'+r.zs.map(function(z){return '<div class="fic-r">'+ficPar(z.p,z.c)+'<span><strong>'+esc(z.n)+'</strong><br><span class="mut">'+(z.p?esc(ficDif(z.p,z.c)):esc(corNome(z.c)))+'</span></span></div>'}).join('')+'</div>'}
+function ficQuadro(r,act,id,esq){var d=new Date(r.em);return '<div class="sec"><h3>Como ficou de verdade</h3><div class="slot fic-q">'+(r.foto?'<span class="th">'+img(r.foto).replace('<img','<img style="object-position:'+r.fx+'% '+r.fy+'%"')+'</span>':'')+'<div class="col">'+ficLista(r)+'</div></div><p class="mut">Previsto à esquerda, real à direita'+(isNaN(d)?'':', em '+d.toLocaleDateString('pt-BR'))+'.</p><div class="acts"><button type="button" class="btn sm" data-act="'+act+'" data-id="'+esc(id)+'">Mostrar outra foto</button><button type="button" class="btn sm" data-act="ficEsquece"'+esq+'>Esquecer esta foto</button></div></div>'}
+/* no fogo, na peça em 3D */
+function ficNoFogo(d){return d.real?ficQuadro(d.real,'torFicou','',''):'<div class="msg fic-cha"><strong>Já queimou esta peça?</strong><span>Mostre a foto de como ela ficou. O programa compara com a previsão e acerta os detalhes.</span><button type="button" class="btn" data-act="torFicou">Mostrar como ficou</button></div>'}
+/* dá para aprender com esta peça do caderno? Precisa de argila e de pelo menos um esmalte cadastrados */
+function ficDa(p){return AT.simulador&&minha(p)&&by('argilas',p.argilaId)&&(p.esmaltes||[]).some(function(e){var x=by('esmaltes',e.esmalteId);return x&&(x.tipo==='receita'?torReceita(x):!epAditivo(x))})}
+/* na ficha da peça do caderno */
+function ficNaPeca(p){if(!AT.simulador||!minha(p))return '';var r=ficLeReal(p.real);if(r)return ficQuadro(r,'ficPeca',p.id,' data-p="'+esc(p.id)+'"');if(p.etapa!=='Pronta'&&!okId((p.fotos||{}).final)||!ficDa(p))return '';
+  return '<div class="msg fic-cha"><strong>Ficou como o previsto?</strong><span>Mostre a foto da peça pronta ao programa. Ele compara com a previsão e acerta os detalhes para as próximas.</span><button class="btn" data-act="ficPeca" data-id="'+esc(p.id)+'">Mostrar como ficou</button></div>'}
+/* em Testes: peças do caderno que já têm foto pronta, argila e esmalte, e ainda não ensinaram nada */
+function ficFila(){var l=vis().filter(function(p){return okId((p.fotos||{}).final)&&!ficLeReal(p.real)&&ficDa(p)}).sort(function(a,b){return num(b.num)-num(a.num)});if(!l.length)return '';
+  return '<div class="sec"><h3>Peças prontas para ensinar</h3><p class="mut">Já têm foto, argila e esmalte na ficha. Toque em uma e mostre ao programa como ficou.</p><div class="tor-fita">'+l.slice(0,15).map(function(p){return '<button class="tor-of fic-p" data-act="ficPeca" data-id="'+esc(p.id)+'"><span class="th">'+img(p.fotos.final)+'</span><b>'+esc(p.nome||'Peça')+'</b><small>#'+esc(p.num)+'</small></button>'}).join('')+'</div></div>'}
 
 /* ---------- FORNADAS ---------- */
 V.fornadas=function(){if(ESCOLA)return vQueimas();var h='<div class="vh"><h2>Fornadas</h2><button class="btn pri" data-act="novaFornada">Nova fornada</button></div>';
@@ -2612,7 +2889,7 @@ A.ajuda=function(){
     'Antes de esmaltar a caneca, veja nos testes como o verde fica na argila branca.'+(AT.simulador?' Em '+bt('Esmaltes prontos')+' dá para comparar os esmaltes do ateliê em cada argila, sem ter feito o teste.':''));
   T.torno=AT.simulador?ajTop('torno','Molde, verniz e fogo','Ver a peça antes de fazer',
     'Escolha a argila e o molde, passe os vernizes do ateliê e veja em 3D como a peça deve sair do forno.',
-    ['Toque em '+bt('Testes')+' › '+bt('Molde, verniz e fogo')+' › '+bt('Começar')+'.',bt('Argila')+': toque na que vai usar.',bt('Molde')+': escolha a forma e escreva as medidas da peça pronta. Em '+bt('Torno')+' você modela com o dedo.',bt('Verniz')+': escolha onde passar e toque no verniz. Em '+bt('Faixa')+', passe o dedo na peça.',bt('Fogo')+': escolha a temperatura e veja a cor prevista, com os avisos.',bt('Fazer esta peça')+' abre a ficha já com a argila e os esmaltes. '+bt('Imprimir ou riscar o molde')+' leva as medidas para Moldes.'],
+    ['Toque em '+bt('Testes')+' › '+bt('Molde, verniz e fogo')+' › '+bt('Começar')+'.',bt('Argila')+': toque na que vai usar.',bt('Molde')+': escolha a forma e escreva as medidas da peça pronta. Em '+bt('Torno')+' você modela com o dedo.',bt('Verniz')+': escolha onde passar e toque no verniz. Em '+bt('Faixa')+', passe o dedo na peça.',bt('Fogo')+': escolha a temperatura e veja a cor prevista, com os avisos.',bt('Fazer esta peça')+' abre a ficha já com a argila e os esmaltes. '+bt('Imprimir ou riscar o molde')+' leva as medidas para Moldes.','Depois de queimar, abra a peça na estante ou na ficha dela e toque em '+bt('Mostrar como ficou')+'. Ponha a foto com um papel branco ao lado, toque no papel e passe o dedo em cada verniz. O programa aprende a cor do seu forno.'],
     'Caneca azul por fora e branca por dentro: '+bt('Por fora')+' › toque no azul › '+bt('Por dentro')+' › toque no branco › '+bt('Levar ao fogo')+'.','<p class="mut">Já está em Moldes? Toque em '+bt('Ver com verniz e fogo')+'.</p>'):'';
   T.forn=fam?ajTop('fornadas','Fornadas','O que vai ao forno',
     'Cada fornada guarda a data, a temperatura e as peças que foram ao forno.',
@@ -3545,7 +3822,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=53;
+var VERSAO=54;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
